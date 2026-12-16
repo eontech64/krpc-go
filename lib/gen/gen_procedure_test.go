@@ -76,18 +76,18 @@ func (s *MyService) MyProcedureStream(param1 uint64, param2 string) (*krpcgo.Str
 		Value: argBytes,
 	})
 	krpc := krpc.New(s.Client)
-	st, err := krpc.AddStream(request, true)
+	st, err := krpc.AddStream(request)
 	if err != nil {
 		return nil, tracerr.Wrap(err)
 	}
-	rawStream := s.Client.GetStream(st.Id)
+	rawStream := s.Client.GetStream(st)
 	stream := krpcgo.MapStream(rawStream, func(b []byte)bool {
 		var value bool
 		encode.Unmarshal(b, &value)
 		return value
 	})
 	stream.AddCloser(func() error {
-		return tracerr.Wrap(krpc.RemoveStream(st.Id))
+		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
 }

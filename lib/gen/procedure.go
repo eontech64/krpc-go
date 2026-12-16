@@ -145,14 +145,30 @@ func generateProcedureBody(serviceName string, procedure *types.Procedure) (func
 	)
 
 	if returnType != nil {
+		// Protocol v2 flags a null object with is_null and sends no value.
+		if procedure.ReturnType.Code == types.Type_CLASS {
+			funcBody = append(funcBody,
+				jen.If(jen.Id("result").Dot("IsNull")).Block(jen.Return(jen.Nil(), jen.Nil())),
+			)
+		}
 		// Unmarshal the result bytes
 		funcBody = append(funcBody,
 			jen.Err().Op("=").Qual(encodePkg, "Unmarshal").Call(jen.Id("result").Dot("Value"), jen.Op("&").Id("vv")),
 			errCheck,
 		)
-		if procedure.ReturnType.Code == types.Type_CLASS {
+		switch rt := procedure.ReturnType; {
+		case rt.Code == types.Type_CLASS:
 			funcBody = append(funcBody,
 				jen.Id("vv").Dot("Client").Op("=").Id("s").Dot("Client"),
+			)
+		case rt.Code == types.Type_LIST && len(rt.Types) == 1 && rt.Types[0].Code == types.Type_CLASS:
+			// Objects inside a list need the client too, or calling them panics.
+			funcBody = append(funcBody,
+				jen.For(jen.List(jen.Id("_"), jen.Id("v")).Op(":=").Range().Id("vv")).Block(
+					jen.If(jen.Id("v").Op("!=").Nil()).Block(
+						jen.Id("v").Dot("Client").Op("=").Id("s").Dot("Client"),
+					),
+				),
 			)
 		}
 		funcBody = append(funcBody,
@@ -258,14 +274,14 @@ func generateStreamBody(serviceName string, procedure *types.Procedure) (funcBod
 	funcBody = append(funcBody,
 		jen.Id("krpc").Op(":=").Add(krpcConstructor).Call(jen.Id("s").Dot("Client")),
 
-		// Start the stream
+		// Start the stream; protocol v2 returns its uint64 id.
 		jen.List(jen.Id("st"), jen.Err()).Op(":=").Id("krpc").Dot("AddStream").Call(
-			jen.Id("request"), jen.Lit(true),
+			jen.Id("request"),
 		),
 		errCheck,
 
 		jen.Id("rawStream").Op(":=").Id("s").Dot("Client").Dot("GetStream").Call(
-			jen.Id("st").Dot("Id"),
+			jen.Id("st"),
 		),
 
 		jen.Id("stream").Op(":=").Qual(krpcPkg, "MapStream").Call(
@@ -278,7 +294,7 @@ func generateStreamBody(serviceName string, procedure *types.Procedure) (funcBod
 		),
 		jen.Id("stream").Dot("AddCloser").Call(jen.Func().Params().Error().Block(
 			jen.Return(jen.Qual(tracerrPkg, "Wrap").Call(
-				jen.Id("krpc").Dot("RemoveStream").Call(jen.Id("st").Dot("Id")),
+				jen.Id("krpc").Dot("RemoveStream").Call(jen.Id("st")),
 			)),
 		)),
 		jen.Return(jen.Id("stream"), jen.Nil()),

@@ -137,8 +137,6 @@ var pointerTypes = map[types.Type_TypeCode]struct{}{
 	types.Type_CLASS:          {},
 	types.Type_SERVICES:       {},
 	types.Type_PROCEDURE_CALL: {},
-	types.Type_STREAM:         {},
-	types.Type_STATUS:         {},
 }
 
 func isPointerType(code types.Type_TypeCode) bool {
@@ -161,10 +159,9 @@ func GetGoType(t *types.Type, opts ...GetGoTypeOption) *jen.Statement {
 	// Special KRPC types.
 	case types.Type_PROCEDURE_CALL:
 		return getClassType(jen.Qual(typesPkg, "ProcedureCall"), cfg.UsePointer)
-	case types.Type_STREAM:
-		return getClassType(jen.Qual(typesPkg, "Stream"), cfg.UsePointer)
-	case types.Type_STATUS:
-		return getClassType(jen.Qual(typesPkg, "Status"), cfg.UsePointer)
+	// Protocol v2 encodes a stream or an event as the uint64 id of its stream.
+	case types.Type_STREAM, types.Type_EVENT:
+		return jen.Uint64()
 	case types.Type_SERVICES:
 		return getClassType(jen.Qual(typesPkg, "Services"), cfg.UsePointer)
 
@@ -229,4 +226,35 @@ func GetGoType(t *types.Type, opts ...GetGoTypeOption) *jen.Statement {
 
 	// Type is None or unrecognized.
 	return nil
+}
+
+// UsesUnsupportedType reports whether a procedure takes or returns a type the
+// generator cannot express yet.
+// ponytail: STRUCT (new in kRPC 0.8) is skipped; add struct codegen when a
+// caller needs e.g. KRPC.GetStatus or SpaceCenter.LaunchSites.
+func UsesUnsupportedType(procedure *types.Procedure) bool {
+	var unsupported func(t *types.Type) bool
+	unsupported = func(t *types.Type) bool {
+		if t == nil {
+			return false
+		}
+		if t.Code == types.Type_STRUCT {
+			return true
+		}
+		for _, sub := range t.Types {
+			if unsupported(sub) {
+				return true
+			}
+		}
+		return false
+	}
+	if unsupported(procedure.ReturnType) {
+		return true
+	}
+	for _, param := range procedure.Parameters {
+		if unsupported(param.Type) {
+			return true
+		}
+	}
+	return false
 }

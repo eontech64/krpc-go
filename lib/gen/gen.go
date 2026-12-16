@@ -62,6 +62,9 @@ func GenerateService(f *jen.File, service *types.Service) error {
 	)
 
 	for _, procedure := range service.Procedures {
+		if UsesUnsupportedType(procedure) {
+			continue
+		}
 		if err := GenerateProcedure(f, service.Name, procedure); err != nil {
 			return tracerr.Wrap(err)
 		}

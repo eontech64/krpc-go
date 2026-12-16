@@ -5,19 +5,31 @@ import (
 	"io"
 	"net"
 	"sync"
+	"sync/atomic"
 
 	"github.com/atburke/krpc-go/types"
 	"github.com/golang/protobuf/proto"
 	"github.com/ztrue/tracerr"
 )
 
-// KRPCClient is a client for a kRPC server.
+// ProtocolVersion is the kRPC protocol version this client speaks (kRPC 0.8+).
+const ProtocolVersion = 2
+
+// KRPCClient is a client for a kRPC server. Requests, responses and stream
+// updates all travel over a single connection (protocol version 2).
 type KRPCClient struct {
-	mu sync.Mutex
 	KRPCClientConfig
 	conn net.Conn
 	*StreamClient
 	clientIdentifier [16]byte
+
+	writeMu sync.Mutex
+	nextID  atomic.Uint64
+
+	pendingMu sync.Mutex
+	pending   map[uint64]chan *types.Response
+	closed    chan struct{}
+	closeErr  error
 }
 
 // KRPCClientConfig is the config for a kRPC client.
@@ -26,13 +38,8 @@ type KRPCClientConfig struct {
 	Host string
 	// RPCPort is the kRPC server port. Defaults to "50000".
 	RPCPort string
-	// StreamPort is the stream server port. Defaults to "50001".
-	StreamPort string
 	// ClientName is the client name sent to the kRPC server. Defaults to "krpc-go".
 	ClientName string
-	// RPCOnly will only set up the RPC client (and not the stream client) when enabled.
-	// Disabled by default.
-	RPCOnly bool
 }
 
 // SetDefaults sets the config defaults.
@@ -42,9 +49,6 @@ func (cfg *KRPCClientConfig) SetDefaults() {
 	}
 	if cfg.RPCPort == "" {
 		cfg.RPCPort = "50000"
-	}
-	if cfg.StreamPort == "" {
-		cfg.StreamPort = "50001"
 	}
 	if cfg.ClientName == "" {
 		cfg.ClientName = "krpc-go"
@@ -65,150 +69,139 @@ func DefaultKRPCClient() *KRPCClient {
 	return NewKRPCClient(KRPCClientConfig{})
 }
 
-// Connect connects to a kRPC server.
+// Connect connects to a kRPC server and performs the connection handshake.
 func (c *KRPCClient) Connect(ctx context.Context) error {
-	if err := c.connectRPC(); err != nil {
+	var d net.Dialer
+	conn, err := d.DialContext(ctx, "tcp", net.JoinHostPort(c.Host, c.RPCPort))
+	if err != nil {
 		return tracerr.Wrap(err)
 	}
-	if !c.RPCOnly {
-		if err := c.connectStream(ctx); err != nil {
-			return tracerr.Wrap(err)
+
+	err = sendMessage(conn, &types.Message{Content: &types.Message_ConnectionRequest{
+		ConnectionRequest: &types.ConnectionRequest{
+			ClientName:      c.ClientName,
+			ProtocolVersion: ProtocolVersion,
+		},
+	}})
+	if err != nil {
+		conn.Close()
+		return tracerr.Wrap(err)
+	}
+	msg, err := receiveMessage(conn)
+	if err != nil {
+		conn.Close()
+		return tracerr.Wrap(err)
+	}
+	resp := msg.GetConnectionResponse()
+	if resp == nil {
+		conn.Close()
+		return tracerr.Errorf("expected a connection response, got %T", msg.Content)
+	}
+	if resp.Status != types.ConnectionResponse_OK {
+		conn.Close()
+		return tracerr.Errorf("connection refused (%v): %v", resp.Status, resp.Message)
+	}
+
+	c.conn = conn
+	copy(c.clientIdentifier[:], resp.ClientIdentifier)
+	c.StreamClient = NewStreamClient()
+	c.pending = make(map[uint64]chan *types.Response)
+	c.closed = make(chan struct{})
+	go c.readLoop()
+	return nil
+}
+
+// readLoop dispatches every incoming message until the connection ends.
+func (c *KRPCClient) readLoop() {
+	var err error
+	for {
+		var msg *types.Message
+		msg, err = receiveMessage(c.conn)
+		if err != nil {
+			break
+		}
+		switch content := msg.Content.(type) {
+		case *types.Message_Response:
+			c.pendingMu.Lock()
+			ch, ok := c.pending[content.Response.Id]
+			delete(c.pending, content.Response.Id)
+			c.pendingMu.Unlock()
+			if ok {
+				ch <- content.Response
+			}
+		case *types.Message_StreamUpdate:
+			for _, result := range content.StreamUpdate.Results {
+				c.WriteToStream(result.Id, result.Result.GetValue())
+			}
+		case *types.Message_Disconnect:
+			err = tracerr.Errorf("server disconnected (%v): %v",
+				content.Disconnect.Reason, content.Disconnect.Message)
+		}
+		if err != nil {
+			break
 		}
 	}
-	return nil
-}
-
-// connectRPC performs the kRPC connection handshake with the RPC server.
-func (c *KRPCClient) connectRPC() error {
-	conn, err := net.Dial("tcp", net.JoinHostPort(c.Host, c.RPCPort))
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	c.conn = conn
-
-	request := types.ConnectionRequest{
-		Type:       types.ConnectionRequest_RPC,
-		ClientName: c.ClientName,
-	}
-	out, err := proto.Marshal(&request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	if err := c.Send(out); err != nil {
-		return tracerr.Wrap(err)
-	}
-	in, err := c.Receive()
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-
-	var resp types.ConnectionResponse
-	if err := proto.Unmarshal(in, &resp); err != nil {
-		return tracerr.Wrap(err)
-	}
-	if resp.Status != types.ConnectionResponse_OK {
-		return tracerr.Errorf(resp.Message)
-	}
-
-	copy(c.clientIdentifier[:], resp.ClientIdentifier)
-	return nil
-}
-
-// connectStream creates a new stream from a kRPC client.
-func (c *KRPCClient) connectStream(ctx context.Context) error {
-	conn, err := net.Dial("tcp", net.JoinHostPort(c.Host, c.StreamPort))
-	if err != nil {
-		tracerr.Wrap(err)
-	}
-
-	request := types.ConnectionRequest{
-		Type:             types.ConnectionRequest_STREAM,
-		ClientIdentifier: c.clientIdentifier[:],
-	}
-	out, err := proto.Marshal(&request)
-	if err != nil {
-		tracerr.Wrap(err)
-	}
-	if err := send(conn, out); err != nil {
-		tracerr.Wrap(err)
-	}
-	in, err := receive(conn)
-	if err != nil {
-		tracerr.Wrap(err)
-	}
-
-	var resp types.ConnectionResponse
-	if err := proto.Unmarshal(in, &resp); err != nil {
-		tracerr.Wrap(err)
-	}
-	if resp.Status != types.ConnectionResponse_OK {
-		tracerr.Errorf(resp.Message)
-	}
-
-	c.StreamClient = NewStreamClient(conn)
-	go c.StreamClient.Run(ctx)
-	return nil
+	c.pendingMu.Lock()
+	c.closeErr = err
+	close(c.closed)
+	c.pendingMu.Unlock()
+	c.conn.Close()
 }
 
 // Close closes the client.
 func (c *KRPCClient) Close() error {
-	var errors []error
-	if c.StreamClient != nil {
-		errors = append(errors, c.StreamClient.Close())
+	if c.conn == nil {
+		return nil
 	}
-	errors = append(errors, c.conn.Close())
-	if len(errors) > 0 {
-		return tracerr.Errorf("Failed to close connection(s): %v", errors)
-	}
-	return nil
+	// Best effort: tell the server why we are leaving.
+	c.writeMu.Lock()
+	sendMessage(c.conn, &types.Message{Content: &types.Message_Disconnect{
+		Disconnect: &types.Disconnect{Reason: types.Disconnect_CLOSED},
+	}})
+	c.writeMu.Unlock()
+	return tracerr.Wrap(c.conn.Close())
 }
 
-// send writes length-encoded data to a writer.
-func send(w io.Writer, data []byte) error {
-	rawLength := proto.EncodeVarint((uint64)(len(data)))
-	_, err := w.Write(rawLength)
+// sendMessage writes a length-prefixed Message to a writer.
+func sendMessage(w io.Writer, msg *types.Message) error {
+	data, err := proto.Marshal(msg)
 	if err != nil {
 		return tracerr.Wrap(err)
 	}
-	_, err = w.Write(data)
+	buf := append(proto.EncodeVarint(uint64(len(data))), data...)
+	_, err = w.Write(buf)
 	return tracerr.Wrap(err)
 }
 
-// receive reads length-encoded data from a reader.
-func receive(r io.Reader) ([]byte, error) {
-	messageLength, err := readMessageLength(r)
+// receiveMessage reads a length-prefixed Message from a reader.
+func receiveMessage(r io.Reader) (*types.Message, error) {
+	length, err := readMessageLength(r)
 	if err != nil {
 		return nil, tracerr.Wrap(err)
 	}
-	data := make([]byte, messageLength)
-	_, err = io.ReadFull(r, data)
-	return data, tracerr.Wrap(err)
-}
-
-// Send sends protobuf-encoded data to a kRPC server.
-func (c *KRPCClient) Send(data []byte) error {
-	return tracerr.Wrap(send(c.conn, data))
-}
-
-// Receive receives protobuf-encoded data from a kRPC server.
-func (c *KRPCClient) Receive() ([]byte, error) {
-	data, err := receive(c.conn)
-	return data, tracerr.Wrap(err)
+	data := make([]byte, length)
+	if _, err := io.ReadFull(r, data); err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	var msg types.Message
+	if err := proto.Unmarshal(data, &msg); err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	return &msg, nil
 }
 
 // readMessageLength attempts to read the varint-encoded length of
 // a message
 func readMessageLength(r io.Reader) (uint64, error) {
 	var rawLength []byte
-	for len(rawLength) < 16 {
-		b := make([]byte, 1)
-		_, err := r.Read(b)
-		if err != nil {
+	b := make([]byte, 1)
+	for len(rawLength) < 10 {
+		if _, err := io.ReadFull(r, b); err != nil {
 			return 0, tracerr.Wrap(err)
 		}
-		rawLength = append(rawLength, b...)
-		length, size := proto.DecodeVarint(rawLength)
-		if size > 0 {
+		rawLength = append(rawLength, b[0])
+		if b[0] < 0x80 {
+			length, _ := proto.DecodeVarint(rawLength)
 			return length, nil
 		}
 	}
@@ -217,31 +210,45 @@ func readMessageLength(r io.Reader) (uint64, error) {
 
 // CallMultiple performs a batch of procedure calls to the rpc server.
 func (c *KRPCClient) CallMultiple(calls []*types.ProcedureCall) ([]*types.ProcedureResult, error) {
-	req := &types.Request{
-		Calls: calls,
+	if c == nil || c.conn == nil {
+		return nil, tracerr.Errorf("kRPC client is not connected")
 	}
-	out, err := proto.Marshal(req)
+	id := c.nextID.Add(1)
+	ch := make(chan *types.Response, 1)
+
+	c.pendingMu.Lock()
+	select {
+	case <-c.closed:
+		c.pendingMu.Unlock()
+		return nil, tracerr.Errorf("kRPC connection closed: %v", c.closeErr)
+	default:
+	}
+	c.pending[id] = ch
+	c.pendingMu.Unlock()
+
+	c.writeMu.Lock()
+	err := sendMessage(c.conn, &types.Message{Content: &types.Message_Request{
+		Request: &types.Request{Id: id, Calls: calls},
+	}})
+	c.writeMu.Unlock()
 	if err != nil {
+		c.pendingMu.Lock()
+		delete(c.pending, id)
+		c.pendingMu.Unlock()
 		return nil, tracerr.Wrap(err)
 	}
 
-	// Lock here to prevent RPC requests from intermingling.
-	c.mu.Lock()
-	if err := c.Send(out); err != nil {
-		c.mu.Unlock()
-		return nil, tracerr.Wrap(err)
+	var resp *types.Response
+	select {
+	case resp = <-ch:
+	case <-c.closed:
+		// The response may have arrived just before the connection closed.
+		select {
+		case resp = <-ch:
+		default:
+			return nil, tracerr.Errorf("kRPC connection closed: %v", c.closeErr)
+		}
 	}
-	in, err := c.Receive()
-	c.mu.Unlock()
-
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	var resp types.Response
-	if err := proto.Unmarshal(in, &resp); err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-
 	if resp.Error != nil {
 		return nil, tracerr.Wrap(resp.Error)
 	}

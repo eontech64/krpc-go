@@ -2,75 +2,23 @@ package krpcgo
 
 import (
 	"context"
-	"errors"
-	"fmt"
-	"io"
-	"net"
-	"os"
 	"sync"
 
 	"github.com/atburke/krpc-go/lib/utils"
-	"github.com/atburke/krpc-go/types"
-	"github.com/golang/protobuf/proto"
 	"github.com/ztrue/tracerr"
 )
 
-// StreamClient is a client for kRPC streams.
+// StreamClient routes stream updates, which the KRPCClient receives on its
+// connection, to the local listeners of each stream.
 type StreamClient struct {
 	sync.RWMutex
-	conn    net.Conn
 	streams map[uint64]*streamManager
 }
 
-// NewStreamClient creates a new stream client with an existing connection.
-func NewStreamClient(conn net.Conn) *StreamClient {
+// NewStreamClient creates a new stream client.
+func NewStreamClient() *StreamClient {
 	return &StreamClient{
-		conn:    conn,
 		streams: make(map[uint64]*streamManager),
-	}
-}
-
-// Close closes the stream client.
-func (s *StreamClient) Close() error {
-	return tracerr.Wrap(s.conn.Close())
-}
-
-// Send sends protobuf-encoded data to a stream server.
-func (s *StreamClient) Send(data []byte) error {
-	return tracerr.Wrap(send(s.conn, data))
-}
-
-// Receive receives protobuf-encoded data from a stream server.
-func (s *StreamClient) Receive() ([]byte, error) {
-	data, err := receive(s.conn)
-	return data, tracerr.Wrap(err)
-}
-
-// Run starts the stream handler.
-func (s *StreamClient) Run(ctx context.Context) {
-	for {
-		data, err := s.Receive()
-		if errors.Is(err, io.EOF) {
-			return
-		}
-		if err != nil {
-			fmt.Fprintf(os.Stderr, "Error reading stream: %v\n", err)
-		}
-
-		var streamUpdate types.StreamUpdate
-		if err := proto.Unmarshal(data, &streamUpdate); err != nil {
-			fmt.Fprintf(os.Stderr, "Error unmarshaling stream result: %v\n", err)
-		}
-		for _, result := range streamUpdate.Results {
-			s.WriteToStream(result.Id, result.Result.Value)
-		}
-
-		select {
-		case <-ctx.Done():
-			s.Close()
-			return
-		default:
-		}
 	}
 }
 

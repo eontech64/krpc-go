@@ -62,6 +62,52 @@ func (err ErrArgumentOutOfRange) Error() string {
 	return err.msg
 }
 
+// ErrDivideByZero - an integer was divided by zero.
+type ErrDivideByZero struct {
+	msg string
+}
+
+// NewErrDivideByZero creates a new ErrDivideByZero.
+func NewErrDivideByZero(msg string) *ErrDivideByZero {
+	return &ErrDivideByZero{msg: msg}
+}
+
+// Error returns a human-readable error.
+func (err ErrDivideByZero) Error() string {
+	return err.msg
+}
+
+// ErrError - a general error, described by its message.
+type ErrError struct {
+	msg string
+}
+
+// NewErrError creates a new ErrError.
+func NewErrError(msg string) *ErrError {
+	return &ErrError{msg: msg}
+}
+
+// Error returns a human-readable error.
+func (err ErrError) Error() string {
+	return err.msg
+}
+
+// ErrIndexOutOfRange - an index was outside the bounds of a collection, string
+// or array.
+type ErrIndexOutOfRange struct {
+	msg string
+}
+
+// NewErrIndexOutOfRange creates a new ErrIndexOutOfRange.
+func NewErrIndexOutOfRange(msg string) *ErrIndexOutOfRange {
+	return &ErrIndexOutOfRange{msg: msg}
+}
+
+// Error returns a human-readable error.
+func (err ErrIndexOutOfRange) Error() string {
+	return err.msg
+}
+
 // ErrInvalidOperation - a method call was made to a method that is invalid
 // given the current state of the object.
 type ErrInvalidOperation struct {
@@ -78,7 +124,148 @@ func (err ErrInvalidOperation) Error() string {
 	return err.msg
 }
 
-// GameScene - the game scene. See <see cref="M:KRPC.CurrentGameScene" />.
+// ErrKeyNotFound - a key was not found in a dictionary.
+type ErrKeyNotFound struct {
+	msg string
+}
+
+// NewErrKeyNotFound creates a new ErrKeyNotFound.
+func NewErrKeyNotFound(msg string) *ErrKeyNotFound {
+	return &ErrKeyNotFound{msg: msg}
+}
+
+// Error returns a human-readable error.
+func (err ErrKeyNotFound) Error() string {
+	return err.msg
+}
+
+// ErrNotSupported - a method was invoked that is not supported.
+type ErrNotSupported struct {
+	msg string
+}
+
+// NewErrNotSupported creates a new ErrNotSupported.
+func NewErrNotSupported(msg string) *ErrNotSupported {
+	return &ErrNotSupported{msg: msg}
+}
+
+// Error returns a human-readable error.
+func (err ErrNotSupported) Error() string {
+	return err.msg
+}
+
+// ErrNullReference - a value was null where its type does not allow one.
+type ErrNullReference struct {
+	msg string
+}
+
+// NewErrNullReference creates a new ErrNullReference.
+func NewErrNullReference(msg string) *ErrNullReference {
+	return &ErrNullReference{msg: msg}
+}
+
+// Error returns a human-readable error.
+func (err ErrNullReference) Error() string {
+	return err.msg
+}
+
+// ErrObjectDestroyed - the game object that a service object refers to no
+// longer exists, so the object cannot be used. For example, the part it
+// represents was destroyed, or the vessel it belongs to was recovered.
+type ErrObjectDestroyed struct {
+	msg string
+}
+
+// NewErrObjectDestroyed creates a new ErrObjectDestroyed.
+func NewErrObjectDestroyed(msg string) *ErrObjectDestroyed {
+	return &ErrObjectDestroyed{msg: msg}
+}
+
+// Error returns a human-readable error.
+func (err ErrObjectDestroyed) Error() string {
+	return err.msg
+}
+
+// ErrObjectNotLoaded - the game object that a service object refers to exists,
+// but is not loaded. For example, the game is loading, or the vessel carrying
+// the part is unloaded.
+type ErrObjectNotLoaded struct {
+	msg string
+}
+
+// NewErrObjectNotLoaded creates a new ErrObjectNotLoaded.
+func NewErrObjectNotLoaded(msg string) *ErrObjectNotLoaded {
+	return &ErrObjectNotLoaded{msg: msg}
+}
+
+// Error returns a human-readable error.
+func (err ErrObjectNotLoaded) Error() string {
+	return err.msg
+}
+
+// ErrOverflow - an arithmetic or conversion operation overflowed.
+type ErrOverflow struct {
+	msg string
+}
+
+// NewErrOverflow creates a new ErrOverflow.
+func NewErrOverflow(msg string) *ErrOverflow {
+	return &ErrOverflow{msg: msg}
+}
+
+// Error returns a human-readable error.
+func (err ErrOverflow) Error() string {
+	return err.msg
+}
+
+// ErrStreamRemoved - a stream was removed by the server, e.g. an event that has
+// finished.
+type ErrStreamRemoved struct {
+	msg string
+}
+
+// NewErrStreamRemoved creates a new ErrStreamRemoved.
+func NewErrStreamRemoved(msg string) *ErrStreamRemoved {
+	return &ErrStreamRemoved{msg: msg}
+}
+
+// Error returns a human-readable error.
+func (err ErrStreamRemoved) Error() string {
+	return err.msg
+}
+
+// ErrTimeout - an operation did not complete in the time allotted to it.
+type ErrTimeout struct {
+	msg string
+}
+
+// NewErrTimeout creates a new ErrTimeout.
+func NewErrTimeout(msg string) *ErrTimeout {
+	return &ErrTimeout{msg: msg}
+}
+
+// Error returns a human-readable error.
+func (err ErrTimeout) Error() string {
+	return err.msg
+}
+
+// ErrUnsupportedScene - the procedure is not available in the current game
+// scene.
+type ErrUnsupportedScene struct {
+	msg string
+}
+
+// NewErrUnsupportedScene creates a new ErrUnsupportedScene.
+func NewErrUnsupportedScene(msg string) *ErrUnsupportedScene {
+	return &ErrUnsupportedScene{msg: msg}
+}
+
+// Error returns a human-readable error.
+func (err ErrUnsupportedScene) Error() string {
+	return err.msg
+}
+
+// GameScene - the game scene. See <see cref="M:KRPC.GameScene" />.
 type GameScene int32
 
 const (
@@ -92,6 +279,20 @@ const (
 	GameScene_EditorVAB GameScene = 3
 	// The Space Plane Hangar.
 	GameScene_EditorSPH GameScene = 4
+	// The mission builder.
+	GameScene_MissionBuilder GameScene = 5
+	// The astronaut complex. This is a pseudo-scene, shown when the astronaut
+	// complex facility is open within the space center scene.
+	GameScene_AstronautComplex GameScene = 6
+	// Mission control. This is a pseudo-scene, shown when the mission control
+	// facility is open within the space center scene.
+	GameScene_MissionControl GameScene = 7
+	// Research and development. This is a pseudo-scene, shown when the research and
+	// development facility is open within the space center scene.
+	GameScene_ResearchAndDevelopment GameScene = 8
+	// The administration facility. This is a pseudo-scene, shown when the
+	// administration facility is open within the space center scene.
+	GameScene_Administration GameScene = 9
 )
 
 func (v GameScene) Value() int32 {
@@ -99,6 +300,55 @@ func (v GameScene) Value() int32 {
 }
 func (v *GameScene) SetValue(val int32) {
 	*v = GameScene(val)
+}
+
+/*
+TypeCode - the kind of a type, with the values of the communication
+protocol's type codes.
+*/
+type TypeCode int32
+
+const (
+	// A double precision floating point number.
+	TypeCode_Double TypeCode = 1
+	// A single precision floating point number.
+	TypeCode_Float TypeCode = 2
+	// A signed 32-bit integer.
+	TypeCode_SInt32 TypeCode = 3
+	// A signed 64-bit integer.
+	TypeCode_SInt64 TypeCode = 4
+	// An unsigned 32-bit integer.
+	TypeCode_UInt32 TypeCode = 5
+	// An unsigned 64-bit integer.
+	TypeCode_UInt64 TypeCode = 6
+	// A boolean.
+	TypeCode_Bool TypeCode = 7
+	// A string.
+	TypeCode_String TypeCode = 8
+	// A sequence of bytes.
+	TypeCode_Bytes TypeCode = 9
+	// A class defined by a service.
+	TypeCode_Class TypeCode = 100
+	// An enumeration defined by a service.
+	TypeCode_Enumeration TypeCode = 101
+	// A structure defined by a service.
+	TypeCode_Struct TypeCode = 102
+	// A tuple, with the types of its values in <see cref="M:KRPC.Type.Types" />.
+	TypeCode_Tuple TypeCode = 300
+	// A list, with the type of its values in <see cref="M:KRPC.Type.Types" />.
+	TypeCode_List TypeCode = 301
+	// A set, with the type of its values in <see cref="M:KRPC.Type.Types" />.
+	TypeCode_Set TypeCode = 302
+	// A dictionary, with the types of its keys and values in <see
+	// cref="M:KRPC.Type.Types" />.
+	TypeCode_Dictionary TypeCode = 303
+)
+
+func (v TypeCode) Value() int32 {
+	return int32(v)
+}
+func (v *TypeCode) SetValue(val int32) {
+	*v = TypeCode(val)
 }
 
 // Expression - a server side expression.
@@ -113,7 +363,7 @@ func NewExpression(id uint64, client *krpcgo.KRPCClient) *Expression {
 	return c
 }
 
-// Type - a server side expression.
+// Type - the type of a value a procedure takes or returns.
 type Type struct {
 	service.BaseClass
 }
@@ -136,16 +386,26 @@ func New(client *krpcgo.KRPCClient) *KRPC {
 	return &KRPC{Client: client}
 }
 
-// GetClientID - returns the identifier for the current client.
+// AddEvent - create an event from a server side function that evaluates to a
+// boolean value.
 //
 // Allowed game scenes: any.
-func (s *KRPC) GetClientID() ([]byte, error) {
+func (s *KRPC) AddEvent(function *Expression) (uint64, error) {
 	var err error
-	var vv []byte
+	var argBytes []byte
+	var vv uint64
 	request := &types.ProcedureCall{
-		Procedure: "GetClientID",
+		Procedure: "AddEvent",
 		Service:   "KRPC",
 	}
+	argBytes, err = encode.Marshal(function)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
 	result, err := s.Client.Call(request)
 	if err != nil {
 		return vv, tracerr.Wrap(err)
@@ -157,257 +417,186 @@ func (s *KRPC) GetClientID() ([]byte, error) {
 	return vv, nil
 }
 
-// GetClientIDStream - returns the identifier for the current client.
+// AddEventStream - create an event from a server side function that evaluates
+// to a boolean value.
 //
 // Allowed game scenes: any.
-func (s *KRPC) GetClientIDStream() (*krpcgo.Stream[[]byte], error) {
-	var err error
-	request := &types.ProcedureCall{
-		Procedure: "GetClientID",
-		Service:   "KRPC",
-	}
-	krpc := New(s.Client)
-	st, err := krpc.AddStream(request, true)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	rawStream := s.Client.GetStream(st.Id)
-	stream := krpcgo.MapStream(rawStream, func(b []byte) []byte {
-		var value []byte
-		encode.Unmarshal(b, &value)
-		return value
-	})
-	stream.AddCloser(func() error {
-		return tracerr.Wrap(krpc.RemoveStream(st.Id))
-	})
-	return stream, nil
-}
-
-// GetClientName - returns the name of the current client. This is an empty
-// string if the client has no name.
-//
-// Allowed game scenes: any.
-func (s *KRPC) GetClientName() (string, error) {
-	var err error
-	var vv string
-	request := &types.ProcedureCall{
-		Procedure: "GetClientName",
-		Service:   "KRPC",
-	}
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	return vv, nil
-}
-
-// GetClientNameStream - returns the name of the current client. This is an
-// empty string if the client has no name.
-//
-// Allowed game scenes: any.
-func (s *KRPC) GetClientNameStream() (*krpcgo.Stream[string], error) {
-	var err error
-	request := &types.ProcedureCall{
-		Procedure: "GetClientName",
-		Service:   "KRPC",
-	}
-	krpc := New(s.Client)
-	st, err := krpc.AddStream(request, true)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	rawStream := s.Client.GetStream(st.Id)
-	stream := krpcgo.MapStream(rawStream, func(b []byte) string {
-		var value string
-		encode.Unmarshal(b, &value)
-		return value
-	})
-	stream.AddCloser(func() error {
-		return tracerr.Wrap(krpc.RemoveStream(st.Id))
-	})
-	return stream, nil
-}
-
-// GetStatus - returns some information about the server, such as the version.
-//
-// Allowed game scenes: any.
-func (s *KRPC) GetStatus() (*types.Status, error) {
-	var err error
-	var vv types.Status
-	request := &types.ProcedureCall{
-		Procedure: "GetStatus",
-		Service:   "KRPC",
-	}
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	return &vv, nil
-}
-
-// GetServices - returns information on all services, procedures, classes,
-// properties etc. provided by the server. Can be used by client libraries to
-// automatically create functionality such as stubs.
-//
-// Allowed game scenes: any.
-func (s *KRPC) GetServices() (*types.Services, error) {
-	var err error
-	var vv types.Services
-	request := &types.ProcedureCall{
-		Procedure: "GetServices",
-		Service:   "KRPC",
-	}
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	return &vv, nil
-}
-
-// AddStream - add a streaming request and return its identifier.
-//
-// Allowed game scenes: any.
-func (s *KRPC) AddStream(call *types.ProcedureCall, start bool) (*types.Stream, error) {
-	var err error
-	var argBytes []byte
-	var vv types.Stream
-	request := &types.ProcedureCall{
-		Procedure: "AddStream",
-		Service:   "KRPC",
-	}
-	argBytes, err = encode.Marshal(call)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(start)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	return &vv, nil
-}
-
-// StartStream - start a previously added streaming request.
-//
-// Allowed game scenes: any.
-func (s *KRPC) StartStream(id uint64) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "StartStream",
-		Service:   "KRPC",
-	}
-	argBytes, err = encode.Marshal(id)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetStreamRate - set the update rate for a stream in Hz.
-//
-// Allowed game scenes: any.
-func (s *KRPC) SetStreamRate(id uint64, rate float32) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "SetStreamRate",
-		Service:   "KRPC",
-	}
-	argBytes, err = encode.Marshal(id)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(rate)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// RemoveStream - remove a streaming request.
-//
-// Allowed game scenes: any.
-func (s *KRPC) RemoveStream(id uint64) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "RemoveStream",
-		Service:   "KRPC",
-	}
-	argBytes, err = encode.Marshal(id)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// AddEvent - create an event from a server side expression.
-//
-// Allowed game scenes: any.
-func (s *KRPC) AddEvent(expression *Expression) error {
+func (s *KRPC) AddEventStream(function *Expression) (*krpcgo.Stream[uint64], error) {
 	var err error
 	var argBytes []byte
 	request := &types.ProcedureCall{
 		Procedure: "AddEvent",
 		Service:   "KRPC",
 	}
-	argBytes, err = encode.Marshal(expression)
+	argBytes, err = encode.Marshal(function)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) uint64 {
+		var value uint64
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// AddFunctionStream - add a stream of the value a server side function computes
+// on each update.
+//
+// Allowed game scenes: any.
+func (s *KRPC) AddFunctionStream(function *Expression) (uint64, error) {
+	var err error
+	var argBytes []byte
+	var vv uint64
+	request := &types.ProcedureCall{
+		Procedure: "AddFunctionStream",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(function)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// AddFunctionStreamStream - add a stream of the value a server side function
+// computes on each update.
+//
+// Allowed game scenes: any.
+func (s *KRPC) AddFunctionStreamStream(function *Expression) (*krpcgo.Stream[uint64], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "AddFunctionStream",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(function)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) uint64 {
+		var value uint64
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// AddStream - add a streaming request and return its identifier.
+//
+// Allowed game scenes: any.
+func (s *KRPC) AddStream(call *types.ProcedureCall) (uint64, error) {
+	var err error
+	var argBytes []byte
+	var vv uint64
+	request := &types.ProcedureCall{
+		Procedure: "AddStream",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(call)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// AddStreamStream - add a streaming request and return its identifier.
+//
+// Allowed game scenes: any.
+func (s *KRPC) AddStreamStream(call *types.ProcedureCall) (*krpcgo.Stream[uint64], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "AddStream",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(call)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) uint64 {
+		var value uint64
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// CompileFunction - compile a server side function, so that running, streaming
+// or adding it as an event does not compile it.
+//
+// Allowed game scenes: any.
+func (s *KRPC) CompileFunction(function *Expression) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "CompileFunction",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(function)
 	if err != nil {
 		return tracerr.Wrap(err)
 	}
@@ -422,112 +611,25 @@ func (s *KRPC) AddEvent(expression *Expression) error {
 	return nil
 }
 
-// Clients - a list of RPC clients that are currently connected to the server.
-// Each entry in the list is a clients identifier, name and address.
+// HasReturnType - whether the expression evaluates to a value.
 //
 // Allowed game scenes: any.
-func (s *KRPC) Clients() ([]types.Tuple3[[]byte, string, string], error) {
+func (s *Expression) HasReturnType() (bool, error) {
 	var err error
-	var vv []types.Tuple3[[]byte, string, string]
-	request := &types.ProcedureCall{
-		Procedure: "get_Clients",
-		Service:   "KRPC",
-	}
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	return vv, nil
-}
-
-// ClientsStream - a list of RPC clients that are currently connected to the
-// server. Each entry in the list is a clients identifier, name and address.
-//
-// Allowed game scenes: any.
-func (s *KRPC) ClientsStream() (*krpcgo.Stream[[]types.Tuple3[[]byte, string, string]], error) {
-	var err error
-	request := &types.ProcedureCall{
-		Procedure: "get_Clients",
-		Service:   "KRPC",
-	}
-	krpc := New(s.Client)
-	st, err := krpc.AddStream(request, true)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	rawStream := s.Client.GetStream(st.Id)
-	stream := krpcgo.MapStream(rawStream, func(b []byte) []types.Tuple3[[]byte, string, string] {
-		var value []types.Tuple3[[]byte, string, string]
-		encode.Unmarshal(b, &value)
-		return value
-	})
-	stream.AddCloser(func() error {
-		return tracerr.Wrap(krpc.RemoveStream(st.Id))
-	})
-	return stream, nil
-}
-
-// CurrentGameScene - get the current game scene.
-//
-// Allowed game scenes: any.
-func (s *KRPC) CurrentGameScene() (GameScene, error) {
-	var err error
-	var vv GameScene
-	request := &types.ProcedureCall{
-		Procedure: "get_CurrentGameScene",
-		Service:   "KRPC",
-	}
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	return vv, nil
-}
-
-// CurrentGameSceneStream - get the current game scene.
-//
-// Allowed game scenes: any.
-func (s *KRPC) CurrentGameSceneStream() (*krpcgo.Stream[GameScene], error) {
-	var err error
-	request := &types.ProcedureCall{
-		Procedure: "get_CurrentGameScene",
-		Service:   "KRPC",
-	}
-	krpc := New(s.Client)
-	st, err := krpc.AddStream(request, true)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	rawStream := s.Client.GetStream(st.Id)
-	stream := krpcgo.MapStream(rawStream, func(b []byte) GameScene {
-		var value GameScene
-		encode.Unmarshal(b, &value)
-		return value
-	})
-	stream.AddCloser(func() error {
-		return tracerr.Wrap(krpc.RemoveStream(st.Id))
-	})
-	return stream, nil
-}
-
-// Paused - whether the game is paused.
-//
-// Allowed game scenes: any.
-func (s *KRPC) Paused() (bool, error) {
-	var err error
+	var argBytes []byte
 	var vv bool
 	request := &types.ProcedureCall{
-		Procedure: "get_Paused",
+		Procedure: "Expression_get_HasReturnType",
 		Service:   "KRPC",
 	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
 	result, err := s.Client.Call(request)
 	if err != nil {
 		return vv, tracerr.Wrap(err)
@@ -539,71 +641,55 @@ func (s *KRPC) Paused() (bool, error) {
 	return vv, nil
 }
 
-// PausedStream - whether the game is paused.
+// HasReturnTypeStream - whether the expression evaluates to a value.
 //
 // Allowed game scenes: any.
-func (s *KRPC) PausedStream() (*krpcgo.Stream[bool], error) {
+func (s *Expression) HasReturnTypeStream() (*krpcgo.Stream[bool], error) {
 	var err error
+	var argBytes []byte
 	request := &types.ProcedureCall{
-		Procedure: "get_Paused",
+		Procedure: "Expression_get_HasReturnType",
 		Service:   "KRPC",
 	}
-	krpc := New(s.Client)
-	st, err := krpc.AddStream(request, true)
+	argBytes, err = encode.Marshal(s)
 	if err != nil {
 		return nil, tracerr.Wrap(err)
 	}
-	rawStream := s.Client.GetStream(st.Id)
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
 	stream := krpcgo.MapStream(rawStream, func(b []byte) bool {
 		var value bool
 		encode.Unmarshal(b, &value)
 		return value
 	})
 	stream.AddCloser(func() error {
-		return tracerr.Wrap(krpc.RemoveStream(st.Id))
+		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
 }
 
-// SetPaused - whether the game is paused.
+// ParameterTypes - the types of the function's parameters.
 //
 // Allowed game scenes: any.
-func (s *KRPC) SetPaused(value bool) error {
+func (s *Expression) ParameterTypes() ([]*Type, error) {
 	var err error
 	var argBytes []byte
+	var vv []*Type
 	request := &types.ProcedureCall{
-		Procedure: "set_Paused",
-		Service:   "KRPC",
-	}
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// ConstantDouble - a constant value of double precision floating point type.
-//
-// Allowed game scenes: any.
-func (s *Expression) ConstantDouble() (*Expression, error) {
-	var err error
-	var argBytes []byte
-	var vv Expression
-	request := &types.ProcedureCall{
-		Procedure: "Expression_static_ConstantDouble",
+		Procedure: "Expression_get_ParameterTypes",
 		Service:   "KRPC",
 	}
 	argBytes, err = encode.Marshal(s)
 	if err != nil {
-		return &vv, tracerr.Wrap(err)
+		return vv, tracerr.Wrap(err)
 	}
 	request.Arguments = append(request.Arguments, &types.Argument{
 		Position: uint32(0x0),
@@ -611,25 +697,65 @@ func (s *Expression) ConstantDouble() (*Expression, error) {
 	})
 	result, err := s.Client.Call(request)
 	if err != nil {
-		return &vv, tracerr.Wrap(err)
+		return vv, tracerr.Wrap(err)
 	}
 	err = encode.Unmarshal(result.Value, &vv)
 	if err != nil {
-		return &vv, tracerr.Wrap(err)
+		return vv, tracerr.Wrap(err)
 	}
-	vv.Client = s.Client
-	return &vv, nil
+	for _, v := range vv {
+		if v != nil {
+			v.Client = s.Client
+		}
+	}
+	return vv, nil
 }
 
-// ConstantFloat - a constant value of single precision floating point type.
+// ParameterTypesStream - the types of the function's parameters.
 //
 // Allowed game scenes: any.
-func (s *Expression) ConstantFloat() (*Expression, error) {
+func (s *Expression) ParameterTypesStream() (*krpcgo.Stream[[]*Type], error) {
 	var err error
 	var argBytes []byte
-	var vv Expression
 	request := &types.ProcedureCall{
-		Procedure: "Expression_static_ConstantFloat",
+		Procedure: "Expression_get_ParameterTypes",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) []*Type {
+		var value []*Type
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// ReturnType - the type of the value the expression evaluates to. Throws an
+// exception if the value cannot be sent to a client.
+//
+// Allowed game scenes: any.
+func (s *Expression) ReturnType() (*Type, error) {
+	var err error
+	var argBytes []byte
+	var vv Type
+	request := &types.ProcedureCall{
+		Procedure: "Expression_get_ReturnType",
 		Service:   "KRPC",
 	}
 	argBytes, err = encode.Marshal(s)
@@ -644,511 +770,8 @@ func (s *Expression) ConstantFloat() (*Expression, error) {
 	if err != nil {
 		return &vv, tracerr.Wrap(err)
 	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	vv.Client = s.Client
-	return &vv, nil
-}
-
-// ConstantInt - a constant value of integer type.
-//
-// Allowed game scenes: any.
-func (s *Expression) ConstantInt() (*Expression, error) {
-	var err error
-	var argBytes []byte
-	var vv Expression
-	request := &types.ProcedureCall{
-		Procedure: "Expression_static_ConstantInt",
-		Service:   "KRPC",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	vv.Client = s.Client
-	return &vv, nil
-}
-
-// ConstantBool - a constant value of boolean type.
-//
-// Allowed game scenes: any.
-func (s *Expression) ConstantBool() (*Expression, error) {
-	var err error
-	var argBytes []byte
-	var vv Expression
-	request := &types.ProcedureCall{
-		Procedure: "Expression_static_ConstantBool",
-		Service:   "KRPC",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	vv.Client = s.Client
-	return &vv, nil
-}
-
-// ConstantString - a constant value of string type.
-//
-// Allowed game scenes: any.
-func (s *Expression) ConstantString() (*Expression, error) {
-	var err error
-	var argBytes []byte
-	var vv Expression
-	request := &types.ProcedureCall{
-		Procedure: "Expression_static_ConstantString",
-		Service:   "KRPC",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	vv.Client = s.Client
-	return &vv, nil
-}
-
-// Call - an RPC call.
-//
-// Allowed game scenes: any.
-func (s *Expression) Call() (*Expression, error) {
-	var err error
-	var argBytes []byte
-	var vv Expression
-	request := &types.ProcedureCall{
-		Procedure: "Expression_static_Call",
-		Service:   "KRPC",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	vv.Client = s.Client
-	return &vv, nil
-}
-
-// Equal - equality comparison.
-//
-// Allowed game scenes: any.
-func (s *Expression) Equal(arg1 *Expression) (*Expression, error) {
-	var err error
-	var argBytes []byte
-	var vv Expression
-	request := &types.ProcedureCall{
-		Procedure: "Expression_static_Equal",
-		Service:   "KRPC",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(arg1)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	vv.Client = s.Client
-	return &vv, nil
-}
-
-// NotEqual - inequality comparison.
-//
-// Allowed game scenes: any.
-func (s *Expression) NotEqual(arg1 *Expression) (*Expression, error) {
-	var err error
-	var argBytes []byte
-	var vv Expression
-	request := &types.ProcedureCall{
-		Procedure: "Expression_static_NotEqual",
-		Service:   "KRPC",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(arg1)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	vv.Client = s.Client
-	return &vv, nil
-}
-
-// GreaterThan - greater than numerical comparison.
-//
-// Allowed game scenes: any.
-func (s *Expression) GreaterThan(arg1 *Expression) (*Expression, error) {
-	var err error
-	var argBytes []byte
-	var vv Expression
-	request := &types.ProcedureCall{
-		Procedure: "Expression_static_GreaterThan",
-		Service:   "KRPC",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(arg1)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	vv.Client = s.Client
-	return &vv, nil
-}
-
-// GreaterThanOrEqual - greater than or equal numerical comparison.
-//
-// Allowed game scenes: any.
-func (s *Expression) GreaterThanOrEqual(arg1 *Expression) (*Expression, error) {
-	var err error
-	var argBytes []byte
-	var vv Expression
-	request := &types.ProcedureCall{
-		Procedure: "Expression_static_GreaterThanOrEqual",
-		Service:   "KRPC",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(arg1)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	vv.Client = s.Client
-	return &vv, nil
-}
-
-// LessThan - less than numerical comparison.
-//
-// Allowed game scenes: any.
-func (s *Expression) LessThan(arg1 *Expression) (*Expression, error) {
-	var err error
-	var argBytes []byte
-	var vv Expression
-	request := &types.ProcedureCall{
-		Procedure: "Expression_static_LessThan",
-		Service:   "KRPC",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(arg1)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	vv.Client = s.Client
-	return &vv, nil
-}
-
-// LessThanOrEqual - less than or equal numerical comparison.
-//
-// Allowed game scenes: any.
-func (s *Expression) LessThanOrEqual(arg1 *Expression) (*Expression, error) {
-	var err error
-	var argBytes []byte
-	var vv Expression
-	request := &types.ProcedureCall{
-		Procedure: "Expression_static_LessThanOrEqual",
-		Service:   "KRPC",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(arg1)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	vv.Client = s.Client
-	return &vv, nil
-}
-
-// And - boolean and operator.
-//
-// Allowed game scenes: any.
-func (s *Expression) And(arg1 *Expression) (*Expression, error) {
-	var err error
-	var argBytes []byte
-	var vv Expression
-	request := &types.ProcedureCall{
-		Procedure: "Expression_static_And",
-		Service:   "KRPC",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(arg1)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	vv.Client = s.Client
-	return &vv, nil
-}
-
-// Or - boolean or operator.
-//
-// Allowed game scenes: any.
-func (s *Expression) Or(arg1 *Expression) (*Expression, error) {
-	var err error
-	var argBytes []byte
-	var vv Expression
-	request := &types.ProcedureCall{
-		Procedure: "Expression_static_Or",
-		Service:   "KRPC",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(arg1)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	vv.Client = s.Client
-	return &vv, nil
-}
-
-// ExclusiveOr - boolean exclusive-or operator.
-//
-// Allowed game scenes: any.
-func (s *Expression) ExclusiveOr(arg1 *Expression) (*Expression, error) {
-	var err error
-	var argBytes []byte
-	var vv Expression
-	request := &types.ProcedureCall{
-		Procedure: "Expression_static_ExclusiveOr",
-		Service:   "KRPC",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(arg1)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	vv.Client = s.Client
-	return &vv, nil
-}
-
-// Not - boolean negation operator.
-//
-// Allowed game scenes: any.
-func (s *Expression) Not() (*Expression, error) {
-	var err error
-	var argBytes []byte
-	var vv Expression
-	request := &types.ProcedureCall{
-		Procedure: "Expression_static_Not",
-		Service:   "KRPC",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
+	if result.IsNull {
+		return nil, nil
 	}
 	err = encode.Unmarshal(result.Value, &vv)
 	if err != nil {
@@ -1189,6 +812,9 @@ func (s *Expression) Add(arg1 *Expression) (*Expression, error) {
 	if err != nil {
 		return &vv, tracerr.Wrap(err)
 	}
+	if result.IsNull {
+		return nil, nil
+	}
 	err = encode.Unmarshal(result.Value, &vv)
 	if err != nil {
 		return &vv, tracerr.Wrap(err)
@@ -1197,15 +823,151 @@ func (s *Expression) Add(arg1 *Expression) (*Expression, error) {
 	return &vv, nil
 }
 
-// Subtract - numerical subtraction.
+// Aggregate - the result of applying an accumulator function over a collection.
 //
 // Allowed game scenes: any.
-func (s *Expression) Subtract(arg1 *Expression) (*Expression, error) {
+func (s *Expression) Aggregate(f *Expression) (*Expression, error) {
 	var err error
 	var argBytes []byte
 	var vv Expression
 	request := &types.ProcedureCall{
-		Procedure: "Expression_static_Subtract",
+		Procedure: "Expression_static_Aggregate",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(f)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// AggregateWithSeed - the result of applying an accumulator function over a
+// collection, starting from a seed.
+//
+// Allowed game scenes: any.
+func (s *Expression) AggregateWithSeed(seed *Expression, f *Expression) (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_AggregateWithSeed",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(seed)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(f)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x2),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// All - whether a predicate function returns true for every value of a
+// collection.
+//
+// Allowed game scenes: any.
+func (s *Expression) All(predicate *Expression) (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_All",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(predicate)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// And - logical or bitwise and, which evaluates both operands.
+//
+// Allowed game scenes: any.
+func (s *Expression) And(arg1 *Expression) (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_And",
 		Service:   "KRPC",
 	}
 	argBytes, err = encode.Marshal(s)
@@ -1228,6 +990,9 @@ func (s *Expression) Subtract(arg1 *Expression) (*Expression, error) {
 	if err != nil {
 		return &vv, tracerr.Wrap(err)
 	}
+	if result.IsNull {
+		return nil, nil
+	}
 	err = encode.Unmarshal(result.Value, &vv)
 	if err != nil {
 		return &vv, tracerr.Wrap(err)
@@ -1236,15 +1001,577 @@ func (s *Expression) Subtract(arg1 *Expression) (*Expression, error) {
 	return &vv, nil
 }
 
-// Multiply - numerical multiplication.
+// Any - whether a predicate function returns true for any value of a
+// collection.
 //
 // Allowed game scenes: any.
-func (s *Expression) Multiply(arg1 *Expression) (*Expression, error) {
+func (s *Expression) Any(predicate *Expression) (*Expression, error) {
 	var err error
 	var argBytes []byte
 	var vv Expression
 	request := &types.ProcedureCall{
-		Procedure: "Expression_static_Multiply",
+		Procedure: "Expression_static_Any",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(predicate)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// Append - a statement adding a value to a list or a set.
+//
+// Allowed game scenes: any.
+func (s *Expression) Append(value *Expression) (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_Append",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// Assign - an assignment to a local variable, state variable or function
+// parameter.
+//
+// Allowed game scenes: any.
+func (s *Expression) Assign(value *Expression) (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_Assign",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// Average - the average of the values of a collection.
+//
+// Allowed game scenes: any.
+func (s *Expression) Average() (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_Average",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// Block - a block of statements, whose value is that of its last statement.
+//
+// Allowed game scenes: any.
+func (s *Expression) Block() (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_Block",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// BlockWithVariables - a block of statements with local variables.
+//
+// Allowed game scenes: any.
+func (s *Expression) BlockWithVariables(statements []*Expression) (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_BlockWithVariables",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(statements)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// Break - a break statement, which ends the enclosing loop or <see
+// cref="M:KRPC.Expression.Switch" />.
+//
+// Allowed game scenes: any.
+func (s *Expression) Break() (*Expression, error) {
+	var err error
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_Break",
+		Service:   "KRPC",
+	}
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// BuildDictionary - a dictionary built from a collection, with a key and a
+// value computed from each element.
+//
+// Allowed game scenes: any.
+func (s *Expression) BuildDictionary(keyFunc *Expression, valueFunc *Expression) (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_BuildDictionary",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(keyFunc)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(valueFunc)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x2),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// Call - an RPC call.
+//
+// Allowed game scenes: any.
+func (s *Expression) Call() (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_Call",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// CallWithArguments - an RPC call, with its arguments computed by expressions.
+//
+// Allowed game scenes: any.
+func (s *Expression) CallWithArguments(args map[int32]*Expression) (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_CallWithArguments",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(args)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// Cast - a value cast to the given type.
+//
+// Allowed game scenes: any.
+func (s *Expression) Cast(t *Type) (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_Cast",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(t)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// Clear - a statement removing every value from a list or a set, or every entry
+// from a dictionary.
+//
+// Allowed game scenes: any.
+func (s *Expression) Clear() (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_Clear",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// Concat - the values of one collection followed by those of another.
+//
+// Allowed game scenes: any.
+func (s *Expression) Concat(arg2 *Expression) (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_Concat",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(arg2)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// Conditional - the second argument if the condition is true, and the third
+// argument otherwise.
+//
+// Allowed game scenes: any.
+func (s *Expression) Conditional(ifTrue *Expression, ifFalse *Expression) (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_Conditional",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(ifTrue)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(ifFalse)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x2),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// ConditionalAnd - logical and, which evaluates the second operand only when
+// the first is true.
+//
+// Allowed game scenes: any.
+func (s *Expression) ConditionalAnd(arg1 *Expression) (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_ConditionalAnd",
 		Service:   "KRPC",
 	}
 	argBytes, err = encode.Marshal(s)
@@ -1266,6 +1593,1113 @@ func (s *Expression) Multiply(arg1 *Expression) (*Expression, error) {
 	result, err := s.Client.Call(request)
 	if err != nil {
 		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// ConditionalOr - logical or, which evaluates the second operand only when the
+// first is false.
+//
+// Allowed game scenes: any.
+func (s *Expression) ConditionalOr(arg1 *Expression) (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_ConditionalOr",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(arg1)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// ConstantBool - a constant value of boolean type.
+//
+// Allowed game scenes: any.
+func (s *Expression) ConstantBool() (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_ConstantBool",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// ConstantBytes - a constant value of bytes type.
+//
+// Allowed game scenes: any.
+func (s *Expression) ConstantBytes() (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_ConstantBytes",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// ConstantDouble - a constant value of double precision floating point type.
+//
+// Allowed game scenes: any.
+func (s *Expression) ConstantDouble() (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_ConstantDouble",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// ConstantEnum - a constant value of an enumeration a service defines.
+//
+// Allowed game scenes: any.
+func (s *Expression) ConstantEnum(name string, value int32) (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_ConstantEnum",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(name)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x2),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// ConstantEnumById - a constant value of an enumeration a service defines,
+// named by ids.
+//
+// Allowed game scenes: any.
+func (s *Expression) ConstantEnumById(enumerationId uint32, value int32) (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_ConstantEnumById",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(enumerationId)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x2),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// ConstantFloat - a constant value of single precision floating point type.
+//
+// Allowed game scenes: any.
+func (s *Expression) ConstantFloat() (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_ConstantFloat",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// ConstantInt - a constant value of integer type.
+//
+// Allowed game scenes: any.
+func (s *Expression) ConstantInt() (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_ConstantInt",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// ConstantLong - a constant value of long integer type.
+//
+// Allowed game scenes: any.
+func (s *Expression) ConstantLong() (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_ConstantLong",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// ConstantNull - a null constant of the given type.
+//
+// Allowed game scenes: any.
+func (s *Expression) ConstantNull() (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_ConstantNull",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// ConstantObject - a constant object, an instance of a class a service defines.
+//
+// Allowed game scenes: any.
+func (s *Expression) ConstantObject() (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_ConstantObject",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// ConstantString - a constant value of string type.
+//
+// Allowed game scenes: any.
+func (s *Expression) ConstantString() (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_ConstantString",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// ConstantUInt - a constant value of unsigned integer type.
+//
+// Allowed game scenes: any.
+func (s *Expression) ConstantUInt() (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_ConstantUInt",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// ConstantULong - a constant value of unsigned long integer type.
+//
+// Allowed game scenes: any.
+func (s *Expression) ConstantULong() (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_ConstantULong",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// Contains - whether a collection contains a value.
+//
+// Allowed game scenes: any.
+func (s *Expression) Contains(value *Expression) (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_Contains",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// ContainsKey - whether a dictionary contains a key.
+//
+// Allowed game scenes: any.
+func (s *Expression) ContainsKey(key *Expression) (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_ContainsKey",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(key)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// Continue - a continue statement, which skips to the next iteration of the
+// enclosing loop.
+//
+// Allowed game scenes: any.
+func (s *Expression) Continue() (*Expression, error) {
+	var err error
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_Continue",
+		Service:   "KRPC",
+	}
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// ConvertToString - the string representation of a value.
+//
+// Allowed game scenes: any.
+func (s *Expression) ConvertToString() (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_ConvertToString",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// Count - the number of values in a collection.
+//
+// Allowed game scenes: any.
+func (s *Expression) Count() (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_Count",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// CreateDictionary - a dictionary of the given keys and corresponding values,
+// with numbers widened to their common type. Throws an exception if there are
+// no keys, the counts differ, the keys are not of a valid key type, or a key is
+// null.
+//
+// Allowed game scenes: any.
+func (s *Expression) CreateDictionary(values []*Expression) (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_CreateDictionary",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(values)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// CreateEmptyDictionary - an empty dictionary of the given key and value types.
+// Throws an exception if the key type is nullable or not a valid key type.
+//
+// Allowed game scenes: any.
+func (s *Expression) CreateEmptyDictionary(valueType *Type) (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_CreateEmptyDictionary",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(valueType)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// CreateEmptyList - an empty list of the given value type.
+//
+// Allowed game scenes: any.
+func (s *Expression) CreateEmptyList() (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_CreateEmptyList",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// CreateEmptySet - an empty set of the given value type. Throws an exception if
+// the value type is nullable.
+//
+// Allowed game scenes: any.
+func (s *Expression) CreateEmptySet() (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_CreateEmptySet",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// CreateList - a list of the given values, with numbers widened to their common
+// type. Throws an exception if there are no values.
+//
+// Allowed game scenes: any.
+func (s *Expression) CreateList() (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_CreateList",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// CreateSet - a set of the given values, with numbers widened to their common
+// type. Throws an exception if there are no values, or a value is null.
+//
+// Allowed game scenes: any.
+func (s *Expression) CreateSet() (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_CreateSet",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// CreateStruct - a structure with the given field values. Throws an exception
+// if the field values do not match its fields.
+//
+// Allowed game scenes: any.
+func (s *Expression) CreateStruct(fieldValues []*Expression) (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_CreateStruct",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(fieldValues)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// CreateTuple - a tuple of the given elements. Throws an exception if there are
+// no elements or more than seven.
+//
+// Allowed game scenes: any.
+func (s *Expression) CreateTuple() (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_CreateTuple",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// DictionaryKeys - the keys of a dictionary, as a list.
+//
+// Allowed game scenes: any.
+func (s *Expression) DictionaryKeys() (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_DictionaryKeys",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// DictionaryValues - the values of a dictionary, as a list.
+//
+// Allowed game scenes: any.
+func (s *Expression) DictionaryValues() (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_DictionaryValues",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// Distinct - the values of a collection with duplicates removed, keeping the
+// first occurrence of each.
+//
+// Allowed game scenes: any.
+func (s *Expression) Distinct() (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_Distinct",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
 	}
 	err = encode.Unmarshal(result.Value, &vv)
 	if err != nil {
@@ -1306,6 +2740,9 @@ func (s *Expression) Divide(arg1 *Expression) (*Expression, error) {
 	if err != nil {
 		return &vv, tracerr.Wrap(err)
 	}
+	if result.IsNull {
+		return nil, nil
+	}
 	err = encode.Unmarshal(result.Value, &vv)
 	if err != nil {
 		return &vv, tracerr.Wrap(err)
@@ -1314,15 +2751,57 @@ func (s *Expression) Divide(arg1 *Expression) (*Expression, error) {
 	return &vv, nil
 }
 
-// Modulo - numerical modulo operator.
+// ElementAt - the value at the given position in a collection.
 //
 // Allowed game scenes: any.
-func (s *Expression) Modulo(arg1 *Expression) (*Expression, error) {
+func (s *Expression) ElementAt(index *Expression) (*Expression, error) {
 	var err error
 	var argBytes []byte
 	var vv Expression
 	request := &types.ProcedureCall{
-		Procedure: "Expression_static_Modulo",
+		Procedure: "Expression_static_ElementAt",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(index)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// Equal - equality comparison.
+//
+// Allowed game scenes: any.
+func (s *Expression) Equal(arg1 *Expression) (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_Equal",
 		Service:   "KRPC",
 	}
 	argBytes, err = encode.Marshal(s)
@@ -1345,6 +2824,9 @@ func (s *Expression) Modulo(arg1 *Expression) (*Expression, error) {
 	if err != nil {
 		return &vv, tracerr.Wrap(err)
 	}
+	if result.IsNull {
+		return nil, nil
+	}
 	err = encode.Unmarshal(result.Value, &vv)
 	if err != nil {
 		return &vv, tracerr.Wrap(err)
@@ -1353,15 +2835,58 @@ func (s *Expression) Modulo(arg1 *Expression) (*Expression, error) {
 	return &vv, nil
 }
 
-// Power - numerical power operator.
+// Except - the values of the first collection that are not in the second, with
+// duplicates removed.
 //
 // Allowed game scenes: any.
-func (s *Expression) Power(arg1 *Expression) (*Expression, error) {
+func (s *Expression) Except(arg2 *Expression) (*Expression, error) {
 	var err error
 	var argBytes []byte
 	var vv Expression
 	request := &types.ProcedureCall{
-		Procedure: "Expression_static_Power",
+		Procedure: "Expression_static_Except",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(arg2)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// ExclusiveOr - logical or bitwise exclusive or.
+//
+// Allowed game scenes: any.
+func (s *Expression) ExclusiveOr(arg1 *Expression) (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_ExclusiveOr",
 		Service:   "KRPC",
 	}
 	argBytes, err = encode.Marshal(s)
@@ -1384,6 +2909,9 @@ func (s *Expression) Power(arg1 *Expression) (*Expression, error) {
 	if err != nil {
 		return &vv, tracerr.Wrap(err)
 	}
+	if result.IsNull {
+		return nil, nil
+	}
 	err = encode.Unmarshal(result.Value, &vv)
 	if err != nil {
 		return &vv, tracerr.Wrap(err)
@@ -1392,15 +2920,228 @@ func (s *Expression) Power(arg1 *Expression) (*Expression, error) {
 	return &vv, nil
 }
 
-// LeftShift - bitwise left shift.
+// First - the first value of a collection.
 //
 // Allowed game scenes: any.
-func (s *Expression) LeftShift(arg1 *Expression) (*Expression, error) {
+func (s *Expression) First() (*Expression, error) {
 	var err error
 	var argBytes []byte
 	var vv Expression
 	request := &types.ProcedureCall{
-		Procedure: "Expression_static_LeftShift",
+		Procedure: "Expression_static_First",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// ForEach - a loop that evaluates the body once for each value of a collection.
+//
+// Allowed game scenes: any.
+func (s *Expression) ForEach(collection *Expression, body *Expression) (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_ForEach",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(collection)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(body)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x2),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// Get - an element of a tuple, list or dictionary.
+//
+// Allowed game scenes: any.
+func (s *Expression) Get(index *Expression) (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_Get",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(index)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// GetField - the value of a field of a structure. Throws an exception if the
+// value is not a structure, or has no field of the given name.
+//
+// Allowed game scenes: any.
+func (s *Expression) GetField(name string) (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_GetField",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(name)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// GetFieldByIndex - the value of a field of a structure, named by its position.
+// Throws an exception if the value is not a structure, or the index is out of
+// range.
+//
+// Allowed game scenes: any.
+func (s *Expression) GetFieldByIndex(index int32) (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_GetFieldByIndex",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(index)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// GreaterThan - greater than numerical comparison.
+//
+// Allowed game scenes: any.
+func (s *Expression) GreaterThan(arg1 *Expression) (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_GreaterThan",
 		Service:   "KRPC",
 	}
 	argBytes, err = encode.Marshal(s)
@@ -1423,6 +3164,9 @@ func (s *Expression) LeftShift(arg1 *Expression) (*Expression, error) {
 	if err != nil {
 		return &vv, tracerr.Wrap(err)
 	}
+	if result.IsNull {
+		return nil, nil
+	}
 	err = encode.Unmarshal(result.Value, &vv)
 	if err != nil {
 		return &vv, tracerr.Wrap(err)
@@ -1431,15 +3175,15 @@ func (s *Expression) LeftShift(arg1 *Expression) (*Expression, error) {
 	return &vv, nil
 }
 
-// RightShift - bitwise right shift.
+// GreaterThanOrEqual - greater than or equal numerical comparison.
 //
 // Allowed game scenes: any.
-func (s *Expression) RightShift(arg1 *Expression) (*Expression, error) {
+func (s *Expression) GreaterThanOrEqual(arg1 *Expression) (*Expression, error) {
 	var err error
 	var argBytes []byte
 	var vv Expression
 	request := &types.ProcedureCall{
-		Procedure: "Expression_static_RightShift",
+		Procedure: "Expression_static_GreaterThanOrEqual",
 		Service:   "KRPC",
 	}
 	argBytes, err = encode.Marshal(s)
@@ -1462,6 +3206,9 @@ func (s *Expression) RightShift(arg1 *Expression) (*Expression, error) {
 	if err != nil {
 		return &vv, tracerr.Wrap(err)
 	}
+	if result.IsNull {
+		return nil, nil
+	}
 	err = encode.Unmarshal(result.Value, &vv)
 	if err != nil {
 		return &vv, tracerr.Wrap(err)
@@ -1470,15 +3217,16 @@ func (s *Expression) RightShift(arg1 *Expression) (*Expression, error) {
 	return &vv, nil
 }
 
-// Cast - perform a cast to the given type.
+// GroupBy - the values of a collection grouped by the key a function produces
+// for each of them.
 //
 // Allowed game scenes: any.
-func (s *Expression) Cast(t *Type) (*Expression, error) {
+func (s *Expression) GroupBy(key *Expression) (*Expression, error) {
 	var err error
 	var argBytes []byte
 	var vv Expression
 	request := &types.ProcedureCall{
-		Procedure: "Expression_static_Cast",
+		Procedure: "Expression_static_GroupBy",
 		Service:   "KRPC",
 	}
 	argBytes, err = encode.Marshal(s)
@@ -1489,7 +3237,7 @@ func (s *Expression) Cast(t *Type) (*Expression, error) {
 		Position: uint32(0x0),
 		Value:    argBytes,
 	})
-	argBytes, err = encode.Marshal(t)
+	argBytes, err = encode.Marshal(key)
 	if err != nil {
 		return &vv, tracerr.Wrap(err)
 	}
@@ -1501,44 +3249,8 @@ func (s *Expression) Cast(t *Type) (*Expression, error) {
 	if err != nil {
 		return &vv, tracerr.Wrap(err)
 	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	vv.Client = s.Client
-	return &vv, nil
-}
-
-// Parameter - a named parameter of type double.
-//
-// Allowed game scenes: any.
-func (s *Expression) Parameter(t *Type) (*Expression, error) {
-	var err error
-	var argBytes []byte
-	var vv Expression
-	request := &types.ProcedureCall{
-		Procedure: "Expression_static_Parameter",
-		Service:   "KRPC",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(t)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
+	if result.IsNull {
+		return nil, nil
 	}
 	err = encode.Unmarshal(result.Value, &vv)
 	if err != nil {
@@ -1548,15 +3260,15 @@ func (s *Expression) Parameter(t *Type) (*Expression, error) {
 	return &vv, nil
 }
 
-// Function - a function.
+// IfThen - an if statement, with no value.
 //
 // Allowed game scenes: any.
-func (s *Expression) Function(body *Expression) (*Expression, error) {
+func (s *Expression) IfThen(body *Expression) (*Expression, error) {
 	var err error
 	var argBytes []byte
 	var vv Expression
 	request := &types.ProcedureCall{
-		Procedure: "Expression_static_Function",
+		Procedure: "Expression_static_IfThen",
 		Service:   "KRPC",
 	}
 	argBytes, err = encode.Marshal(s)
@@ -1578,6 +3290,101 @@ func (s *Expression) Function(body *Expression) (*Expression, error) {
 	result, err := s.Client.Call(request)
 	if err != nil {
 		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// IfThenElse - an if-else statement, with no value.
+//
+// Allowed game scenes: any.
+func (s *Expression) IfThenElse(body *Expression, elseBody *Expression) (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_IfThenElse",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(body)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(elseBody)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x2),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// Intersect - the values in both of two collections, with duplicates removed.
+//
+// Allowed game scenes: any.
+func (s *Expression) Intersect(arg2 *Expression) (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_Intersect",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(arg2)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
 	}
 	err = encode.Unmarshal(result.Value, &vv)
 	if err != nil {
@@ -1618,6 +3425,9 @@ func (s *Expression) Invoke(args map[string]*Expression) (*Expression, error) {
 	if err != nil {
 		return &vv, tracerr.Wrap(err)
 	}
+	if result.IsNull {
+		return nil, nil
+	}
 	err = encode.Unmarshal(result.Value, &vv)
 	if err != nil {
 		return &vv, tracerr.Wrap(err)
@@ -1626,15 +3436,16 @@ func (s *Expression) Invoke(args map[string]*Expression) (*Expression, error) {
 	return &vv, nil
 }
 
-// CreateTuple - construct a tuple.
+// IsNull - whether a value is null. Throws an exception if the type of the
+// value cannot be null.
 //
 // Allowed game scenes: any.
-func (s *Expression) CreateTuple() (*Expression, error) {
+func (s *Expression) IsNull() (*Expression, error) {
 	var err error
 	var argBytes []byte
 	var vv Expression
 	request := &types.ProcedureCall{
-		Procedure: "Expression_static_CreateTuple",
+		Procedure: "Expression_static_IsNull",
 		Service:   "KRPC",
 	}
 	argBytes, err = encode.Marshal(s)
@@ -1649,6 +3460,9 @@ func (s *Expression) CreateTuple() (*Expression, error) {
 	if err != nil {
 		return &vv, tracerr.Wrap(err)
 	}
+	if result.IsNull {
+		return nil, nil
+	}
 	err = encode.Unmarshal(result.Value, &vv)
 	if err != nil {
 		return &vv, tracerr.Wrap(err)
@@ -1657,15 +3471,15 @@ func (s *Expression) CreateTuple() (*Expression, error) {
 	return &vv, nil
 }
 
-// CreateList - construct a list.
+// Lambda - a function with the given parameters and body.
 //
 // Allowed game scenes: any.
-func (s *Expression) CreateList() (*Expression, error) {
+func (s *Expression) Lambda(body *Expression) (*Expression, error) {
 	var err error
 	var argBytes []byte
 	var vv Expression
 	request := &types.ProcedureCall{
-		Procedure: "Expression_static_CreateList",
+		Procedure: "Expression_static_Lambda",
 		Service:   "KRPC",
 	}
 	argBytes, err = encode.Marshal(s)
@@ -1676,70 +3490,7 @@ func (s *Expression) CreateList() (*Expression, error) {
 		Position: uint32(0x0),
 		Value:    argBytes,
 	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	vv.Client = s.Client
-	return &vv, nil
-}
-
-// CreateSet - construct a set.
-//
-// Allowed game scenes: any.
-func (s *Expression) CreateSet() (*Expression, error) {
-	var err error
-	var argBytes []byte
-	var vv Expression
-	request := &types.ProcedureCall{
-		Procedure: "Expression_static_CreateSet",
-		Service:   "KRPC",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	vv.Client = s.Client
-	return &vv, nil
-}
-
-// CreateDictionary - construct a dictionary, from a list of corresponding keys
-// and values.
-//
-// Allowed game scenes: any.
-func (s *Expression) CreateDictionary(values []*Expression) (*Expression, error) {
-	var err error
-	var argBytes []byte
-	var vv Expression
-	request := &types.ProcedureCall{
-		Procedure: "Expression_static_CreateDictionary",
-		Service:   "KRPC",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(values)
+	argBytes, err = encode.Marshal(body)
 	if err != nil {
 		return &vv, tracerr.Wrap(err)
 	}
@@ -1751,6 +3502,9 @@ func (s *Expression) CreateDictionary(values []*Expression) (*Expression, error)
 	if err != nil {
 		return &vv, tracerr.Wrap(err)
 	}
+	if result.IsNull {
+		return nil, nil
+	}
 	err = encode.Unmarshal(result.Value, &vv)
 	if err != nil {
 		return &vv, tracerr.Wrap(err)
@@ -1759,15 +3513,15 @@ func (s *Expression) CreateDictionary(values []*Expression) (*Expression, error)
 	return &vv, nil
 }
 
-// ToList - convert a collection to a list.
+// Last - the last value of a collection.
 //
 // Allowed game scenes: any.
-func (s *Expression) ToList() (*Expression, error) {
+func (s *Expression) Last() (*Expression, error) {
 	var err error
 	var argBytes []byte
 	var vv Expression
 	request := &types.ProcedureCall{
-		Procedure: "Expression_static_ToList",
+		Procedure: "Expression_static_Last",
 		Service:   "KRPC",
 	}
 	argBytes, err = encode.Marshal(s)
@@ -1782,6 +3536,9 @@ func (s *Expression) ToList() (*Expression, error) {
 	if err != nil {
 		return &vv, tracerr.Wrap(err)
 	}
+	if result.IsNull {
+		return nil, nil
+	}
 	err = encode.Unmarshal(result.Value, &vv)
 	if err != nil {
 		return &vv, tracerr.Wrap(err)
@@ -1790,15 +3547,15 @@ func (s *Expression) ToList() (*Expression, error) {
 	return &vv, nil
 }
 
-// ToSet - convert a collection to a set.
+// LeftShift - bitwise left shift.
 //
 // Allowed game scenes: any.
-func (s *Expression) ToSet() (*Expression, error) {
+func (s *Expression) LeftShift(arg1 *Expression) (*Expression, error) {
 	var err error
 	var argBytes []byte
 	var vv Expression
 	request := &types.ProcedureCall{
-		Procedure: "Expression_static_ToSet",
+		Procedure: "Expression_static_LeftShift",
 		Service:   "KRPC",
 	}
 	argBytes, err = encode.Marshal(s)
@@ -1809,38 +3566,7 @@ func (s *Expression) ToSet() (*Expression, error) {
 		Position: uint32(0x0),
 		Value:    argBytes,
 	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	vv.Client = s.Client
-	return &vv, nil
-}
-
-// Get - access an element in a tuple, list or dictionary.
-//
-// Allowed game scenes: any.
-func (s *Expression) Get(index *Expression) (*Expression, error) {
-	var err error
-	var argBytes []byte
-	var vv Expression
-	request := &types.ProcedureCall{
-		Procedure: "Expression_static_Get",
-		Service:   "KRPC",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(index)
+	argBytes, err = encode.Marshal(arg1)
 	if err != nil {
 		return &vv, tracerr.Wrap(err)
 	}
@@ -1852,6 +3578,9 @@ func (s *Expression) Get(index *Expression) (*Expression, error) {
 	if err != nil {
 		return &vv, tracerr.Wrap(err)
 	}
+	if result.IsNull {
+		return nil, nil
+	}
 	err = encode.Unmarshal(result.Value, &vv)
 	if err != nil {
 		return &vv, tracerr.Wrap(err)
@@ -1860,15 +3589,15 @@ func (s *Expression) Get(index *Expression) (*Expression, error) {
 	return &vv, nil
 }
 
-// Count - number of elements in a collection.
+// LessThan - less than numerical comparison.
 //
 // Allowed game scenes: any.
-func (s *Expression) Count() (*Expression, error) {
+func (s *Expression) LessThan(arg1 *Expression) (*Expression, error) {
 	var err error
 	var argBytes []byte
 	var vv Expression
 	request := &types.ProcedureCall{
-		Procedure: "Expression_static_Count",
+		Procedure: "Expression_static_LessThan",
 		Service:   "KRPC",
 	}
 	argBytes, err = encode.Marshal(s)
@@ -1879,9 +3608,20 @@ func (s *Expression) Count() (*Expression, error) {
 		Position: uint32(0x0),
 		Value:    argBytes,
 	})
+	argBytes, err = encode.Marshal(arg1)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
 	result, err := s.Client.Call(request)
 	if err != nil {
 		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
 	}
 	err = encode.Unmarshal(result.Value, &vv)
 	if err != nil {
@@ -1891,15 +3631,15 @@ func (s *Expression) Count() (*Expression, error) {
 	return &vv, nil
 }
 
-// Sum - sum all elements of a collection.
+// LessThanOrEqual - less than or equal numerical comparison.
 //
 // Allowed game scenes: any.
-func (s *Expression) Sum() (*Expression, error) {
+func (s *Expression) LessThanOrEqual(arg1 *Expression) (*Expression, error) {
 	var err error
 	var argBytes []byte
 	var vv Expression
 	request := &types.ProcedureCall{
-		Procedure: "Expression_static_Sum",
+		Procedure: "Expression_static_LessThanOrEqual",
 		Service:   "KRPC",
 	}
 	argBytes, err = encode.Marshal(s)
@@ -1910,9 +3650,20 @@ func (s *Expression) Sum() (*Expression, error) {
 		Position: uint32(0x0),
 		Value:    argBytes,
 	})
+	argBytes, err = encode.Marshal(arg1)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
 	result, err := s.Client.Call(request)
 	if err != nil {
 		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
 	}
 	err = encode.Unmarshal(result.Value, &vv)
 	if err != nil {
@@ -1922,7 +3673,57 @@ func (s *Expression) Sum() (*Expression, error) {
 	return &vv, nil
 }
 
-// Max - maximum of all elements in a collection.
+// Match - a match statement, which evaluates the first matching case.
+//
+// Allowed game scenes: any.
+func (s *Expression) Match(cases [][]*Expression, bodies []*Expression) (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_Match",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(cases)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(bodies)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x2),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// Max - the largest value of a collection.
 //
 // Allowed game scenes: any.
 func (s *Expression) Max() (*Expression, error) {
@@ -1945,6 +3746,9 @@ func (s *Expression) Max() (*Expression, error) {
 	if err != nil {
 		return &vv, tracerr.Wrap(err)
 	}
+	if result.IsNull {
+		return nil, nil
+	}
 	err = encode.Unmarshal(result.Value, &vv)
 	if err != nil {
 		return &vv, tracerr.Wrap(err)
@@ -1953,7 +3757,49 @@ func (s *Expression) Max() (*Expression, error) {
 	return &vv, nil
 }
 
-// Min - minimum of all elements in a collection.
+// MaxBy - the value of a collection with the largest key.
+//
+// Allowed game scenes: any.
+func (s *Expression) MaxBy(key *Expression) (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_MaxBy",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(key)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// Min - the smallest value of a collection.
 //
 // Allowed game scenes: any.
 func (s *Expression) Min() (*Expression, error) {
@@ -1976,6 +3822,9 @@ func (s *Expression) Min() (*Expression, error) {
 	if err != nil {
 		return &vv, tracerr.Wrap(err)
 	}
+	if result.IsNull {
+		return nil, nil
+	}
 	err = encode.Unmarshal(result.Value, &vv)
 	if err != nil {
 		return &vv, tracerr.Wrap(err)
@@ -1984,15 +3833,15 @@ func (s *Expression) Min() (*Expression, error) {
 	return &vv, nil
 }
 
-// Average - minimum of all elements in a collection.
+// MinBy - the value of a collection with the smallest key.
 //
 // Allowed game scenes: any.
-func (s *Expression) Average() (*Expression, error) {
+func (s *Expression) MinBy(key *Expression) (*Expression, error) {
 	var err error
 	var argBytes []byte
 	var vv Expression
 	request := &types.ProcedureCall{
-		Procedure: "Expression_static_Average",
+		Procedure: "Expression_static_MinBy",
 		Service:   "KRPC",
 	}
 	argBytes, err = encode.Marshal(s)
@@ -2003,38 +3852,7 @@ func (s *Expression) Average() (*Expression, error) {
 		Position: uint32(0x0),
 		Value:    argBytes,
 	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	vv.Client = s.Client
-	return &vv, nil
-}
-
-// Select - run a function on every element in the collection.
-//
-// Allowed game scenes: any.
-func (s *Expression) Select(f *Expression) (*Expression, error) {
-	var err error
-	var argBytes []byte
-	var vv Expression
-	request := &types.ProcedureCall{
-		Procedure: "Expression_static_Select",
-		Service:   "KRPC",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(f)
+	argBytes, err = encode.Marshal(key)
 	if err != nil {
 		return &vv, tracerr.Wrap(err)
 	}
@@ -2046,6 +3864,9 @@ func (s *Expression) Select(f *Expression) (*Expression, error) {
 	if err != nil {
 		return &vv, tracerr.Wrap(err)
 	}
+	if result.IsNull {
+		return nil, nil
+	}
 	err = encode.Unmarshal(result.Value, &vv)
 	if err != nil {
 		return &vv, tracerr.Wrap(err)
@@ -2054,15 +3875,15 @@ func (s *Expression) Select(f *Expression) (*Expression, error) {
 	return &vv, nil
 }
 
-// Where - run a function on every element in the collection.
+// Modulo - numerical modulo operator.
 //
 // Allowed game scenes: any.
-func (s *Expression) Where(f *Expression) (*Expression, error) {
+func (s *Expression) Modulo(arg1 *Expression) (*Expression, error) {
 	var err error
 	var argBytes []byte
 	var vv Expression
 	request := &types.ProcedureCall{
-		Procedure: "Expression_static_Where",
+		Procedure: "Expression_static_Modulo",
 		Service:   "KRPC",
 	}
 	argBytes, err = encode.Marshal(s)
@@ -2073,7 +3894,7 @@ func (s *Expression) Where(f *Expression) (*Expression, error) {
 		Position: uint32(0x0),
 		Value:    argBytes,
 	})
-	argBytes, err = encode.Marshal(f)
+	argBytes, err = encode.Marshal(arg1)
 	if err != nil {
 		return &vv, tracerr.Wrap(err)
 	}
@@ -2085,6 +3906,9 @@ func (s *Expression) Where(f *Expression) (*Expression, error) {
 	if err != nil {
 		return &vv, tracerr.Wrap(err)
 	}
+	if result.IsNull {
+		return nil, nil
+	}
 	err = encode.Unmarshal(result.Value, &vv)
 	if err != nil {
 		return &vv, tracerr.Wrap(err)
@@ -2093,15 +3917,15 @@ func (s *Expression) Where(f *Expression) (*Expression, error) {
 	return &vv, nil
 }
 
-// Contains - determine if a collection contains a value.
+// Multiply - numerical multiplication.
 //
 // Allowed game scenes: any.
-func (s *Expression) Contains(value *Expression) (*Expression, error) {
+func (s *Expression) Multiply(arg1 *Expression) (*Expression, error) {
 	var err error
 	var argBytes []byte
 	var vv Expression
 	request := &types.ProcedureCall{
-		Procedure: "Expression_static_Contains",
+		Procedure: "Expression_static_Multiply",
 		Service:   "KRPC",
 	}
 	argBytes, err = encode.Marshal(s)
@@ -2112,7 +3936,7 @@ func (s *Expression) Contains(value *Expression) (*Expression, error) {
 		Position: uint32(0x0),
 		Value:    argBytes,
 	})
-	argBytes, err = encode.Marshal(value)
+	argBytes, err = encode.Marshal(arg1)
 	if err != nil {
 		return &vv, tracerr.Wrap(err)
 	}
@@ -2124,6 +3948,9 @@ func (s *Expression) Contains(value *Expression) (*Expression, error) {
 	if err != nil {
 		return &vv, tracerr.Wrap(err)
 	}
+	if result.IsNull {
+		return nil, nil
+	}
 	err = encode.Unmarshal(result.Value, &vv)
 	if err != nil {
 		return &vv, tracerr.Wrap(err)
@@ -2132,15 +3959,15 @@ func (s *Expression) Contains(value *Expression) (*Expression, error) {
 	return &vv, nil
 }
 
-// Aggregate - applies an accumulator function over a sequence.
+// Negate - numerical negation, which negates a uint as a long.
 //
 // Allowed game scenes: any.
-func (s *Expression) Aggregate(f *Expression) (*Expression, error) {
+func (s *Expression) Negate() (*Expression, error) {
 	var err error
 	var argBytes []byte
 	var vv Expression
 	request := &types.ProcedureCall{
-		Procedure: "Expression_static_Aggregate",
+		Procedure: "Expression_static_Negate",
 		Service:   "KRPC",
 	}
 	argBytes, err = encode.Marshal(s)
@@ -2151,7 +3978,75 @@ func (s *Expression) Aggregate(f *Expression) (*Expression, error) {
 		Position: uint32(0x0),
 		Value:    argBytes,
 	})
-	argBytes, err = encode.Marshal(f)
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// Not - logical or bitwise negation.
+//
+// Allowed game scenes: any.
+func (s *Expression) Not() (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_Not",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// NotEqual - inequality comparison.
+//
+// Allowed game scenes: any.
+func (s *Expression) NotEqual(arg1 *Expression) (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_NotEqual",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(arg1)
 	if err != nil {
 		return &vv, tracerr.Wrap(err)
 	}
@@ -2163,6 +4058,9 @@ func (s *Expression) Aggregate(f *Expression) (*Expression, error) {
 	if err != nil {
 		return &vv, tracerr.Wrap(err)
 	}
+	if result.IsNull {
+		return nil, nil
+	}
 	err = encode.Unmarshal(result.Value, &vv)
 	if err != nil {
 		return &vv, tracerr.Wrap(err)
@@ -2171,16 +4069,15 @@ func (s *Expression) Aggregate(f *Expression) (*Expression, error) {
 	return &vv, nil
 }
 
-// AggregateWithSeed - applies an accumulator function over a sequence, with a
-// given seed.
+// Or - logical or bitwise or, which evaluates both operands.
 //
 // Allowed game scenes: any.
-func (s *Expression) AggregateWithSeed(seed *Expression, f *Expression) (*Expression, error) {
+func (s *Expression) Or(arg1 *Expression) (*Expression, error) {
 	var err error
 	var argBytes []byte
 	var vv Expression
 	request := &types.ProcedureCall{
-		Procedure: "Expression_static_AggregateWithSeed",
+		Procedure: "Expression_static_Or",
 		Service:   "KRPC",
 	}
 	argBytes, err = encode.Marshal(s)
@@ -2191,54 +4088,7 @@ func (s *Expression) AggregateWithSeed(seed *Expression, f *Expression) (*Expres
 		Position: uint32(0x0),
 		Value:    argBytes,
 	})
-	argBytes, err = encode.Marshal(seed)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(f)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x2),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	vv.Client = s.Client
-	return &vv, nil
-}
-
-// Concat - concatenate two sequences.
-//
-// Allowed game scenes: any.
-func (s *Expression) Concat(arg2 *Expression) (*Expression, error) {
-	var err error
-	var argBytes []byte
-	var vv Expression
-	request := &types.ProcedureCall{
-		Procedure: "Expression_static_Concat",
-		Service:   "KRPC",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(arg2)
+	argBytes, err = encode.Marshal(arg1)
 	if err != nil {
 		return &vv, tracerr.Wrap(err)
 	}
@@ -2250,6 +4100,9 @@ func (s *Expression) Concat(arg2 *Expression) (*Expression, error) {
 	if err != nil {
 		return &vv, tracerr.Wrap(err)
 	}
+	if result.IsNull {
+		return nil, nil
+	}
 	err = encode.Unmarshal(result.Value, &vv)
 	if err != nil {
 		return &vv, tracerr.Wrap(err)
@@ -2258,7 +4111,8 @@ func (s *Expression) Concat(arg2 *Expression) (*Expression, error) {
 	return &vv, nil
 }
 
-// OrderBy - order a collection using a key function.
+// OrderBy - the values of a collection ordered by the key a function produces
+// for each of them.
 //
 // Allowed game scenes: any.
 func (s *Expression) OrderBy(key *Expression) (*Expression, error) {
@@ -2289,6 +4143,9 @@ func (s *Expression) OrderBy(key *Expression) (*Expression, error) {
 	if err != nil {
 		return &vv, tracerr.Wrap(err)
 	}
+	if result.IsNull {
+		return nil, nil
+	}
 	err = encode.Unmarshal(result.Value, &vv)
 	if err != nil {
 		return &vv, tracerr.Wrap(err)
@@ -2297,16 +4154,15 @@ func (s *Expression) OrderBy(key *Expression) (*Expression, error) {
 	return &vv, nil
 }
 
-// All - determine whether all items in a collection satisfy a boolean
-// predicate.
+// Parameter - a named parameter of a function.
 //
 // Allowed game scenes: any.
-func (s *Expression) All(predicate *Expression) (*Expression, error) {
+func (s *Expression) Parameter(t *Type) (*Expression, error) {
 	var err error
 	var argBytes []byte
 	var vv Expression
 	request := &types.ProcedureCall{
-		Procedure: "Expression_static_All",
+		Procedure: "Expression_static_Parameter",
 		Service:   "KRPC",
 	}
 	argBytes, err = encode.Marshal(s)
@@ -2317,7 +4173,7 @@ func (s *Expression) All(predicate *Expression) (*Expression, error) {
 		Position: uint32(0x0),
 		Value:    argBytes,
 	})
-	argBytes, err = encode.Marshal(predicate)
+	argBytes, err = encode.Marshal(t)
 	if err != nil {
 		return &vv, tracerr.Wrap(err)
 	}
@@ -2329,6 +4185,9 @@ func (s *Expression) All(predicate *Expression) (*Expression, error) {
 	if err != nil {
 		return &vv, tracerr.Wrap(err)
 	}
+	if result.IsNull {
+		return nil, nil
+	}
 	err = encode.Unmarshal(result.Value, &vv)
 	if err != nil {
 		return &vv, tracerr.Wrap(err)
@@ -2337,16 +4196,15 @@ func (s *Expression) All(predicate *Expression) (*Expression, error) {
 	return &vv, nil
 }
 
-// Any - determine whether any item in a collection satisfies a boolean
-// predicate.
+// Power - numerical power operator.
 //
 // Allowed game scenes: any.
-func (s *Expression) Any(predicate *Expression) (*Expression, error) {
+func (s *Expression) Power(arg1 *Expression) (*Expression, error) {
 	var err error
 	var argBytes []byte
 	var vv Expression
 	request := &types.ProcedureCall{
-		Procedure: "Expression_static_Any",
+		Procedure: "Expression_static_Power",
 		Service:   "KRPC",
 	}
 	argBytes, err = encode.Marshal(s)
@@ -2357,7 +4215,7 @@ func (s *Expression) Any(predicate *Expression) (*Expression, error) {
 		Position: uint32(0x0),
 		Value:    argBytes,
 	})
-	argBytes, err = encode.Marshal(predicate)
+	argBytes, err = encode.Marshal(arg1)
 	if err != nil {
 		return &vv, tracerr.Wrap(err)
 	}
@@ -2369,6 +4227,9 @@ func (s *Expression) Any(predicate *Expression) (*Expression, error) {
 	if err != nil {
 		return &vv, tracerr.Wrap(err)
 	}
+	if result.IsNull {
+		return nil, nil
+	}
 	err = encode.Unmarshal(result.Value, &vv)
 	if err != nil {
 		return &vv, tracerr.Wrap(err)
@@ -2377,14 +4238,1969 @@ func (s *Expression) Any(predicate *Expression) (*Expression, error) {
 	return &vv, nil
 }
 
-// Double - double type.
+// Remove - a removal of a value from a list or a set, or of an entry from a
+// dictionary.
 //
 // Allowed game scenes: any.
-func (s *Type) Double() (*Type, error) {
+func (s *Expression) Remove(value *Expression) (*Expression, error) {
 	var err error
-	var vv Type
+	var argBytes []byte
+	var vv Expression
 	request := &types.ProcedureCall{
-		Procedure: "Type_static_Double",
+		Procedure: "Expression_static_Remove",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// RemoveAt - a statement removing the element at an index of a list.
+//
+// Allowed game scenes: any.
+func (s *Expression) RemoveAt(index *Expression) (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_RemoveAt",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(index)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// Return - a return statement, which ends the enclosing function with a value.
+//
+// Allowed game scenes: any.
+func (s *Expression) Return() (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_Return",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// ReturnNothing - a return statement, which ends the enclosing function with no
+// value.
+//
+// Allowed game scenes: any.
+func (s *Expression) ReturnNothing() (*Expression, error) {
+	var err error
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_ReturnNothing",
+		Service:   "KRPC",
+	}
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// Reverse - the values of a collection in the opposite order.
+//
+// Allowed game scenes: any.
+func (s *Expression) Reverse() (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_Reverse",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// RightShift - bitwise right shift.
+//
+// Allowed game scenes: any.
+func (s *Expression) RightShift(arg1 *Expression) (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_RightShift",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(arg1)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// Select - the result of a function for each value of a collection.
+//
+// Allowed game scenes: any.
+func (s *Expression) Select(f *Expression) (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_Select",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(f)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// SelectMany - the values of the collections a function returns for each value
+// of a collection, flattened into one.
+//
+// Allowed game scenes: any.
+func (s *Expression) SelectMany(f *Expression) (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_SelectMany",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(f)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// Set - a statement setting an element of a list, or an entry of a dictionary.
+//
+// Allowed game scenes: any.
+func (s *Expression) Set(index *Expression, value *Expression) (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_Set",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(index)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x2),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// Skip - a collection without its first count values.
+//
+// Allowed game scenes: any.
+func (s *Expression) Skip(count *Expression) (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_Skip",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(count)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// StateVariable - a variable that keeps its value between evaluations of a
+// function.
+//
+// Allowed game scenes: any.
+func (s *Expression) StateVariable(initialValue *Expression) (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_StateVariable",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(initialValue)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// StringConcat - the concatenation of strings.
+//
+// Allowed game scenes: any.
+func (s *Expression) StringConcat() (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_StringConcat",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// StringContains - whether one string occurs within another.
+//
+// Allowed game scenes: any.
+func (s *Expression) StringContains(value *Expression) (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_StringContains",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// StringEndsWith - whether a string ends with another.
+//
+// Allowed game scenes: any.
+func (s *Expression) StringEndsWith(value *Expression) (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_StringEndsWith",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// StringGet - the character at the given position in a string, as a string of
+// length one.
+//
+// Allowed game scenes: any.
+func (s *Expression) StringGet(index *Expression) (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_StringGet",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(index)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// StringIndexOf - the position of the first occurrence of one string within
+// another.
+//
+// Allowed game scenes: any.
+func (s *Expression) StringIndexOf(value *Expression) (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_StringIndexOf",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// StringJoin - strings joined together, separated by another string.
+//
+// Allowed game scenes: any.
+func (s *Expression) StringJoin(values *Expression) (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_StringJoin",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(values)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// StringLength - the number of characters in a string.
+//
+// Allowed game scenes: any.
+func (s *Expression) StringLength() (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_StringLength",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// StringReplace - a string with every occurrence of one string replaced by
+// another.
+//
+// Allowed game scenes: any.
+func (s *Expression) StringReplace(oldValue *Expression, newValue *Expression) (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_StringReplace",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(oldValue)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(newValue)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x2),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// StringSplit - the parts of a string separated by another string.
+//
+// Allowed game scenes: any.
+func (s *Expression) StringSplit(separator *Expression) (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_StringSplit",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(separator)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// StringStartsWith - whether a string starts with another.
+//
+// Allowed game scenes: any.
+func (s *Expression) StringStartsWith(value *Expression) (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_StringStartsWith",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// StringSubstring - part of a string.
+//
+// Allowed game scenes: any.
+func (s *Expression) StringSubstring(start *Expression, length *Expression) (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_StringSubstring",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(start)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(length)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x2),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// StringToLower - a string in lower case, independently of the game's language.
+//
+// Allowed game scenes: any.
+func (s *Expression) StringToLower() (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_StringToLower",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// StringToUpper - a string in upper case, independently of the game's language.
+//
+// Allowed game scenes: any.
+func (s *Expression) StringToUpper() (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_StringToUpper",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// StringTrim - a string with white space removed from both ends.
+//
+// Allowed game scenes: any.
+func (s *Expression) StringTrim() (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_StringTrim",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// StringTrimEnd - a string with white space removed from its end.
+//
+// Allowed game scenes: any.
+func (s *Expression) StringTrimEnd() (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_StringTrimEnd",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// StringTrimStart - a string with white space removed from its start.
+//
+// Allowed game scenes: any.
+func (s *Expression) StringTrimStart() (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_StringTrimStart",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// Subtract - numerical subtraction.
+//
+// Allowed game scenes: any.
+func (s *Expression) Subtract(arg1 *Expression) (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_Subtract",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(arg1)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// Sum - the sum of the values of a collection.
+//
+// Allowed game scenes: any.
+func (s *Expression) Sum() (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_Sum",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// Switch - a switch statement, which evaluates from the first matching case on.
+//
+// Allowed game scenes: any.
+func (s *Expression) Switch(cases [][]*Expression, bodies []*Expression) (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_Switch",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(cases)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(bodies)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x2),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// Take - the first count values of a collection.
+//
+// Allowed game scenes: any.
+func (s *Expression) Take(count *Expression) (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_Take",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(count)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// Throw - a throw statement, which raises the named exception.
+//
+// Allowed game scenes: any.
+func (s *Expression) Throw(name string, message *Expression) (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_Throw",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(name)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(message)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x2),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// ThrowById - a throw statement, which raises the exception with the given ids.
+//
+// Allowed game scenes: any.
+func (s *Expression) ThrowById(exceptionId uint32, message *Expression) (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_ThrowById",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(exceptionId)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(message)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x2),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// ToList - a collection as a list.
+//
+// Allowed game scenes: any.
+func (s *Expression) ToList() (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_ToList",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// ToSet - a collection as a set.
+//
+// Allowed game scenes: any.
+func (s *Expression) ToSet() (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_ToSet",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// TryCatch - a try-catch statement that handles the named exception.
+//
+// Allowed game scenes: any.
+func (s *Expression) TryCatch(service string, name string, message *Expression, handler *Expression) (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_TryCatch",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(service)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(name)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x2),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(message)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x3),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(handler)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x4),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// TryCatchAll - a try-catch statement that handles any exception.
+//
+// Allowed game scenes: any.
+func (s *Expression) TryCatchAll(message *Expression, handler *Expression) (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_TryCatchAll",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(message)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(handler)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x2),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// TryCatchById - a try-catch statement that handles the exception with the
+// given ids.
+//
+// Allowed game scenes: any.
+func (s *Expression) TryCatchById(serviceId uint32, exceptionId uint32, message *Expression, handler *Expression) (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_TryCatchById",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(serviceId)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(exceptionId)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x2),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(message)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x3),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(handler)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x4),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// TryFinally - a try-finally statement.
+//
+// Allowed game scenes: any.
+func (s *Expression) TryFinally(finalizer *Expression) (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_TryFinally",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(finalizer)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// Union - the values in either of two collections, with duplicates removed.
+//
+// Allowed game scenes: any.
+func (s *Expression) Union(arg2 *Expression) (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_Union",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(arg2)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// Variable - a local variable, declared by <see
+// cref="M:KRPC.Expression.BlockWithVariables" />.
+//
+// Allowed game scenes: any.
+func (s *Expression) Variable(t *Type) (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_Variable",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(t)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// Where - the values of a collection for which a predicate function returns
+// true.
+//
+// Allowed game scenes: any.
+func (s *Expression) Where(f *Expression) (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_Where",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(f)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// While - a while loop, which evaluates the body while the condition is true.
+//
+// Allowed game scenes: any.
+func (s *Expression) While(body *Expression) (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_While",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(body)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// Zip - the results of a function applied to the values of two collections in
+// pairs.
+//
+// Allowed game scenes: any.
+func (s *Expression) Zip(arg2 *Expression, f *Expression) (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_Zip",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(arg2)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(f)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x2),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// GetClientID - returns the identifier for the current client.
+//
+// Allowed game scenes: any.
+func (s *KRPC) GetClientID() ([]byte, error) {
+	var err error
+	var vv []byte
+	request := &types.ProcedureCall{
+		Procedure: "GetClientID",
+		Service:   "KRPC",
+	}
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// GetClientIDStream - returns the identifier for the current client.
+//
+// Allowed game scenes: any.
+func (s *KRPC) GetClientIDStream() (*krpcgo.Stream[[]byte], error) {
+	var err error
+	request := &types.ProcedureCall{
+		Procedure: "GetClientID",
+		Service:   "KRPC",
+	}
+	krpc := New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) []byte {
+		var value []byte
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// GetClientName - returns the name of the current client. This is an empty
+// string if the client has no name.
+//
+// Allowed game scenes: any.
+func (s *KRPC) GetClientName() (string, error) {
+	var err error
+	var vv string
+	request := &types.ProcedureCall{
+		Procedure: "GetClientName",
+		Service:   "KRPC",
+	}
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// GetClientNameStream - returns the name of the current client. This is an
+// empty string if the client has no name.
+//
+// Allowed game scenes: any.
+func (s *KRPC) GetClientNameStream() (*krpcgo.Stream[string], error) {
+	var err error
+	request := &types.ProcedureCall{
+		Procedure: "GetClientName",
+		Service:   "KRPC",
+	}
+	krpc := New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) string {
+		var value string
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// GetServices - the services the server provides, with their procedures,
+// classes, enumerations, structures and exceptions.
+//
+// Allowed game scenes: any.
+func (s *KRPC) GetServices() (*types.Services, error) {
+	var err error
+	var vv types.Services
+	request := &types.ProcedureCall{
+		Procedure: "GetServices",
 		Service:   "KRPC",
 	}
 	result, err := s.Client.Call(request)
@@ -2395,55 +6211,541 @@ func (s *Type) Double() (*Type, error) {
 	if err != nil {
 		return &vv, tracerr.Wrap(err)
 	}
-	vv.Client = s.Client
 	return &vv, nil
 }
 
-// Float - float type.
+// HoldTick - hold the game on its current physics tick until <see
+// cref="M:KRPC.ReleaseTick" /> is called or the hold times out. Every call made
+// in between is executed before the game advances, so a read, compute and write
+// all happen in the state of one tick.
 //
 // Allowed game scenes: any.
-func (s *Type) Float() (*Type, error) {
+func (s *KRPC) HoldTick() error {
 	var err error
-	var vv Type
 	request := &types.ProcedureCall{
-		Procedure: "Type_static_Float",
+		Procedure: "HoldTick",
 		Service:   "KRPC",
 	}
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// NextTick - let the game move on from the tick being held and hold the one
+// after it, so that a program acts on consecutive physics ticks. Holds the
+// soonest tick it can if no tick is currently being held.
+//
+// Allowed game scenes: any.
+func (s *KRPC) NextTick() error {
+	var err error
+	request := &types.ProcedureCall{
+		Procedure: "NextTick",
+		Service:   "KRPC",
+	}
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// ReleaseTick - let the game move on from the tick that <see
+// cref="M:KRPC.HoldTick" /> held it on. Does nothing when no tick is held,
+// which is the case once a hold has timed out.
+//
+// Allowed game scenes: any.
+func (s *KRPC) ReleaseTick() error {
+	var err error
+	request := &types.ProcedureCall{
+		Procedure: "ReleaseTick",
+		Service:   "KRPC",
+	}
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// RemoveStream - remove a streaming request.
+//
+// Allowed game scenes: any.
+func (s *KRPC) RemoveStream(id uint64) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "RemoveStream",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(id)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// RunFunction - run a server side function once, within a single physics tick,
+// and return the value it produces.
+//
+// Allowed game scenes: any.
+func (s *KRPC) RunFunction(function *Expression, arguments [][]byte) ([]byte, error) {
+	var err error
+	var argBytes []byte
+	var vv []byte
+	request := &types.ProcedureCall{
+		Procedure: "RunFunction",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(function)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(arguments)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
 	result, err := s.Client.Call(request)
 	if err != nil {
-		return &vv, tracerr.Wrap(err)
+		return vv, tracerr.Wrap(err)
 	}
 	err = encode.Unmarshal(result.Value, &vv)
 	if err != nil {
-		return &vv, tracerr.Wrap(err)
+		return vv, tracerr.Wrap(err)
 	}
-	vv.Client = s.Client
-	return &vv, nil
+	return vv, nil
 }
 
-// Int - int type.
+// RunFunctionStream - run a server side function once, within a single physics
+// tick, and return the value it produces.
 //
 // Allowed game scenes: any.
-func (s *Type) Int() (*Type, error) {
+func (s *KRPC) RunFunctionStream(function *Expression, arguments [][]byte) (*krpcgo.Stream[[]byte], error) {
 	var err error
-	var vv Type
+	var argBytes []byte
 	request := &types.ProcedureCall{
-		Procedure: "Type_static_Int",
+		Procedure: "RunFunction",
 		Service:   "KRPC",
 	}
+	argBytes, err = encode.Marshal(function)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(arguments)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	krpc := New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) []byte {
+		var value []byte
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// SetStreamRate - set the update rate for a stream in Hz.
+//
+// Allowed game scenes: any.
+func (s *KRPC) SetStreamRate(id uint64, rate float32) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "SetStreamRate",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(id)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(rate)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// Code - the kind of the type.
+//
+// Allowed game scenes: any.
+func (s *Type) Code() (TypeCode, error) {
+	var err error
+	var argBytes []byte
+	var vv TypeCode
+	request := &types.ProcedureCall{
+		Procedure: "Type_get_Code",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
 	result, err := s.Client.Call(request)
 	if err != nil {
-		return &vv, tracerr.Wrap(err)
+		return vv, tracerr.Wrap(err)
 	}
 	err = encode.Unmarshal(result.Value, &vv)
 	if err != nil {
-		return &vv, tracerr.Wrap(err)
+		return vv, tracerr.Wrap(err)
 	}
-	vv.Client = s.Client
-	return &vv, nil
+	return vv, nil
 }
 
-// Bool - bool type.
+// CodeStream - the kind of the type.
+//
+// Allowed game scenes: any.
+func (s *Type) CodeStream() (*krpcgo.Stream[TypeCode], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Type_get_Code",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) TypeCode {
+		var value TypeCode
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// Name - the name of a class, enumeration or structure type, or an empty
+// string.
+//
+// Allowed game scenes: any.
+func (s *Type) Name() (string, error) {
+	var err error
+	var argBytes []byte
+	var vv string
+	request := &types.ProcedureCall{
+		Procedure: "Type_get_Name",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// NameStream - the name of a class, enumeration or structure type, or an empty
+// string.
+//
+// Allowed game scenes: any.
+func (s *Type) NameStream() (*krpcgo.Stream[string], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Type_get_Name",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) string {
+		var value string
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// Nullable - whether a value of the type may be null.
+//
+// Allowed game scenes: any.
+func (s *Type) Nullable() (bool, error) {
+	var err error
+	var argBytes []byte
+	var vv bool
+	request := &types.ProcedureCall{
+		Procedure: "Type_get_Nullable",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// NullableStream - whether a value of the type may be null.
+//
+// Allowed game scenes: any.
+func (s *Type) NullableStream() (*krpcgo.Stream[bool], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Type_get_Nullable",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) bool {
+		var value bool
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// Service - the service a class, enumeration or structure type is defined in,
+// or an empty string.
+//
+// Allowed game scenes: any.
+func (s *Type) Service() (string, error) {
+	var err error
+	var argBytes []byte
+	var vv string
+	request := &types.ProcedureCall{
+		Procedure: "Type_get_Service",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// ServiceStream - the service a class, enumeration or structure type is defined
+// in, or an empty string.
+//
+// Allowed game scenes: any.
+func (s *Type) ServiceStream() (*krpcgo.Stream[string], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Type_get_Service",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) string {
+		var value string
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// Types - the types of the elements of a tuple, list, set or dictionary type.
+//
+// Allowed game scenes: any.
+func (s *Type) Types() ([]*Type, error) {
+	var err error
+	var argBytes []byte
+	var vv []*Type
+	request := &types.ProcedureCall{
+		Procedure: "Type_get_Types",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	for _, v := range vv {
+		if v != nil {
+			v.Client = s.Client
+		}
+	}
+	return vv, nil
+}
+
+// TypesStream - the types of the elements of a tuple, list, set or dictionary
+// type.
+//
+// Allowed game scenes: any.
+func (s *Type) TypesStream() (*krpcgo.Stream[[]*Type], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Type_get_Types",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) []*Type {
+		var value []*Type
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// Bool - a boolean type.
 //
 // Allowed game scenes: any.
 func (s *Type) Bool() (*Type, error) {
@@ -2457,6 +6759,9 @@ func (s *Type) Bool() (*Type, error) {
 	if err != nil {
 		return &vv, tracerr.Wrap(err)
 	}
+	if result.IsNull {
+		return nil, nil
+	}
 	err = encode.Unmarshal(result.Value, &vv)
 	if err != nil {
 		return &vv, tracerr.Wrap(err)
@@ -2465,7 +6770,446 @@ func (s *Type) Bool() (*Type, error) {
 	return &vv, nil
 }
 
-// String - string type.
+// Bytes - a byte sequence type.
+//
+// Allowed game scenes: any.
+func (s *Type) Bytes() (*Type, error) {
+	var err error
+	var vv Type
+	request := &types.ProcedureCall{
+		Procedure: "Type_static_Bytes",
+		Service:   "KRPC",
+	}
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// ClassType - the type of a class defined by a service.
+//
+// Allowed game scenes: any.
+func (s *Type) ClassType(name string) (*Type, error) {
+	var err error
+	var argBytes []byte
+	var vv Type
+	request := &types.ProcedureCall{
+		Procedure: "Type_static_ClassType",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(name)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// ClassTypeById - the type of a class defined by a service, named by ids.
+//
+// Allowed game scenes: any.
+func (s *Type) ClassTypeById(classId uint32) (*Type, error) {
+	var err error
+	var argBytes []byte
+	var vv Type
+	request := &types.ProcedureCall{
+		Procedure: "Type_static_ClassTypeById",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(classId)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// DictionaryType - a dictionary type. Throws an exception if the key type is
+// nullable or not a valid key type.
+//
+// Allowed game scenes: any.
+func (s *Type) DictionaryType(valueType *Type) (*Type, error) {
+	var err error
+	var argBytes []byte
+	var vv Type
+	request := &types.ProcedureCall{
+		Procedure: "Type_static_DictionaryType",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(valueType)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// Double - a double precision floating point number type.
+//
+// Allowed game scenes: any.
+func (s *Type) Double() (*Type, error) {
+	var err error
+	var vv Type
+	request := &types.ProcedureCall{
+		Procedure: "Type_static_Double",
+		Service:   "KRPC",
+	}
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// EnumerationType - the type of an enumeration defined by a service.
+//
+// Allowed game scenes: any.
+func (s *Type) EnumerationType(name string) (*Type, error) {
+	var err error
+	var argBytes []byte
+	var vv Type
+	request := &types.ProcedureCall{
+		Procedure: "Type_static_EnumerationType",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(name)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// EnumerationTypeById - the type of an enumeration defined by a service, named
+// by ids.
+//
+// Allowed game scenes: any.
+func (s *Type) EnumerationTypeById(enumerationId uint32) (*Type, error) {
+	var err error
+	var argBytes []byte
+	var vv Type
+	request := &types.ProcedureCall{
+		Procedure: "Type_static_EnumerationTypeById",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(enumerationId)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// Float - a single precision floating point number type.
+//
+// Allowed game scenes: any.
+func (s *Type) Float() (*Type, error) {
+	var err error
+	var vv Type
+	request := &types.ProcedureCall{
+		Procedure: "Type_static_Float",
+		Service:   "KRPC",
+	}
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// Int - a signed 32-bit integer type.
+//
+// Allowed game scenes: any.
+func (s *Type) Int() (*Type, error) {
+	var err error
+	var vv Type
+	request := &types.ProcedureCall{
+		Procedure: "Type_static_Int",
+		Service:   "KRPC",
+	}
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// ListType - a list type.
+//
+// Allowed game scenes: any.
+func (s *Type) ListType() (*Type, error) {
+	var err error
+	var argBytes []byte
+	var vv Type
+	request := &types.ProcedureCall{
+		Procedure: "Type_static_ListType",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// Long - a signed 64-bit integer type.
+//
+// Allowed game scenes: any.
+func (s *Type) Long() (*Type, error) {
+	var err error
+	var vv Type
+	request := &types.ProcedureCall{
+		Procedure: "Type_static_Long",
+		Service:   "KRPC",
+	}
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// NullableType - a nullable type, holding a value of the given type or null.
+//
+// Allowed game scenes: any.
+func (s *Type) NullableType() (*Type, error) {
+	var err error
+	var argBytes []byte
+	var vv Type
+	request := &types.ProcedureCall{
+		Procedure: "Type_static_NullableType",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// SetType - a set type. Throws an exception if the element type is nullable.
+//
+// Allowed game scenes: any.
+func (s *Type) SetType() (*Type, error) {
+	var err error
+	var argBytes []byte
+	var vv Type
+	request := &types.ProcedureCall{
+		Procedure: "Type_static_SetType",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// String - a string type.
 //
 // Allowed game scenes: any.
 func (s *Type) String() (*Type, error) {
@@ -2479,10 +7223,403 @@ func (s *Type) String() (*Type, error) {
 	if err != nil {
 		return &vv, tracerr.Wrap(err)
 	}
+	if result.IsNull {
+		return nil, nil
+	}
 	err = encode.Unmarshal(result.Value, &vv)
 	if err != nil {
 		return &vv, tracerr.Wrap(err)
 	}
 	vv.Client = s.Client
 	return &vv, nil
+}
+
+// StructType - the type of a structure defined by a service.
+//
+// Allowed game scenes: any.
+func (s *Type) StructType(name string) (*Type, error) {
+	var err error
+	var argBytes []byte
+	var vv Type
+	request := &types.ProcedureCall{
+		Procedure: "Type_static_StructType",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(name)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// StructTypeById - the type of a structure defined by a service, named by ids.
+//
+// Allowed game scenes: any.
+func (s *Type) StructTypeById(structId uint32) (*Type, error) {
+	var err error
+	var argBytes []byte
+	var vv Type
+	request := &types.ProcedureCall{
+		Procedure: "Type_static_StructTypeById",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(structId)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// TupleType - a tuple type. Throws an exception if there are no element types
+// or more than seven.
+//
+// Allowed game scenes: any.
+func (s *Type) TupleType() (*Type, error) {
+	var err error
+	var argBytes []byte
+	var vv Type
+	request := &types.ProcedureCall{
+		Procedure: "Type_static_TupleType",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// UInt - an unsigned 32-bit integer type.
+//
+// Allowed game scenes: any.
+func (s *Type) UInt() (*Type, error) {
+	var err error
+	var vv Type
+	request := &types.ProcedureCall{
+		Procedure: "Type_static_UInt",
+		Service:   "KRPC",
+	}
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// ULong - an unsigned 64-bit integer type.
+//
+// Allowed game scenes: any.
+func (s *Type) ULong() (*Type, error) {
+	var err error
+	var vv Type
+	request := &types.ProcedureCall{
+		Procedure: "Type_static_ULong",
+		Service:   "KRPC",
+	}
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// GameScene - the current game scene. Setting this switches the game to the
+// given scene, or opens/closes the corresponding facility for the
+// pseudo-scenes. Scene changes happen asynchronously: setting this property
+// returns immediately, and clients should poll it until it reports the
+// requested scene. Setting it to <see cref="M:KRPC.GameScene.Flight" /> resumes
+// the save's active vessel, and fails if there is none. Moving between <see
+// cref="M:KRPC.GameScene.EditorVAB" /> and <see
+// cref="M:KRPC.GameScene.EditorSPH" /> keeps the vessel that is being
+// constructed, as the game's own switch editor button does. Leaving flight
+// saves the game first, unless the game cannot be saved, e.g. while under
+// acceleration.
+//
+// Allowed game scenes: any.
+func (s *KRPC) GameScene() (GameScene, error) {
+	var err error
+	var vv GameScene
+	request := &types.ProcedureCall{
+		Procedure: "get_GameScene",
+		Service:   "KRPC",
+	}
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// GameSceneStream - the current game scene. Setting this switches the game to
+// the given scene, or opens/closes the corresponding facility for the
+// pseudo-scenes. Scene changes happen asynchronously: setting this property
+// returns immediately, and clients should poll it until it reports the
+// requested scene. Setting it to <see cref="M:KRPC.GameSceneStream.Flight" />
+// resumes the save's active vessel, and fails if there is none. Moving between
+// <see cref="M:KRPC.GameSceneStream.EditorVAB" /> and <see
+// cref="M:KRPC.GameSceneStream.EditorSPH" /> keeps the vessel that is being
+// constructed, as the game's own switch editor button does. Leaving flight
+// saves the game first, unless the game cannot be saved, e.g. while under
+// acceleration.
+//
+// Allowed game scenes: any.
+func (s *KRPC) GameSceneStream() (*krpcgo.Stream[GameScene], error) {
+	var err error
+	request := &types.ProcedureCall{
+		Procedure: "get_GameScene",
+		Service:   "KRPC",
+	}
+	krpc := New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) GameScene {
+		var value GameScene
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// GameStateLoads - the number of game states that have finished loading.
+//
+// Allowed game scenes: any.
+func (s *KRPC) GameStateLoads() (uint32, error) {
+	var err error
+	var vv uint32
+	request := &types.ProcedureCall{
+		Procedure: "get_GameStateLoads",
+		Service:   "KRPC",
+	}
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// GameStateLoadsStream - the number of game states that have finished loading.
+//
+// Allowed game scenes: any.
+func (s *KRPC) GameStateLoadsStream() (*krpcgo.Stream[uint32], error) {
+	var err error
+	request := &types.ProcedureCall{
+		Procedure: "get_GameStateLoads",
+		Service:   "KRPC",
+	}
+	krpc := New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) uint32 {
+		var value uint32
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// Paused - whether the game is paused.
+//
+// Allowed game scenes: any.
+func (s *KRPC) Paused() (bool, error) {
+	var err error
+	var vv bool
+	request := &types.ProcedureCall{
+		Procedure: "get_Paused",
+		Service:   "KRPC",
+	}
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// PausedStream - whether the game is paused.
+//
+// Allowed game scenes: any.
+func (s *KRPC) PausedStream() (*krpcgo.Stream[bool], error) {
+	var err error
+	request := &types.ProcedureCall{
+		Procedure: "get_Paused",
+		Service:   "KRPC",
+	}
+	krpc := New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) bool {
+		var value bool
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// SetGameScene - the current game scene. Setting this switches the game to the
+// given scene, or opens/closes the corresponding facility for the
+// pseudo-scenes. Scene changes happen asynchronously: setting this property
+// returns immediately, and clients should poll it until it reports the
+// requested scene. Setting it to <see cref="M:KRPC.GameScene.Flight" /> resumes
+// the save's active vessel, and fails if there is none. Moving between <see
+// cref="M:KRPC.GameScene.EditorVAB" /> and <see
+// cref="M:KRPC.GameScene.EditorSPH" /> keeps the vessel that is being
+// constructed, as the game's own switch editor button does. Leaving flight
+// saves the game first, unless the game cannot be saved, e.g. while under
+// acceleration.
+//
+// Allowed game scenes: any.
+func (s *KRPC) SetGameScene(value GameScene) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "set_GameScene",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// SetPaused - whether the game is paused.
+//
+// Allowed game scenes: any.
+func (s *KRPC) SetPaused(value bool) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "set_Paused",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
 }

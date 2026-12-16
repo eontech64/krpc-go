@@ -1,6 +1,6 @@
 module github.com/atburke/krpc-go
 
-go 1.19
+go 1.23
 
 require (
 	github.com/dave/jennifer v1.6.0
@@ -8,7 +8,7 @@ require (
 	github.com/mitchellh/go-wordwrap v1.0.1
 	github.com/stretchr/testify v1.8.0
 	github.com/ztrue/tracerr v0.3.0
-	google.golang.org/protobuf v1.28.1
+	google.golang.org/protobuf v1.36.12
 )
 
 require (

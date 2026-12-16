@@ -1,8 +1,7 @@
 // Package remotetech provides methods to invoke procedures in the RemoteTech
 // service.
 //
-// From service docs: this service provides functionality to interact with <a
-// href="https://forum.kerbalspaceprogram.com/index.php?/topic/139167-13-remotetech-v188-2017-09-03/">RemoteTech</a>.
+// From service docs: provides functionality to interact with RemoteTech.
 package remotetech
 
 import (
@@ -68,8 +67,7 @@ func NewComms(id uint64, client *krpcgo.KRPCClient) *Comms {
 	return c
 }
 
-// RemoteTech - this service provides functionality to interact with <a
-// href="https://forum.kerbalspaceprogram.com/index.php?/topic/139167-13-remotetech-v188-2017-09-03/">RemoteTech</a>.
+// RemoteTech - provides functionality to interact with RemoteTech.
 type RemoteTech struct {
 	Client *krpcgo.KRPCClient
 }
@@ -77,38 +75,6 @@ type RemoteTech struct {
 // New creates a new RemoteTech.
 func New(client *krpcgo.KRPCClient) *RemoteTech {
 	return &RemoteTech{Client: client}
-}
-
-// Comms - get a communications object, representing the communication
-// capability of a particular vessel.
-//
-// Allowed game scenes: any.
-func (s *RemoteTech) Comms(vessel *spacecenter.Vessel) (*Comms, error) {
-	var err error
-	var argBytes []byte
-	var vv Comms
-	request := &types.ProcedureCall{
-		Procedure: "Comms",
-		Service:   "RemoteTech",
-	}
-	argBytes, err = encode.Marshal(vessel)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	vv.Client = s.Client
-	return &vv, nil
 }
 
 // Antenna - get the antenna object for a particular part.
@@ -134,130 +100,8 @@ func (s *RemoteTech) Antenna(part *spacecenter.Part) (*Antenna, error) {
 	if err != nil {
 		return &vv, tracerr.Wrap(err)
 	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	vv.Client = s.Client
-	return &vv, nil
-}
-
-// Available - whether RemoteTech is installed.
-//
-// Allowed game scenes: any.
-func (s *RemoteTech) Available() (bool, error) {
-	var err error
-	var vv bool
-	request := &types.ProcedureCall{
-		Procedure: "get_Available",
-		Service:   "RemoteTech",
-	}
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	return vv, nil
-}
-
-// AvailableStream - whether RemoteTech is installed.
-//
-// Allowed game scenes: any.
-func (s *RemoteTech) AvailableStream() (*krpcgo.Stream[bool], error) {
-	var err error
-	request := &types.ProcedureCall{
-		Procedure: "get_Available",
-		Service:   "RemoteTech",
-	}
-	krpc := krpc.New(s.Client)
-	st, err := krpc.AddStream(request, true)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	rawStream := s.Client.GetStream(st.Id)
-	stream := krpcgo.MapStream(rawStream, func(b []byte) bool {
-		var value bool
-		encode.Unmarshal(b, &value)
-		return value
-	})
-	stream.AddCloser(func() error {
-		return tracerr.Wrap(krpc.RemoveStream(st.Id))
-	})
-	return stream, nil
-}
-
-// GroundStations - the names of the ground stations.
-//
-// Allowed game scenes: any.
-func (s *RemoteTech) GroundStations() ([]string, error) {
-	var err error
-	var vv []string
-	request := &types.ProcedureCall{
-		Procedure: "get_GroundStations",
-		Service:   "RemoteTech",
-	}
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	return vv, nil
-}
-
-// GroundStationsStream - the names of the ground stations.
-//
-// Allowed game scenes: any.
-func (s *RemoteTech) GroundStationsStream() (*krpcgo.Stream[[]string], error) {
-	var err error
-	request := &types.ProcedureCall{
-		Procedure: "get_GroundStations",
-		Service:   "RemoteTech",
-	}
-	krpc := krpc.New(s.Client)
-	st, err := krpc.AddStream(request, true)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	rawStream := s.Client.GetStream(st.Id)
-	stream := krpcgo.MapStream(rawStream, func(b []byte) []string {
-		var value []string
-		encode.Unmarshal(b, &value)
-		return value
-	})
-	stream.AddCloser(func() error {
-		return tracerr.Wrap(krpc.RemoveStream(st.Id))
-	})
-	return stream, nil
-}
-
-// Part - get the part containing this antenna.
-//
-// Allowed game scenes: any.
-func (s *Antenna) Part() (*spacecenter.Part, error) {
-	var err error
-	var argBytes []byte
-	var vv spacecenter.Part
-	request := &types.ProcedureCall{
-		Procedure: "Antenna_get_Part",
-		Service:   "RemoteTech",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
+	if result.IsNull {
+		return nil, nil
 	}
 	err = encode.Unmarshal(result.Value, &vv)
 	if err != nil {
@@ -316,20 +160,54 @@ func (s *Antenna) HasConnectionStream() (*krpcgo.Stream[bool], error) {
 		Value:    argBytes,
 	})
 	krpc := krpc.New(s.Client)
-	st, err := krpc.AddStream(request, true)
+	st, err := krpc.AddStream(request)
 	if err != nil {
 		return nil, tracerr.Wrap(err)
 	}
-	rawStream := s.Client.GetStream(st.Id)
+	rawStream := s.Client.GetStream(st)
 	stream := krpcgo.MapStream(rawStream, func(b []byte) bool {
 		var value bool
 		encode.Unmarshal(b, &value)
 		return value
 	})
 	stream.AddCloser(func() error {
-		return tracerr.Wrap(krpc.RemoveStream(st.Id))
+		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
+}
+
+// Part - get the part containing this antenna.
+//
+// Allowed game scenes: any.
+func (s *Antenna) Part() (*spacecenter.Part, error) {
+	var err error
+	var argBytes []byte
+	var vv spacecenter.Part
+	request := &types.ProcedureCall{
+		Procedure: "Antenna_get_Part",
+		Service:   "RemoteTech",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
 }
 
 // Target - the object that the antenna is targetting. This property can be used
@@ -393,59 +271,20 @@ func (s *Antenna) TargetStream() (*krpcgo.Stream[Target], error) {
 		Value:    argBytes,
 	})
 	krpc := krpc.New(s.Client)
-	st, err := krpc.AddStream(request, true)
+	st, err := krpc.AddStream(request)
 	if err != nil {
 		return nil, tracerr.Wrap(err)
 	}
-	rawStream := s.Client.GetStream(st.Id)
+	rawStream := s.Client.GetStream(st)
 	stream := krpcgo.MapStream(rawStream, func(b []byte) Target {
 		var value Target
 		encode.Unmarshal(b, &value)
 		return value
 	})
 	stream.AddCloser(func() error {
-		return tracerr.Wrap(krpc.RemoveStream(st.Id))
+		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
-}
-
-// SetTarget - the object that the antenna is targetting. This property can be
-// used to set the target to <see cref="M:RemoteTech.Target.None" /> or <see
-// cref="M:RemoteTech.Target.ActiveVessel" />. To set the target to a celestial
-// body, ground station or vessel see <see
-// cref="M:RemoteTech.Antenna.TargetBody" />, <see
-// cref="M:RemoteTech.Antenna.TargetGroundStation" /> and <see
-// cref="M:RemoteTech.Antenna.TargetVessel" />.
-//
-// Allowed game scenes: any.
-func (s *Antenna) SetTarget(value Target) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Antenna_set_Target",
-		Service:   "RemoteTech",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
 }
 
 // TargetBody - the celestial body the antenna is targetting.
@@ -471,45 +310,15 @@ func (s *Antenna) TargetBody() (*spacecenter.CelestialBody, error) {
 	if err != nil {
 		return &vv, tracerr.Wrap(err)
 	}
+	if result.IsNull {
+		return nil, nil
+	}
 	err = encode.Unmarshal(result.Value, &vv)
 	if err != nil {
 		return &vv, tracerr.Wrap(err)
 	}
 	vv.Client = s.Client
 	return &vv, nil
-}
-
-// SetTargetBody - the celestial body the antenna is targetting.
-//
-// Allowed game scenes: any.
-func (s *Antenna) SetTargetBody(value *spacecenter.CelestialBody) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Antenna_set_TargetBody",
-		Service:   "RemoteTech",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
 }
 
 // TargetGroundStation - the ground station the antenna is targetting.
@@ -561,20 +370,126 @@ func (s *Antenna) TargetGroundStationStream() (*krpcgo.Stream[string], error) {
 		Value:    argBytes,
 	})
 	krpc := krpc.New(s.Client)
-	st, err := krpc.AddStream(request, true)
+	st, err := krpc.AddStream(request)
 	if err != nil {
 		return nil, tracerr.Wrap(err)
 	}
-	rawStream := s.Client.GetStream(st.Id)
+	rawStream := s.Client.GetStream(st)
 	stream := krpcgo.MapStream(rawStream, func(b []byte) string {
 		var value string
 		encode.Unmarshal(b, &value)
 		return value
 	})
 	stream.AddCloser(func() error {
-		return tracerr.Wrap(krpc.RemoveStream(st.Id))
+		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
+}
+
+// TargetVessel - the vessel the antenna is targetting.
+//
+// Allowed game scenes: any.
+func (s *Antenna) TargetVessel() (*spacecenter.Vessel, error) {
+	var err error
+	var argBytes []byte
+	var vv spacecenter.Vessel
+	request := &types.ProcedureCall{
+		Procedure: "Antenna_get_TargetVessel",
+		Service:   "RemoteTech",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// SetTarget - the object that the antenna is targetting. This property can be
+// used to set the target to <see cref="M:RemoteTech.Target.None" /> or <see
+// cref="M:RemoteTech.Target.ActiveVessel" />. To set the target to a celestial
+// body, ground station or vessel see <see
+// cref="M:RemoteTech.Antenna.TargetBody" />, <see
+// cref="M:RemoteTech.Antenna.TargetGroundStation" /> and <see
+// cref="M:RemoteTech.Antenna.TargetVessel" />.
+//
+// Allowed game scenes: any.
+func (s *Antenna) SetTarget(value Target) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Antenna_set_Target",
+		Service:   "RemoteTech",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// SetTargetBody - the celestial body the antenna is targetting.
+//
+// Allowed game scenes: any.
+func (s *Antenna) SetTargetBody(value *spacecenter.CelestialBody) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Antenna_set_TargetBody",
+		Service:   "RemoteTech",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
 }
 
 // SetTargetGroundStation - the ground station the antenna is targetting.
@@ -610,37 +525,6 @@ func (s *Antenna) SetTargetGroundStation(value string) error {
 	return nil
 }
 
-// TargetVessel - the vessel the antenna is targetting.
-//
-// Allowed game scenes: any.
-func (s *Antenna) TargetVessel() (*spacecenter.Vessel, error) {
-	var err error
-	var argBytes []byte
-	var vv spacecenter.Vessel
-	request := &types.ProcedureCall{
-		Procedure: "Antenna_get_TargetVessel",
-		Service:   "RemoteTech",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	vv.Client = s.Client
-	return &vv, nil
-}
-
 // SetTargetVessel - the vessel the antenna is targetting.
 //
 // Allowed game scenes: any.
@@ -672,6 +556,41 @@ func (s *Antenna) SetTargetVessel(value *spacecenter.Vessel) error {
 		return tracerr.Wrap(err)
 	}
 	return nil
+}
+
+// Comms - get a communications object, representing the communication
+// capability of a particular vessel.
+//
+// Allowed game scenes: any.
+func (s *RemoteTech) Comms(vessel *spacecenter.Vessel) (*Comms, error) {
+	var err error
+	var argBytes []byte
+	var vv Comms
+	request := &types.ProcedureCall{
+		Procedure: "Comms",
+		Service:   "RemoteTech",
+	}
+	argBytes, err = encode.Marshal(vessel)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
 }
 
 // SignalDelayToVessel - the signal delay between the this vessel and another
@@ -741,62 +660,31 @@ func (s *Comms) SignalDelayToVesselStream(other *spacecenter.Vessel) (*krpcgo.St
 		Value:    argBytes,
 	})
 	krpc := krpc.New(s.Client)
-	st, err := krpc.AddStream(request, true)
+	st, err := krpc.AddStream(request)
 	if err != nil {
 		return nil, tracerr.Wrap(err)
 	}
-	rawStream := s.Client.GetStream(st.Id)
+	rawStream := s.Client.GetStream(st)
 	stream := krpcgo.MapStream(rawStream, func(b []byte) float64 {
 		var value float64
 		encode.Unmarshal(b, &value)
 		return value
 	})
 	stream.AddCloser(func() error {
-		return tracerr.Wrap(krpc.RemoveStream(st.Id))
+		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
 }
 
-// Vessel - get the vessel.
+// Antennas - the antennas for this vessel.
 //
 // Allowed game scenes: any.
-func (s *Comms) Vessel() (*spacecenter.Vessel, error) {
+func (s *Comms) Antennas() ([]*Antenna, error) {
 	var err error
 	var argBytes []byte
-	var vv spacecenter.Vessel
+	var vv []*Antenna
 	request := &types.ProcedureCall{
-		Procedure: "Comms_get_Vessel",
-		Service:   "RemoteTech",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	vv.Client = s.Client
-	return &vv, nil
-}
-
-// HasLocalControl - whether the vessel can be controlled locally.
-//
-// Allowed game scenes: any.
-func (s *Comms) HasLocalControl() (bool, error) {
-	var err error
-	var argBytes []byte
-	var vv bool
-	request := &types.ProcedureCall{
-		Procedure: "Comms_get_HasLocalControl",
+		Procedure: "Comms_get_Antennas",
 		Service:   "RemoteTech",
 	}
 	argBytes, err = encode.Marshal(s)
@@ -814,18 +702,23 @@ func (s *Comms) HasLocalControl() (bool, error) {
 	err = encode.Unmarshal(result.Value, &vv)
 	if err != nil {
 		return vv, tracerr.Wrap(err)
+	}
+	for _, v := range vv {
+		if v != nil {
+			v.Client = s.Client
+		}
 	}
 	return vv, nil
 }
 
-// HasLocalControlStream - whether the vessel can be controlled locally.
+// AntennasStream - the antennas for this vessel.
 //
 // Allowed game scenes: any.
-func (s *Comms) HasLocalControlStream() (*krpcgo.Stream[bool], error) {
+func (s *Comms) AntennasStream() (*krpcgo.Stream[[]*Antenna], error) {
 	var err error
 	var argBytes []byte
 	request := &types.ProcedureCall{
-		Procedure: "Comms_get_HasLocalControl",
+		Procedure: "Comms_get_Antennas",
 		Service:   "RemoteTech",
 	}
 	argBytes, err = encode.Marshal(s)
@@ -837,83 +730,18 @@ func (s *Comms) HasLocalControlStream() (*krpcgo.Stream[bool], error) {
 		Value:    argBytes,
 	})
 	krpc := krpc.New(s.Client)
-	st, err := krpc.AddStream(request, true)
+	st, err := krpc.AddStream(request)
 	if err != nil {
 		return nil, tracerr.Wrap(err)
 	}
-	rawStream := s.Client.GetStream(st.Id)
-	stream := krpcgo.MapStream(rawStream, func(b []byte) bool {
-		var value bool
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) []*Antenna {
+		var value []*Antenna
 		encode.Unmarshal(b, &value)
 		return value
 	})
 	stream.AddCloser(func() error {
-		return tracerr.Wrap(krpc.RemoveStream(st.Id))
-	})
-	return stream, nil
-}
-
-// HasFlightComputer - whether the vessel has a flight computer on board.
-//
-// Allowed game scenes: any.
-func (s *Comms) HasFlightComputer() (bool, error) {
-	var err error
-	var argBytes []byte
-	var vv bool
-	request := &types.ProcedureCall{
-		Procedure: "Comms_get_HasFlightComputer",
-		Service:   "RemoteTech",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	return vv, nil
-}
-
-// HasFlightComputerStream - whether the vessel has a flight computer on board.
-//
-// Allowed game scenes: any.
-func (s *Comms) HasFlightComputerStream() (*krpcgo.Stream[bool], error) {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Comms_get_HasFlightComputer",
-		Service:   "RemoteTech",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	krpc := krpc.New(s.Client)
-	st, err := krpc.AddStream(request, true)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	rawStream := s.Client.GetStream(st.Id)
-	stream := krpcgo.MapStream(rawStream, func(b []byte) bool {
-		var value bool
-		encode.Unmarshal(b, &value)
-		return value
-	})
-	stream.AddCloser(func() error {
-		return tracerr.Wrap(krpc.RemoveStream(st.Id))
+		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
 }
@@ -967,18 +795,18 @@ func (s *Comms) HasConnectionStream() (*krpcgo.Stream[bool], error) {
 		Value:    argBytes,
 	})
 	krpc := krpc.New(s.Client)
-	st, err := krpc.AddStream(request, true)
+	st, err := krpc.AddStream(request)
 	if err != nil {
 		return nil, tracerr.Wrap(err)
 	}
-	rawStream := s.Client.GetStream(st.Id)
+	rawStream := s.Client.GetStream(st)
 	stream := krpcgo.MapStream(rawStream, func(b []byte) bool {
 		var value bool
 		encode.Unmarshal(b, &value)
 		return value
 	})
 	stream.AddCloser(func() error {
-		return tracerr.Wrap(krpc.RemoveStream(st.Id))
+		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
 }
@@ -1034,18 +862,148 @@ func (s *Comms) HasConnectionToGroundStationStream() (*krpcgo.Stream[bool], erro
 		Value:    argBytes,
 	})
 	krpc := krpc.New(s.Client)
-	st, err := krpc.AddStream(request, true)
+	st, err := krpc.AddStream(request)
 	if err != nil {
 		return nil, tracerr.Wrap(err)
 	}
-	rawStream := s.Client.GetStream(st.Id)
+	rawStream := s.Client.GetStream(st)
 	stream := krpcgo.MapStream(rawStream, func(b []byte) bool {
 		var value bool
 		encode.Unmarshal(b, &value)
 		return value
 	})
 	stream.AddCloser(func() error {
-		return tracerr.Wrap(krpc.RemoveStream(st.Id))
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// HasFlightComputer - whether the vessel has a flight computer on board.
+//
+// Allowed game scenes: any.
+func (s *Comms) HasFlightComputer() (bool, error) {
+	var err error
+	var argBytes []byte
+	var vv bool
+	request := &types.ProcedureCall{
+		Procedure: "Comms_get_HasFlightComputer",
+		Service:   "RemoteTech",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// HasFlightComputerStream - whether the vessel has a flight computer on board.
+//
+// Allowed game scenes: any.
+func (s *Comms) HasFlightComputerStream() (*krpcgo.Stream[bool], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Comms_get_HasFlightComputer",
+		Service:   "RemoteTech",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) bool {
+		var value bool
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// HasLocalControl - whether the vessel can be controlled locally.
+//
+// Allowed game scenes: any.
+func (s *Comms) HasLocalControl() (bool, error) {
+	var err error
+	var argBytes []byte
+	var vv bool
+	request := &types.ProcedureCall{
+		Procedure: "Comms_get_HasLocalControl",
+		Service:   "RemoteTech",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// HasLocalControlStream - whether the vessel can be controlled locally.
+//
+// Allowed game scenes: any.
+func (s *Comms) HasLocalControlStream() (*krpcgo.Stream[bool], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Comms_get_HasLocalControl",
+		Service:   "RemoteTech",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) bool {
+		var value bool
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
 }
@@ -1099,18 +1057,18 @@ func (s *Comms) SignalDelayStream() (*krpcgo.Stream[float64], error) {
 		Value:    argBytes,
 	})
 	krpc := krpc.New(s.Client)
-	st, err := krpc.AddStream(request, true)
+	st, err := krpc.AddStream(request)
 	if err != nil {
 		return nil, tracerr.Wrap(err)
 	}
-	rawStream := s.Client.GetStream(st.Id)
+	rawStream := s.Client.GetStream(st)
 	stream := krpcgo.MapStream(rawStream, func(b []byte) float64 {
 		var value float64
 		encode.Unmarshal(b, &value)
 		return value
 	})
 	stream.AddCloser(func() error {
-		return tracerr.Wrap(krpc.RemoveStream(st.Id))
+		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
 }
@@ -1166,41 +1124,66 @@ func (s *Comms) SignalDelayToGroundStationStream() (*krpcgo.Stream[float64], err
 		Value:    argBytes,
 	})
 	krpc := krpc.New(s.Client)
-	st, err := krpc.AddStream(request, true)
+	st, err := krpc.AddStream(request)
 	if err != nil {
 		return nil, tracerr.Wrap(err)
 	}
-	rawStream := s.Client.GetStream(st.Id)
+	rawStream := s.Client.GetStream(st)
 	stream := krpcgo.MapStream(rawStream, func(b []byte) float64 {
 		var value float64
 		encode.Unmarshal(b, &value)
 		return value
 	})
 	stream.AddCloser(func() error {
-		return tracerr.Wrap(krpc.RemoveStream(st.Id))
+		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
 }
 
-// Antennas - the antennas for this vessel.
+// Vessel - get the vessel.
 //
 // Allowed game scenes: any.
-func (s *Comms) Antennas() ([]*Antenna, error) {
+func (s *Comms) Vessel() (*spacecenter.Vessel, error) {
 	var err error
 	var argBytes []byte
-	var vv []*Antenna
+	var vv spacecenter.Vessel
 	request := &types.ProcedureCall{
-		Procedure: "Comms_get_Antennas",
+		Procedure: "Comms_get_Vessel",
 		Service:   "RemoteTech",
 	}
 	argBytes, err = encode.Marshal(s)
 	if err != nil {
-		return vv, tracerr.Wrap(err)
+		return &vv, tracerr.Wrap(err)
 	}
 	request.Arguments = append(request.Arguments, &types.Argument{
 		Position: uint32(0x0),
 		Value:    argBytes,
 	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// Available - whether RemoteTech is installed.
+//
+// Allowed game scenes: any.
+func (s *RemoteTech) Available() (bool, error) {
+	var err error
+	var vv bool
+	request := &types.ProcedureCall{
+		Procedure: "get_Available",
+		Service:   "RemoteTech",
+	}
 	result, err := s.Client.Call(request)
 	if err != nil {
 		return vv, tracerr.Wrap(err)
@@ -1212,37 +1195,75 @@ func (s *Comms) Antennas() ([]*Antenna, error) {
 	return vv, nil
 }
 
-// AntennasStream - the antennas for this vessel.
+// AvailableStream - whether RemoteTech is installed.
 //
 // Allowed game scenes: any.
-func (s *Comms) AntennasStream() (*krpcgo.Stream[[]*Antenna], error) {
+func (s *RemoteTech) AvailableStream() (*krpcgo.Stream[bool], error) {
 	var err error
-	var argBytes []byte
 	request := &types.ProcedureCall{
-		Procedure: "Comms_get_Antennas",
+		Procedure: "get_Available",
 		Service:   "RemoteTech",
 	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
 	krpc := krpc.New(s.Client)
-	st, err := krpc.AddStream(request, true)
+	st, err := krpc.AddStream(request)
 	if err != nil {
 		return nil, tracerr.Wrap(err)
 	}
-	rawStream := s.Client.GetStream(st.Id)
-	stream := krpcgo.MapStream(rawStream, func(b []byte) []*Antenna {
-		var value []*Antenna
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) bool {
+		var value bool
 		encode.Unmarshal(b, &value)
 		return value
 	})
 	stream.AddCloser(func() error {
-		return tracerr.Wrap(krpc.RemoveStream(st.Id))
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// GroundStations - the names of the ground stations.
+//
+// Allowed game scenes: any.
+func (s *RemoteTech) GroundStations() ([]string, error) {
+	var err error
+	var vv []string
+	request := &types.ProcedureCall{
+		Procedure: "get_GroundStations",
+		Service:   "RemoteTech",
+	}
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// GroundStationsStream - the names of the ground stations.
+//
+// Allowed game scenes: any.
+func (s *RemoteTech) GroundStationsStream() (*krpcgo.Stream[[]string], error) {
+	var err error
+	request := &types.ProcedureCall{
+		Procedure: "get_GroundStations",
+		Service:   "RemoteTech",
+	}
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) []string {
+		var value []string
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
 }

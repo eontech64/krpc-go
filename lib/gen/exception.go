@@ -2,6 +2,7 @@ package gen
 
 import (
 	"fmt"
+	"strings"
 
 	"github.com/atburke/krpc-go/lib/utils"
 	"github.com/atburke/krpc-go/types"
@@ -13,7 +14,7 @@ import (
 func GenerateException(f *jen.File, exception *types.Exception) error {
 	// Names are given in the format XYZException. We want the more go-like
 	// ErrXYZ.
-	exceptionName := "Err" + exception.Name[:len(exception.Name)-len("exception")]
+	exceptionName := "Err" + strings.TrimSuffix(exception.Name, "Exception")
 	docs, err := utils.ParseXMLDocumentation(exception.Documentation, exceptionName+" - ")
 	if err != nil {
 		return tracerr.Wrap(err)

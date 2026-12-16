@@ -7,7 +7,7 @@ import "fmt"
 
 // Error returns a human-readable error message.
 func (e *Error) Error() string {
-	return fmt.Sprintf("%v - %v: %v", e.Service, e.Name, e.Description)
+	return fmt.Sprintf("%v - %v: %v", e.Service, e.Exception, e.Description)
 }
 
 // Tuple2 is a generic tuple with 2 elements.
