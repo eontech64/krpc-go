@@ -8,7 +8,6 @@ import (
 	krpcgo "github.com/atburke/krpc-go"
 	krpc "github.com/atburke/krpc-go/krpc"
 	encode "github.com/atburke/krpc-go/lib/encode"
-	service "github.com/atburke/krpc-go/lib/service"
 	spacecenter "github.com/atburke/krpc-go/spacecenter"
 	stdlib "github.com/atburke/krpc-go/stdlib"
 	types "github.com/atburke/krpc-go/types"
@@ -135,12 +134,13 @@ func (v *ScannerState) SetValue(val int32) {
 // Scanner - a SCANsat scanner on a part. Obtained by calling <see
 // cref="M:ScanSat.Scanner" /> or <see cref="M:ScanSat.Scanners" />.
 type Scanner struct {
-	service.BaseClass
+	spacecenter.Module
 }
 
 // NewScanner creates a new Scanner.
 func NewScanner(id uint64, client *krpcgo.KRPCClient) *Scanner {
-	c := &Scanner{BaseClass: service.BaseClass{Client: client}}
+	c := &Scanner{}
+	c.Client = client
 	c.SetID(id)
 	return c
 }
@@ -870,7 +870,7 @@ func (s *ScanSat) ResourceAbundanceStream(body *spacecenter.CelestialBody, latit
 // Scanner - the scanner on a part. Throws an exception if the part has no
 // SCANsat scanner.
 //
-// Allowed game scenes: FLIGHT.
+// Allowed game scenes: any.
 func (s *ScanSat) Scanner(part *spacecenter.Part) (*Scanner, error) {
 	var err error
 	var argBytes []byte
@@ -900,601 +900,6 @@ func (s *ScanSat) Scanner(part *spacecenter.Part) (*Scanner, error) {
 	}
 	vv.Client = s.Client
 	return &vv, nil
-}
-
-// Active - returns whether the scanner is switched on, and switches it on or
-// off, as the buttons of the part do.
-//
-// Allowed game scenes: FLIGHT.
-func (s *Scanner) Active() (bool, error) {
-	var err error
-	var argBytes []byte
-	var vv bool
-	request := &types.ProcedureCall{
-		Procedure: "Scanner_get_Active",
-		Service:   "ScanSat",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	return vv, nil
-}
-
-// ActiveStream - returns whether the scanner is switched on, and switches it on
-// or off, as the buttons of the part do.
-//
-// Allowed game scenes: FLIGHT.
-func (s *Scanner) ActiveStream() (*krpcgo.Stream[bool], error) {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Scanner_get_Active",
-		Service:   "ScanSat",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	krpc := krpc.New(s.Client)
-	st, err := krpc.AddStream(request)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	rawStream := s.Client.GetStream(st)
-	stream := krpcgo.MapStream(rawStream, func(b []byte) bool {
-		var value bool
-		encode.Unmarshal(b, &value)
-		return value
-	})
-	stream.AddCloser(func() error {
-		return tracerr.Wrap(krpc.RemoveStream(st))
-	})
-	return stream, nil
-}
-
-// BestAltitude - the lowest altitude for the full field of view, in meters.
-//
-// Allowed game scenes: FLIGHT.
-func (s *Scanner) BestAltitude() (float32, error) {
-	var err error
-	var argBytes []byte
-	var vv float32
-	request := &types.ProcedureCall{
-		Procedure: "Scanner_get_BestAltitude",
-		Service:   "ScanSat",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	return vv, nil
-}
-
-// BestAltitudeStream - the lowest altitude for the full field of view, in
-// meters.
-//
-// Allowed game scenes: FLIGHT.
-func (s *Scanner) BestAltitudeStream() (*krpcgo.Stream[float32], error) {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Scanner_get_BestAltitude",
-		Service:   "ScanSat",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	krpc := krpc.New(s.Client)
-	st, err := krpc.AddStream(request)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	rawStream := s.Client.GetStream(st)
-	stream := krpcgo.MapStream(rawStream, func(b []byte) float32 {
-		var value float32
-		encode.Unmarshal(b, &value)
-		return value
-	})
-	stream.AddCloser(func() error {
-		return tracerr.Wrap(krpc.RemoveStream(st))
-	})
-	return stream, nil
-}
-
-// FieldOfView - the field of view of the scanner at its best altitude, in
-// degrees.
-//
-// Allowed game scenes: FLIGHT.
-func (s *Scanner) FieldOfView() (float32, error) {
-	var err error
-	var argBytes []byte
-	var vv float32
-	request := &types.ProcedureCall{
-		Procedure: "Scanner_get_FieldOfView",
-		Service:   "ScanSat",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	return vv, nil
-}
-
-// FieldOfViewStream - the field of view of the scanner at its best altitude, in
-// degrees.
-//
-// Allowed game scenes: FLIGHT.
-func (s *Scanner) FieldOfViewStream() (*krpcgo.Stream[float32], error) {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Scanner_get_FieldOfView",
-		Service:   "ScanSat",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	krpc := krpc.New(s.Client)
-	st, err := krpc.AddStream(request)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	rawStream := s.Client.GetStream(st)
-	stream := krpcgo.MapStream(rawStream, func(b []byte) float32 {
-		var value float32
-		encode.Unmarshal(b, &value)
-		return value
-	})
-	stream.AddCloser(func() error {
-		return tracerr.Wrap(krpc.RemoveStream(st))
-	})
-	return stream, nil
-}
-
-// MaxAltitude - the highest altitude the scanner scans at, in meters.
-//
-// Allowed game scenes: FLIGHT.
-func (s *Scanner) MaxAltitude() (float32, error) {
-	var err error
-	var argBytes []byte
-	var vv float32
-	request := &types.ProcedureCall{
-		Procedure: "Scanner_get_MaxAltitude",
-		Service:   "ScanSat",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	return vv, nil
-}
-
-// MaxAltitudeStream - the highest altitude the scanner scans at, in meters.
-//
-// Allowed game scenes: FLIGHT.
-func (s *Scanner) MaxAltitudeStream() (*krpcgo.Stream[float32], error) {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Scanner_get_MaxAltitude",
-		Service:   "ScanSat",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	krpc := krpc.New(s.Client)
-	st, err := krpc.AddStream(request)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	rawStream := s.Client.GetStream(st)
-	stream := krpcgo.MapStream(rawStream, func(b []byte) float32 {
-		var value float32
-		encode.Unmarshal(b, &value)
-		return value
-	})
-	stream.AddCloser(func() error {
-		return tracerr.Wrap(krpc.RemoveStream(st))
-	})
-	return stream, nil
-}
-
-// MinAltitude - the lowest altitude the scanner scans at, in meters.
-//
-// Allowed game scenes: FLIGHT.
-func (s *Scanner) MinAltitude() (float32, error) {
-	var err error
-	var argBytes []byte
-	var vv float32
-	request := &types.ProcedureCall{
-		Procedure: "Scanner_get_MinAltitude",
-		Service:   "ScanSat",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	return vv, nil
-}
-
-// MinAltitudeStream - the lowest altitude the scanner scans at, in meters.
-//
-// Allowed game scenes: FLIGHT.
-func (s *Scanner) MinAltitudeStream() (*krpcgo.Stream[float32], error) {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Scanner_get_MinAltitude",
-		Service:   "ScanSat",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	krpc := krpc.New(s.Client)
-	st, err := krpc.AddStream(request)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	rawStream := s.Client.GetStream(st)
-	stream := krpcgo.MapStream(rawStream, func(b []byte) float32 {
-		var value float32
-		encode.Unmarshal(b, &value)
-		return value
-	})
-	stream.AddCloser(func() error {
-		return tracerr.Wrap(krpc.RemoveStream(st))
-	})
-	return stream, nil
-}
-
-// Part - the part containing this scanner.
-//
-// Allowed game scenes: FLIGHT.
-func (s *Scanner) Part() (*spacecenter.Part, error) {
-	var err error
-	var argBytes []byte
-	var vv spacecenter.Part
-	request := &types.ProcedureCall{
-		Procedure: "Scanner_get_Part",
-		Service:   "ScanSat",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	if result.IsNull {
-		return nil, nil
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	vv.Client = s.Client
-	return &vv, nil
-}
-
-// RequiresLight - whether the scanner only scans in daylight, when <see
-// cref="M:ScanSat.DaylightCheck" /> is on.
-//
-// Allowed game scenes: FLIGHT.
-func (s *Scanner) RequiresLight() (bool, error) {
-	var err error
-	var argBytes []byte
-	var vv bool
-	request := &types.ProcedureCall{
-		Procedure: "Scanner_get_RequiresLight",
-		Service:   "ScanSat",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	return vv, nil
-}
-
-// RequiresLightStream - whether the scanner only scans in daylight, when <see
-// cref="M:ScanSat.DaylightCheck" /> is on.
-//
-// Allowed game scenes: FLIGHT.
-func (s *Scanner) RequiresLightStream() (*krpcgo.Stream[bool], error) {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Scanner_get_RequiresLight",
-		Service:   "ScanSat",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	krpc := krpc.New(s.Client)
-	st, err := krpc.AddStream(request)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	rawStream := s.Client.GetStream(st)
-	stream := krpcgo.MapStream(rawStream, func(b []byte) bool {
-		var value bool
-		encode.Unmarshal(b, &value)
-		return value
-	})
-	stream.AddCloser(func() error {
-		return tracerr.Wrap(krpc.RemoveStream(st))
-	})
-	return stream, nil
-}
-
-// ScanTypes - the scan types of the scanner.
-//
-// Allowed game scenes: FLIGHT.
-func (s *Scanner) ScanTypes() (ScanType, error) {
-	var err error
-	var argBytes []byte
-	var vv ScanType
-	request := &types.ProcedureCall{
-		Procedure: "Scanner_get_ScanTypes",
-		Service:   "ScanSat",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	return vv, nil
-}
-
-// ScanTypesStream - the scan types of the scanner.
-//
-// Allowed game scenes: FLIGHT.
-func (s *Scanner) ScanTypesStream() (*krpcgo.Stream[ScanType], error) {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Scanner_get_ScanTypes",
-		Service:   "ScanSat",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	krpc := krpc.New(s.Client)
-	st, err := krpc.AddStream(request)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	rawStream := s.Client.GetStream(st)
-	stream := krpcgo.MapStream(rawStream, func(b []byte) ScanType {
-		var value ScanType
-		encode.Unmarshal(b, &value)
-		return value
-	})
-	stream.AddCloser(func() error {
-		return tracerr.Wrap(krpc.RemoveStream(st))
-	})
-	return stream, nil
-}
-
-// State - the state of the scanner.
-//
-// Allowed game scenes: FLIGHT.
-func (s *Scanner) State() (ScannerState, error) {
-	var err error
-	var argBytes []byte
-	var vv ScannerState
-	request := &types.ProcedureCall{
-		Procedure: "Scanner_get_State",
-		Service:   "ScanSat",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	return vv, nil
-}
-
-// StateStream - the state of the scanner.
-//
-// Allowed game scenes: FLIGHT.
-func (s *Scanner) StateStream() (*krpcgo.Stream[ScannerState], error) {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Scanner_get_State",
-		Service:   "ScanSat",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	krpc := krpc.New(s.Client)
-	st, err := krpc.AddStream(request)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	rawStream := s.Client.GetStream(st)
-	stream := krpcgo.MapStream(rawStream, func(b []byte) ScannerState {
-		var value ScannerState
-		encode.Unmarshal(b, &value)
-		return value
-	})
-	stream.AddCloser(func() error {
-		return tracerr.Wrap(krpc.RemoveStream(st))
-	})
-	return stream, nil
-}
-
-// SetActive - returns whether the scanner is switched on, and switches it on or
-// off, as the buttons of the part do.
-//
-// Allowed game scenes: FLIGHT.
-func (s *Scanner) SetActive(value bool) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Scanner_set_Active",
-		Service:   "ScanSat",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
 }
 
 // Scanners - the SCANsat scanners on a vessel.
@@ -2049,6 +1454,930 @@ func (s *ScanSat) StockResourceScanStream() (*krpcgo.Stream[bool], error) {
 	rawStream := s.Client.GetStream(st)
 	stream := krpcgo.MapStream(rawStream, func(b []byte) bool {
 		var value bool
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// ActionList - a list of all the actions of the module. These are the parts
+// actions that can be assigned to action groups in the in-game editor.
+//
+// Allowed game scenes: any.
+func (s *Scanner) ActionList() ([]*spacecenter.PartAction, error) {
+	var err error
+	var argBytes []byte
+	var vv []*spacecenter.PartAction
+	request := &types.ProcedureCall{
+		Procedure: "Scanner_get_ActionList",
+		Service:   "ScanSat",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	for _, v := range vv {
+		if v != nil {
+			v.Client = s.Client
+		}
+	}
+	return vv, nil
+}
+
+// ActionListStream - a list of all the actions of the module. These are the
+// parts actions that can be assigned to action groups in the in-game editor.
+//
+// Allowed game scenes: any.
+func (s *Scanner) ActionListStream() (*krpcgo.Stream[[]*spacecenter.PartAction], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Scanner_get_ActionList",
+		Service:   "ScanSat",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) []*spacecenter.PartAction {
+		var value []*spacecenter.PartAction
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// Active - returns whether the scanner is switched on, and switches it on or
+// off, as the buttons of the part do.
+//
+// Allowed game scenes: FLIGHT.
+func (s *Scanner) Active() (bool, error) {
+	var err error
+	var argBytes []byte
+	var vv bool
+	request := &types.ProcedureCall{
+		Procedure: "Scanner_get_Active",
+		Service:   "ScanSat",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// ActiveStream - returns whether the scanner is switched on, and switches it on
+// or off, as the buttons of the part do.
+//
+// Allowed game scenes: FLIGHT.
+func (s *Scanner) ActiveStream() (*krpcgo.Stream[bool], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Scanner_get_Active",
+		Service:   "ScanSat",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) bool {
+		var value bool
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// SetActive - returns whether the scanner is switched on, and switches it on or
+// off, as the buttons of the part do.
+//
+// Allowed game scenes: FLIGHT.
+func (s *Scanner) SetActive(value bool) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Scanner_set_Active",
+		Service:   "ScanSat",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// BestAltitude - the lowest altitude for the full field of view, in meters.
+//
+// Allowed game scenes: any.
+func (s *Scanner) BestAltitude() (float32, error) {
+	var err error
+	var argBytes []byte
+	var vv float32
+	request := &types.ProcedureCall{
+		Procedure: "Scanner_get_BestAltitude",
+		Service:   "ScanSat",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// BestAltitudeStream - the lowest altitude for the full field of view, in
+// meters.
+//
+// Allowed game scenes: any.
+func (s *Scanner) BestAltitudeStream() (*krpcgo.Stream[float32], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Scanner_get_BestAltitude",
+		Service:   "ScanSat",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) float32 {
+		var value float32
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// Config - the static configuration of the module, as found in the part's <a
+// href="https://wiki.kerbalspaceprogram.com/wiki/CFG_File_Documentation#MODULES">cfg
+// file</a>. This provides access to data that is not exposed as a field, such
+// as the resources produced by a generator. Returns nil if the module's
+// configuration node cannot be found.
+//
+// Allowed game scenes: any.
+func (s *Scanner) Config() (*spacecenter.ConfigNode, error) {
+	var err error
+	var argBytes []byte
+	var vv spacecenter.ConfigNode
+	request := &types.ProcedureCall{
+		Procedure: "Scanner_get_Config",
+		Service:   "ScanSat",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// EventList - a list of all the events of the module, including those not
+// currently visible or active. Events are the clickable buttons visible in the
+// right-click menu of the part. Filter by <see
+// cref="M:SpaceCenter.PartEvent.Visible" /> and <see
+// cref="M:SpaceCenter.PartEvent.Active" /> to get just the ones shown in the
+// menu.
+//
+// Allowed game scenes: any.
+func (s *Scanner) EventList() ([]*spacecenter.PartEvent, error) {
+	var err error
+	var argBytes []byte
+	var vv []*spacecenter.PartEvent
+	request := &types.ProcedureCall{
+		Procedure: "Scanner_get_EventList",
+		Service:   "ScanSat",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	for _, v := range vv {
+		if v != nil {
+			v.Client = s.Client
+		}
+	}
+	return vv, nil
+}
+
+// EventListStream - a list of all the events of the module, including those not
+// currently visible or active. Events are the clickable buttons visible in the
+// right-click menu of the part. Filter by <see
+// cref="M:SpaceCenter.PartEvent.Visible" /> and <see
+// cref="M:SpaceCenter.PartEvent.Active" /> to get just the ones shown in the
+// menu.
+//
+// Allowed game scenes: any.
+func (s *Scanner) EventListStream() (*krpcgo.Stream[[]*spacecenter.PartEvent], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Scanner_get_EventList",
+		Service:   "ScanSat",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) []*spacecenter.PartEvent {
+		var value []*spacecenter.PartEvent
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// FieldList - a list of all the fields of the module, including those not
+// visible in the right-click menu of the part. Filter by <see
+// cref="M:SpaceCenter.PartField.Visible" /> to get just the visible ones.
+//
+// Allowed game scenes: any.
+func (s *Scanner) FieldList() ([]*spacecenter.PartField, error) {
+	var err error
+	var argBytes []byte
+	var vv []*spacecenter.PartField
+	request := &types.ProcedureCall{
+		Procedure: "Scanner_get_FieldList",
+		Service:   "ScanSat",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	for _, v := range vv {
+		if v != nil {
+			v.Client = s.Client
+		}
+	}
+	return vv, nil
+}
+
+// FieldListStream - a list of all the fields of the module, including those not
+// visible in the right-click menu of the part. Filter by <see
+// cref="M:SpaceCenter.PartField.Visible" /> to get just the visible ones.
+//
+// Allowed game scenes: any.
+func (s *Scanner) FieldListStream() (*krpcgo.Stream[[]*spacecenter.PartField], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Scanner_get_FieldList",
+		Service:   "ScanSat",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) []*spacecenter.PartField {
+		var value []*spacecenter.PartField
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// FieldOfView - the field of view of the scanner at its best altitude, in
+// degrees.
+//
+// Allowed game scenes: any.
+func (s *Scanner) FieldOfView() (float32, error) {
+	var err error
+	var argBytes []byte
+	var vv float32
+	request := &types.ProcedureCall{
+		Procedure: "Scanner_get_FieldOfView",
+		Service:   "ScanSat",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// FieldOfViewStream - the field of view of the scanner at its best altitude, in
+// degrees.
+//
+// Allowed game scenes: any.
+func (s *Scanner) FieldOfViewStream() (*krpcgo.Stream[float32], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Scanner_get_FieldOfView",
+		Service:   "ScanSat",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) float32 {
+		var value float32
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// MaxAltitude - the highest altitude the scanner scans at, in meters.
+//
+// Allowed game scenes: any.
+func (s *Scanner) MaxAltitude() (float32, error) {
+	var err error
+	var argBytes []byte
+	var vv float32
+	request := &types.ProcedureCall{
+		Procedure: "Scanner_get_MaxAltitude",
+		Service:   "ScanSat",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// MaxAltitudeStream - the highest altitude the scanner scans at, in meters.
+//
+// Allowed game scenes: any.
+func (s *Scanner) MaxAltitudeStream() (*krpcgo.Stream[float32], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Scanner_get_MaxAltitude",
+		Service:   "ScanSat",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) float32 {
+		var value float32
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// MinAltitude - the lowest altitude the scanner scans at, in meters.
+//
+// Allowed game scenes: any.
+func (s *Scanner) MinAltitude() (float32, error) {
+	var err error
+	var argBytes []byte
+	var vv float32
+	request := &types.ProcedureCall{
+		Procedure: "Scanner_get_MinAltitude",
+		Service:   "ScanSat",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// MinAltitudeStream - the lowest altitude the scanner scans at, in meters.
+//
+// Allowed game scenes: any.
+func (s *Scanner) MinAltitudeStream() (*krpcgo.Stream[float32], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Scanner_get_MinAltitude",
+		Service:   "ScanSat",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) float32 {
+		var value float32
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// Name - name of the PartModule. For example, "ModuleEngines".
+//
+// Allowed game scenes: any.
+func (s *Scanner) Name() (string, error) {
+	var err error
+	var argBytes []byte
+	var vv string
+	request := &types.ProcedureCall{
+		Procedure: "Scanner_get_Name",
+		Service:   "ScanSat",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// NameStream - name of the PartModule. For example, "ModuleEngines".
+//
+// Allowed game scenes: any.
+func (s *Scanner) NameStream() (*krpcgo.Stream[string], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Scanner_get_Name",
+		Service:   "ScanSat",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) string {
+		var value string
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// Part - the part that contains this module.
+//
+// Allowed game scenes: any.
+func (s *Scanner) Part() (*spacecenter.Part, error) {
+	var err error
+	var argBytes []byte
+	var vv spacecenter.Part
+	request := &types.ProcedureCall{
+		Procedure: "Scanner_get_Part",
+		Service:   "ScanSat",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// RequiresLight - whether the scanner only scans in daylight, when <see
+// cref="M:ScanSat.DaylightCheck" /> is on.
+//
+// Allowed game scenes: any.
+func (s *Scanner) RequiresLight() (bool, error) {
+	var err error
+	var argBytes []byte
+	var vv bool
+	request := &types.ProcedureCall{
+		Procedure: "Scanner_get_RequiresLight",
+		Service:   "ScanSat",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// RequiresLightStream - whether the scanner only scans in daylight, when <see
+// cref="M:ScanSat.DaylightCheck" /> is on.
+//
+// Allowed game scenes: any.
+func (s *Scanner) RequiresLightStream() (*krpcgo.Stream[bool], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Scanner_get_RequiresLight",
+		Service:   "ScanSat",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) bool {
+		var value bool
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// ScanTypes - the scan types of the scanner.
+//
+// Allowed game scenes: any.
+func (s *Scanner) ScanTypes() (ScanType, error) {
+	var err error
+	var argBytes []byte
+	var vv ScanType
+	request := &types.ProcedureCall{
+		Procedure: "Scanner_get_ScanTypes",
+		Service:   "ScanSat",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// ScanTypesStream - the scan types of the scanner.
+//
+// Allowed game scenes: any.
+func (s *Scanner) ScanTypesStream() (*krpcgo.Stream[ScanType], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Scanner_get_ScanTypes",
+		Service:   "ScanSat",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) ScanType {
+		var value ScanType
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// State - the state of the scanner.
+//
+// Allowed game scenes: FLIGHT.
+func (s *Scanner) State() (ScannerState, error) {
+	var err error
+	var argBytes []byte
+	var vv ScannerState
+	request := &types.ProcedureCall{
+		Procedure: "Scanner_get_State",
+		Service:   "ScanSat",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// StateStream - the state of the scanner.
+//
+// Allowed game scenes: FLIGHT.
+func (s *Scanner) StateStream() (*krpcgo.Stream[ScannerState], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Scanner_get_State",
+		Service:   "ScanSat",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) ScannerState {
+		var value ScannerState
 		encode.Unmarshal(b, &value)
 		return value
 	})

@@ -222,11 +222,9 @@ const (
 	Type_CLASS       Type_TypeCode = 100
 	Type_ENUMERATION Type_TypeCode = 101
 	Type_STRUCT      Type_TypeCode = 102
-	// Messages, except an EVENT or STREAM value, which is the uint64 id of its stream
+	// An EVENT value is the uint64 id of its stream, a PROCEDURE_CALL value a message
 	Type_EVENT          Type_TypeCode = 200
 	Type_PROCEDURE_CALL Type_TypeCode = 201
-	Type_STREAM         Type_TypeCode = 202
-	Type_SERVICES       Type_TypeCode = 204
 	// Collections
 	Type_TUPLE      Type_TypeCode = 300
 	Type_LIST       Type_TypeCode = 301
@@ -252,8 +250,6 @@ var (
 		102: "STRUCT",
 		200: "EVENT",
 		201: "PROCEDURE_CALL",
-		202: "STREAM",
-		204: "SERVICES",
 		300: "TUPLE",
 		301: "LIST",
 		302: "SET",
@@ -275,8 +271,6 @@ var (
 		"STRUCT":         102,
 		"EVENT":          200,
 		"PROCEDURE_CALL": 201,
-		"STREAM":         202,
-		"SERVICES":       204,
 		"TUPLE":          300,
 		"LIST":           301,
 		"SET":            302,
@@ -308,7 +302,7 @@ func (x Type_TypeCode) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use Type_TypeCode.Descriptor instead.
 func (Type_TypeCode) EnumDescriptor() ([]byte, []int) {
-	return file_krpc_proto_rawDescGZIP(), []int{22, 0}
+	return file_krpc_proto_rawDescGZIP(), []int{25, 0}
 }
 
 type Message struct {
@@ -1165,7 +1159,8 @@ type Service struct {
 	state            protoimpl.MessageState `protogen:"open.v1"`
 	Name             string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
 	Id               uint32                 `protobuf:"varint,10,opt,name=id,proto3" json:"id,omitempty"`
-	Procedures       []*Procedure           `protobuf:"bytes,2,rep,name=procedures,proto3" json:"procedures,omitempty"`
+	Procedures       []*Procedure           `protobuf:"bytes,12,rep,name=procedures,proto3" json:"procedures,omitempty"`
+	Properties       []*Property            `protobuf:"bytes,11,rep,name=properties,proto3" json:"properties,omitempty"`
 	Classes          []*Class               `protobuf:"bytes,3,rep,name=classes,proto3" json:"classes,omitempty"`
 	Enumerations     []*Enumeration         `protobuf:"bytes,4,rep,name=enumerations,proto3" json:"enumerations,omitempty"`
 	Structs          []*Struct              `protobuf:"bytes,9,rep,name=structs,proto3" json:"structs,omitempty"`
@@ -1228,6 +1223,13 @@ func (x *Service) GetProcedures() []*Procedure {
 	return nil
 }
 
+func (x *Service) GetProperties() []*Property {
+	if x != nil {
+		return x.Properties
+	}
+	return nil
+}
+
 func (x *Service) GetClasses() []*Class {
 	if x != nil {
 		return x.Classes
@@ -1280,6 +1282,7 @@ func (x *Service) GetDeprecatedReason() string {
 type Procedure struct {
 	state            protoimpl.MessageState `protogen:"open.v1"`
 	Name             string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	Procedure        string                 `protobuf:"bytes,13,opt,name=procedure,proto3" json:"procedure,omitempty"`
 	Id               uint32                 `protobuf:"varint,9,opt,name=id,proto3" json:"id,omitempty"`
 	Parameters       []*Parameter           `protobuf:"bytes,2,rep,name=parameters,proto3" json:"parameters,omitempty"`
 	ReturnType       *Type                  `protobuf:"bytes,3,opt,name=return_type,json=returnType,proto3" json:"return_type,omitempty"`
@@ -1288,6 +1291,9 @@ type Procedure struct {
 	Deprecated       bool                   `protobuf:"varint,7,opt,name=deprecated,proto3" json:"deprecated,omitempty"`
 	DeprecatedReason string                 `protobuf:"bytes,8,opt,name=deprecated_reason,json=deprecatedReason,proto3" json:"deprecated_reason,omitempty"`
 	Internal         bool                   `protobuf:"varint,10,opt,name=internal,proto3" json:"internal,omitempty"`
+	MultiTick        bool                   `protobuf:"varint,11,opt,name=multi_tick,json=multiTick,proto3" json:"multi_tick,omitempty"`
+	RequiredMods     []*ModRequirement      `protobuf:"bytes,12,rep,name=required_mods,json=requiredMods,proto3" json:"required_mods,omitempty"`
+	NotStreamable    bool                   `protobuf:"varint,14,opt,name=not_streamable,json=notStreamable,proto3" json:"not_streamable,omitempty"`
 	unknownFields    protoimpl.UnknownFields
 	sizeCache        protoimpl.SizeCache
 }
@@ -1325,6 +1331,13 @@ func (*Procedure) Descriptor() ([]byte, []int) {
 func (x *Procedure) GetName() string {
 	if x != nil {
 		return x.Name
+	}
+	return ""
+}
+
+func (x *Procedure) GetProcedure() string {
+	if x != nil {
+		return x.Procedure
 	}
 	return ""
 }
@@ -1385,6 +1398,247 @@ func (x *Procedure) GetInternal() bool {
 	return false
 }
 
+func (x *Procedure) GetMultiTick() bool {
+	if x != nil {
+		return x.MultiTick
+	}
+	return false
+}
+
+func (x *Procedure) GetRequiredMods() []*ModRequirement {
+	if x != nil {
+		return x.RequiredMods
+	}
+	return nil
+}
+
+func (x *Procedure) GetNotStreamable() bool {
+	if x != nil {
+		return x.NotStreamable
+	}
+	return false
+}
+
+type Property struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	Type          *Type                  `protobuf:"bytes,2,opt,name=type,proto3" json:"type,omitempty"`
+	Documentation string                 `protobuf:"bytes,3,opt,name=documentation,proto3" json:"documentation,omitempty"`
+	Getter        *Accessor              `protobuf:"bytes,4,opt,name=getter,proto3" json:"getter,omitempty"`
+	Setter        *Accessor              `protobuf:"bytes,5,opt,name=setter,proto3" json:"setter,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Property) Reset() {
+	*x = Property{}
+	mi := &file_krpc_proto_msgTypes[15]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Property) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Property) ProtoMessage() {}
+
+func (x *Property) ProtoReflect() protoreflect.Message {
+	mi := &file_krpc_proto_msgTypes[15]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Property.ProtoReflect.Descriptor instead.
+func (*Property) Descriptor() ([]byte, []int) {
+	return file_krpc_proto_rawDescGZIP(), []int{15}
+}
+
+func (x *Property) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *Property) GetType() *Type {
+	if x != nil {
+		return x.Type
+	}
+	return nil
+}
+
+func (x *Property) GetDocumentation() string {
+	if x != nil {
+		return x.Documentation
+	}
+	return ""
+}
+
+func (x *Property) GetGetter() *Accessor {
+	if x != nil {
+		return x.Getter
+	}
+	return nil
+}
+
+func (x *Property) GetSetter() *Accessor {
+	if x != nil {
+		return x.Setter
+	}
+	return nil
+}
+
+type Accessor struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	Procedure        string                 `protobuf:"bytes,1,opt,name=procedure,proto3" json:"procedure,omitempty"`
+	Id               uint32                 `protobuf:"varint,2,opt,name=id,proto3" json:"id,omitempty"`
+	GameScenes       []Procedure_GameScene  `protobuf:"varint,3,rep,packed,name=game_scenes,json=gameScenes,proto3,enum=krpc.schema.Procedure_GameScene" json:"game_scenes,omitempty"`
+	Deprecated       bool                   `protobuf:"varint,4,opt,name=deprecated,proto3" json:"deprecated,omitempty"`
+	DeprecatedReason string                 `protobuf:"bytes,5,opt,name=deprecated_reason,json=deprecatedReason,proto3" json:"deprecated_reason,omitempty"`
+	MultiTick        bool                   `protobuf:"varint,6,opt,name=multi_tick,json=multiTick,proto3" json:"multi_tick,omitempty"`
+	RequiredMods     []*ModRequirement      `protobuf:"bytes,7,rep,name=required_mods,json=requiredMods,proto3" json:"required_mods,omitempty"`
+	NotStreamable    bool                   `protobuf:"varint,8,opt,name=not_streamable,json=notStreamable,proto3" json:"not_streamable,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *Accessor) Reset() {
+	*x = Accessor{}
+	mi := &file_krpc_proto_msgTypes[16]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Accessor) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Accessor) ProtoMessage() {}
+
+func (x *Accessor) ProtoReflect() protoreflect.Message {
+	mi := &file_krpc_proto_msgTypes[16]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Accessor.ProtoReflect.Descriptor instead.
+func (*Accessor) Descriptor() ([]byte, []int) {
+	return file_krpc_proto_rawDescGZIP(), []int{16}
+}
+
+func (x *Accessor) GetProcedure() string {
+	if x != nil {
+		return x.Procedure
+	}
+	return ""
+}
+
+func (x *Accessor) GetId() uint32 {
+	if x != nil {
+		return x.Id
+	}
+	return 0
+}
+
+func (x *Accessor) GetGameScenes() []Procedure_GameScene {
+	if x != nil {
+		return x.GameScenes
+	}
+	return nil
+}
+
+func (x *Accessor) GetDeprecated() bool {
+	if x != nil {
+		return x.Deprecated
+	}
+	return false
+}
+
+func (x *Accessor) GetDeprecatedReason() string {
+	if x != nil {
+		return x.DeprecatedReason
+	}
+	return ""
+}
+
+func (x *Accessor) GetMultiTick() bool {
+	if x != nil {
+		return x.MultiTick
+	}
+	return false
+}
+
+func (x *Accessor) GetRequiredMods() []*ModRequirement {
+	if x != nil {
+		return x.RequiredMods
+	}
+	return nil
+}
+
+func (x *Accessor) GetNotStreamable() bool {
+	if x != nil {
+		return x.NotStreamable
+	}
+	return false
+}
+
+type ModRequirement struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Mods          []string               `protobuf:"bytes,1,rep,name=mods,proto3" json:"mods,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ModRequirement) Reset() {
+	*x = ModRequirement{}
+	mi := &file_krpc_proto_msgTypes[17]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ModRequirement) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ModRequirement) ProtoMessage() {}
+
+func (x *ModRequirement) ProtoReflect() protoreflect.Message {
+	mi := &file_krpc_proto_msgTypes[17]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ModRequirement.ProtoReflect.Descriptor instead.
+func (*ModRequirement) Descriptor() ([]byte, []int) {
+	return file_krpc_proto_rawDescGZIP(), []int{17}
+}
+
+func (x *ModRequirement) GetMods() []string {
+	if x != nil {
+		return x.Mods
+	}
+	return nil
+}
+
 type Parameter struct {
 	state              protoimpl.MessageState `protogen:"open.v1"`
 	Name               string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
@@ -1398,7 +1652,7 @@ type Parameter struct {
 
 func (x *Parameter) Reset() {
 	*x = Parameter{}
-	mi := &file_krpc_proto_msgTypes[15]
+	mi := &file_krpc_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1410,7 +1664,7 @@ func (x *Parameter) String() string {
 func (*Parameter) ProtoMessage() {}
 
 func (x *Parameter) ProtoReflect() protoreflect.Message {
-	mi := &file_krpc_proto_msgTypes[15]
+	mi := &file_krpc_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1423,7 +1677,7 @@ func (x *Parameter) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Parameter.ProtoReflect.Descriptor instead.
 func (*Parameter) Descriptor() ([]byte, []int) {
-	return file_krpc_proto_rawDescGZIP(), []int{15}
+	return file_krpc_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *Parameter) GetName() string {
@@ -1465,6 +1719,10 @@ type Class struct {
 	state            protoimpl.MessageState `protogen:"open.v1"`
 	Name             string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
 	Id               uint32                 `protobuf:"varint,5,opt,name=id,proto3" json:"id,omitempty"`
+	Base             *Type                  `protobuf:"bytes,10,opt,name=base,proto3" json:"base,omitempty"`
+	Methods          []*Procedure           `protobuf:"bytes,7,rep,name=methods,proto3" json:"methods,omitempty"`
+	StaticMethods    []*Procedure           `protobuf:"bytes,8,rep,name=static_methods,json=staticMethods,proto3" json:"static_methods,omitempty"`
+	Properties       []*Property            `protobuf:"bytes,9,rep,name=properties,proto3" json:"properties,omitempty"`
 	Documentation    string                 `protobuf:"bytes,2,opt,name=documentation,proto3" json:"documentation,omitempty"`
 	Deprecated       bool                   `protobuf:"varint,3,opt,name=deprecated,proto3" json:"deprecated,omitempty"`
 	DeprecatedReason string                 `protobuf:"bytes,4,opt,name=deprecated_reason,json=deprecatedReason,proto3" json:"deprecated_reason,omitempty"`
@@ -1474,7 +1732,7 @@ type Class struct {
 
 func (x *Class) Reset() {
 	*x = Class{}
-	mi := &file_krpc_proto_msgTypes[16]
+	mi := &file_krpc_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1486,7 +1744,7 @@ func (x *Class) String() string {
 func (*Class) ProtoMessage() {}
 
 func (x *Class) ProtoReflect() protoreflect.Message {
-	mi := &file_krpc_proto_msgTypes[16]
+	mi := &file_krpc_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1499,7 +1757,7 @@ func (x *Class) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Class.ProtoReflect.Descriptor instead.
 func (*Class) Descriptor() ([]byte, []int) {
-	return file_krpc_proto_rawDescGZIP(), []int{16}
+	return file_krpc_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *Class) GetName() string {
@@ -1514,6 +1772,34 @@ func (x *Class) GetId() uint32 {
 		return x.Id
 	}
 	return 0
+}
+
+func (x *Class) GetBase() *Type {
+	if x != nil {
+		return x.Base
+	}
+	return nil
+}
+
+func (x *Class) GetMethods() []*Procedure {
+	if x != nil {
+		return x.Methods
+	}
+	return nil
+}
+
+func (x *Class) GetStaticMethods() []*Procedure {
+	if x != nil {
+		return x.StaticMethods
+	}
+	return nil
+}
+
+func (x *Class) GetProperties() []*Property {
+	if x != nil {
+		return x.Properties
+	}
+	return nil
 }
 
 func (x *Class) GetDocumentation() string {
@@ -1552,7 +1838,7 @@ type Enumeration struct {
 
 func (x *Enumeration) Reset() {
 	*x = Enumeration{}
-	mi := &file_krpc_proto_msgTypes[17]
+	mi := &file_krpc_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1564,7 +1850,7 @@ func (x *Enumeration) String() string {
 func (*Enumeration) ProtoMessage() {}
 
 func (x *Enumeration) ProtoReflect() protoreflect.Message {
-	mi := &file_krpc_proto_msgTypes[17]
+	mi := &file_krpc_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1577,7 +1863,7 @@ func (x *Enumeration) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Enumeration.ProtoReflect.Descriptor instead.
 func (*Enumeration) Descriptor() ([]byte, []int) {
-	return file_krpc_proto_rawDescGZIP(), []int{17}
+	return file_krpc_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *Enumeration) GetName() string {
@@ -1642,7 +1928,7 @@ type EnumerationValue struct {
 
 func (x *EnumerationValue) Reset() {
 	*x = EnumerationValue{}
-	mi := &file_krpc_proto_msgTypes[18]
+	mi := &file_krpc_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1654,7 +1940,7 @@ func (x *EnumerationValue) String() string {
 func (*EnumerationValue) ProtoMessage() {}
 
 func (x *EnumerationValue) ProtoReflect() protoreflect.Message {
-	mi := &file_krpc_proto_msgTypes[18]
+	mi := &file_krpc_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1667,7 +1953,7 @@ func (x *EnumerationValue) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EnumerationValue.ProtoReflect.Descriptor instead.
 func (*EnumerationValue) Descriptor() ([]byte, []int) {
-	return file_krpc_proto_rawDescGZIP(), []int{18}
+	return file_krpc_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *EnumerationValue) GetName() string {
@@ -1719,7 +2005,7 @@ type Exception struct {
 
 func (x *Exception) Reset() {
 	*x = Exception{}
-	mi := &file_krpc_proto_msgTypes[19]
+	mi := &file_krpc_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1731,7 +2017,7 @@ func (x *Exception) String() string {
 func (*Exception) ProtoMessage() {}
 
 func (x *Exception) ProtoReflect() protoreflect.Message {
-	mi := &file_krpc_proto_msgTypes[19]
+	mi := &file_krpc_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1744,7 +2030,7 @@ func (x *Exception) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Exception.ProtoReflect.Descriptor instead.
 func (*Exception) Descriptor() ([]byte, []int) {
-	return file_krpc_proto_rawDescGZIP(), []int{19}
+	return file_krpc_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *Exception) GetName() string {
@@ -1803,7 +2089,7 @@ type Struct struct {
 
 func (x *Struct) Reset() {
 	*x = Struct{}
-	mi := &file_krpc_proto_msgTypes[20]
+	mi := &file_krpc_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1815,7 +2101,7 @@ func (x *Struct) String() string {
 func (*Struct) ProtoMessage() {}
 
 func (x *Struct) ProtoReflect() protoreflect.Message {
-	mi := &file_krpc_proto_msgTypes[20]
+	mi := &file_krpc_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1828,7 +2114,7 @@ func (x *Struct) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Struct.ProtoReflect.Descriptor instead.
 func (*Struct) Descriptor() ([]byte, []int) {
-	return file_krpc_proto_rawDescGZIP(), []int{20}
+	return file_krpc_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *Struct) GetName() string {
@@ -1886,7 +2172,7 @@ type StructField struct {
 
 func (x *StructField) Reset() {
 	*x = StructField{}
-	mi := &file_krpc_proto_msgTypes[21]
+	mi := &file_krpc_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1898,7 +2184,7 @@ func (x *StructField) String() string {
 func (*StructField) ProtoMessage() {}
 
 func (x *StructField) ProtoReflect() protoreflect.Message {
-	mi := &file_krpc_proto_msgTypes[21]
+	mi := &file_krpc_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1911,7 +2197,7 @@ func (x *StructField) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StructField.ProtoReflect.Descriptor instead.
 func (*StructField) Descriptor() ([]byte, []int) {
-	return file_krpc_proto_rawDescGZIP(), []int{21}
+	return file_krpc_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *StructField) GetName() string {
@@ -1964,7 +2250,7 @@ type Type struct {
 
 func (x *Type) Reset() {
 	*x = Type{}
-	mi := &file_krpc_proto_msgTypes[22]
+	mi := &file_krpc_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1976,7 +2262,7 @@ func (x *Type) String() string {
 func (*Type) ProtoMessage() {}
 
 func (x *Type) ProtoReflect() protoreflect.Message {
-	mi := &file_krpc_proto_msgTypes[22]
+	mi := &file_krpc_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1989,7 +2275,7 @@ func (x *Type) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Type.ProtoReflect.Descriptor instead.
 func (*Type) Descriptor() ([]byte, []int) {
-	return file_krpc_proto_rawDescGZIP(), []int{22}
+	return file_krpc_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *Type) GetCode() Type_TypeCode {
@@ -2050,7 +2336,7 @@ type Tuple struct {
 
 func (x *Tuple) Reset() {
 	*x = Tuple{}
-	mi := &file_krpc_proto_msgTypes[23]
+	mi := &file_krpc_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2062,7 +2348,7 @@ func (x *Tuple) String() string {
 func (*Tuple) ProtoMessage() {}
 
 func (x *Tuple) ProtoReflect() protoreflect.Message {
-	mi := &file_krpc_proto_msgTypes[23]
+	mi := &file_krpc_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2075,7 +2361,7 @@ func (x *Tuple) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Tuple.ProtoReflect.Descriptor instead.
 func (*Tuple) Descriptor() ([]byte, []int) {
-	return file_krpc_proto_rawDescGZIP(), []int{23}
+	return file_krpc_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *Tuple) GetItems() [][]byte {
@@ -2094,7 +2380,7 @@ type List struct {
 
 func (x *List) Reset() {
 	*x = List{}
-	mi := &file_krpc_proto_msgTypes[24]
+	mi := &file_krpc_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2106,7 +2392,7 @@ func (x *List) String() string {
 func (*List) ProtoMessage() {}
 
 func (x *List) ProtoReflect() protoreflect.Message {
-	mi := &file_krpc_proto_msgTypes[24]
+	mi := &file_krpc_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2119,7 +2405,7 @@ func (x *List) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use List.ProtoReflect.Descriptor instead.
 func (*List) Descriptor() ([]byte, []int) {
-	return file_krpc_proto_rawDescGZIP(), []int{24}
+	return file_krpc_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *List) GetItems() [][]byte {
@@ -2138,7 +2424,7 @@ type Set struct {
 
 func (x *Set) Reset() {
 	*x = Set{}
-	mi := &file_krpc_proto_msgTypes[25]
+	mi := &file_krpc_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2150,7 +2436,7 @@ func (x *Set) String() string {
 func (*Set) ProtoMessage() {}
 
 func (x *Set) ProtoReflect() protoreflect.Message {
-	mi := &file_krpc_proto_msgTypes[25]
+	mi := &file_krpc_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2163,7 +2449,7 @@ func (x *Set) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Set.ProtoReflect.Descriptor instead.
 func (*Set) Descriptor() ([]byte, []int) {
-	return file_krpc_proto_rawDescGZIP(), []int{25}
+	return file_krpc_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *Set) GetItems() [][]byte {
@@ -2182,7 +2468,7 @@ type Dictionary struct {
 
 func (x *Dictionary) Reset() {
 	*x = Dictionary{}
-	mi := &file_krpc_proto_msgTypes[26]
+	mi := &file_krpc_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2194,7 +2480,7 @@ func (x *Dictionary) String() string {
 func (*Dictionary) ProtoMessage() {}
 
 func (x *Dictionary) ProtoReflect() protoreflect.Message {
-	mi := &file_krpc_proto_msgTypes[26]
+	mi := &file_krpc_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2207,7 +2493,7 @@ func (x *Dictionary) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Dictionary.ProtoReflect.Descriptor instead.
 func (*Dictionary) Descriptor() ([]byte, []int) {
-	return file_krpc_proto_rawDescGZIP(), []int{26}
+	return file_krpc_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *Dictionary) GetEntries() []*DictionaryEntry {
@@ -2227,7 +2513,7 @@ type DictionaryEntry struct {
 
 func (x *DictionaryEntry) Reset() {
 	*x = DictionaryEntry{}
-	mi := &file_krpc_proto_msgTypes[27]
+	mi := &file_krpc_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2239,7 +2525,7 @@ func (x *DictionaryEntry) String() string {
 func (*DictionaryEntry) ProtoMessage() {}
 
 func (x *DictionaryEntry) ProtoReflect() protoreflect.Message {
-	mi := &file_krpc_proto_msgTypes[27]
+	mi := &file_krpc_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2252,7 +2538,7 @@ func (x *DictionaryEntry) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DictionaryEntry.ProtoReflect.Descriptor instead.
 func (*DictionaryEntry) Descriptor() ([]byte, []int) {
-	return file_krpc_proto_rawDescGZIP(), []int{27}
+	return file_krpc_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *DictionaryEntry) GetKey() []byte {
@@ -2267,6 +2553,69 @@ func (x *DictionaryEntry) GetValue() []byte {
 		return x.Value
 	}
 	return nil
+}
+
+// A value of a class. The server sets the service and class ids when the object's own class
+// differs from the class the value is declared as, and leaves them 0 otherwise. A client sends
+// the id alone.
+type Object struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            uint64                 `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
+	ServiceId     uint32                 `protobuf:"varint,2,opt,name=service_id,json=serviceId,proto3" json:"service_id,omitempty"`
+	ClassId       uint32                 `protobuf:"varint,3,opt,name=class_id,json=classId,proto3" json:"class_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Object) Reset() {
+	*x = Object{}
+	mi := &file_krpc_proto_msgTypes[31]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Object) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Object) ProtoMessage() {}
+
+func (x *Object) ProtoReflect() protoreflect.Message {
+	mi := &file_krpc_proto_msgTypes[31]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Object.ProtoReflect.Descriptor instead.
+func (*Object) Descriptor() ([]byte, []int) {
+	return file_krpc_proto_rawDescGZIP(), []int{31}
+}
+
+func (x *Object) GetId() uint64 {
+	if x != nil {
+		return x.Id
+	}
+	return 0
+}
+
+func (x *Object) GetServiceId() uint32 {
+	if x != nil {
+		return x.ServiceId
+	}
+	return 0
+}
+
+func (x *Object) GetClassId() uint32 {
+	if x != nil {
+		return x.ClassId
+	}
+	return 0
 }
 
 var File_krpc_proto protoreflect.FileDescriptor
@@ -2350,14 +2699,17 @@ const file_krpc_proto_rawDesc = "" +
 	"\x02id\x18\x01 \x01(\x04R\x02id\x124\n" +
 	"\x06result\x18\x02 \x01(\v2\x1c.krpc.schema.ProcedureResultR\x06result\"<\n" +
 	"\bServices\x120\n" +
-	"\bservices\x18\x01 \x03(\v2\x14.krpc.schema.ServiceR\bservices\"\xab\x03\n" +
+	"\bservices\x18\x01 \x03(\v2\x14.krpc.schema.ServiceR\bservices\"\xe8\x03\n" +
 	"\aService\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12\x0e\n" +
 	"\x02id\x18\n" +
 	" \x01(\rR\x02id\x126\n" +
 	"\n" +
-	"procedures\x18\x02 \x03(\v2\x16.krpc.schema.ProcedureR\n" +
-	"procedures\x12,\n" +
+	"procedures\x18\f \x03(\v2\x16.krpc.schema.ProcedureR\n" +
+	"procedures\x125\n" +
+	"\n" +
+	"properties\x18\v \x03(\v2\x15.krpc.schema.PropertyR\n" +
+	"properties\x12,\n" +
 	"\aclasses\x18\x03 \x03(\v2\x12.krpc.schema.ClassR\aclasses\x12<\n" +
 	"\fenumerations\x18\x04 \x03(\v2\x18.krpc.schema.EnumerationR\fenumerations\x12-\n" +
 	"\astructs\x18\t \x03(\v2\x13.krpc.schema.StructR\astructs\x126\n" +
@@ -2368,9 +2720,10 @@ const file_krpc_proto_rawDesc = "" +
 	"\n" +
 	"deprecated\x18\a \x01(\bR\n" +
 	"deprecated\x12+\n" +
-	"\x11deprecated_reason\x18\b \x01(\tR\x10deprecatedReason\"\xc2\x04\n" +
+	"\x11deprecated_reason\x18\b \x01(\tR\x10deprecatedReasonJ\x04\b\x02\x10\x03\"\xe8\x05\n" +
 	"\tProcedure\x12\x12\n" +
-	"\x04name\x18\x01 \x01(\tR\x04name\x12\x0e\n" +
+	"\x04name\x18\x01 \x01(\tR\x04name\x12\x1c\n" +
+	"\tprocedure\x18\r \x01(\tR\tprocedure\x12\x0e\n" +
 	"\x02id\x18\t \x01(\rR\x02id\x126\n" +
 	"\n" +
 	"parameters\x18\x02 \x03(\v2\x16.krpc.schema.ParameterR\n" +
@@ -2385,7 +2738,11 @@ const file_krpc_proto_rawDesc = "" +
 	"deprecated\x12+\n" +
 	"\x11deprecated_reason\x18\b \x01(\tR\x10deprecatedReason\x12\x1a\n" +
 	"\binternal\x18\n" +
-	" \x01(\bR\binternal\"\xd2\x01\n" +
+	" \x01(\bR\binternal\x12\x1d\n" +
+	"\n" +
+	"multi_tick\x18\v \x01(\bR\tmultiTick\x12@\n" +
+	"\rrequired_mods\x18\f \x03(\v2\x1b.krpc.schema.ModRequirementR\frequiredMods\x12%\n" +
+	"\x0enot_streamable\x18\x0e \x01(\bR\rnotStreamable\"\xd2\x01\n" +
 	"\tGameScene\x12\x10\n" +
 	"\fSPACE_CENTER\x10\x00\x12\n" +
 	"\n" +
@@ -2399,21 +2756,49 @@ const file_krpc_proto_rawDesc = "" +
 	"\x11ASTRONAUT_COMPLEX\x10\x06\x12\x13\n" +
 	"\x0fMISSION_CONTROL\x10\a\x12\x1c\n" +
 	"\x18RESEARCH_AND_DEVELOPMENT\x10\b\x12\x12\n" +
-	"\x0eADMINISTRATION\x10\t\"\xca\x01\n" +
+	"\x0eADMINISTRATION\x10\t\"\xc9\x01\n" +
+	"\bProperty\x12\x12\n" +
+	"\x04name\x18\x01 \x01(\tR\x04name\x12%\n" +
+	"\x04type\x18\x02 \x01(\v2\x11.krpc.schema.TypeR\x04type\x12$\n" +
+	"\rdocumentation\x18\x03 \x01(\tR\rdocumentation\x12-\n" +
+	"\x06getter\x18\x04 \x01(\v2\x15.krpc.schema.AccessorR\x06getter\x12-\n" +
+	"\x06setter\x18\x05 \x01(\v2\x15.krpc.schema.AccessorR\x06setter\"\xd0\x02\n" +
+	"\bAccessor\x12\x1c\n" +
+	"\tprocedure\x18\x01 \x01(\tR\tprocedure\x12\x0e\n" +
+	"\x02id\x18\x02 \x01(\rR\x02id\x12A\n" +
+	"\vgame_scenes\x18\x03 \x03(\x0e2 .krpc.schema.Procedure.GameSceneR\n" +
+	"gameScenes\x12\x1e\n" +
+	"\n" +
+	"deprecated\x18\x04 \x01(\bR\n" +
+	"deprecated\x12+\n" +
+	"\x11deprecated_reason\x18\x05 \x01(\tR\x10deprecatedReason\x12\x1d\n" +
+	"\n" +
+	"multi_tick\x18\x06 \x01(\bR\tmultiTick\x12@\n" +
+	"\rrequired_mods\x18\a \x03(\v2\x1b.krpc.schema.ModRequirementR\frequiredMods\x12%\n" +
+	"\x0enot_streamable\x18\b \x01(\bR\rnotStreamable\"$\n" +
+	"\x0eModRequirement\x12\x12\n" +
+	"\x04mods\x18\x01 \x03(\tR\x04mods\"\xca\x01\n" +
 	"\tParameter\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12%\n" +
 	"\x04type\x18\x02 \x01(\v2\x11.krpc.schema.TypeR\x04type\x12*\n" +
 	"\x11has_default_value\x18\x05 \x01(\bR\x0fhasDefaultValue\x12#\n" +
 	"\rdefault_value\x18\x03 \x01(\fR\fdefaultValue\x121\n" +
-	"\x15default_value_is_null\x18\x06 \x01(\bR\x12defaultValueIsNull\"\x9e\x01\n" +
+	"\x15default_value_is_null\x18\x06 \x01(\bR\x12defaultValueIsNull\"\xf3\x02\n" +
 	"\x05Class\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12\x0e\n" +
-	"\x02id\x18\x05 \x01(\rR\x02id\x12$\n" +
+	"\x02id\x18\x05 \x01(\rR\x02id\x12%\n" +
+	"\x04base\x18\n" +
+	" \x01(\v2\x11.krpc.schema.TypeR\x04base\x120\n" +
+	"\amethods\x18\a \x03(\v2\x16.krpc.schema.ProcedureR\amethods\x12=\n" +
+	"\x0estatic_methods\x18\b \x03(\v2\x16.krpc.schema.ProcedureR\rstaticMethods\x125\n" +
+	"\n" +
+	"properties\x18\t \x03(\v2\x15.krpc.schema.PropertyR\n" +
+	"properties\x12$\n" +
 	"\rdocumentation\x18\x02 \x01(\tR\rdocumentation\x12\x1e\n" +
 	"\n" +
 	"deprecated\x18\x03 \x01(\bR\n" +
 	"deprecated\x12+\n" +
-	"\x11deprecated_reason\x18\x04 \x01(\tR\x10deprecatedReason\"\xf1\x01\n" +
+	"\x11deprecated_reason\x18\x04 \x01(\tR\x10deprecatedReasonJ\x04\b\x06\x10\a\"\xf1\x01\n" +
 	"\vEnumeration\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12\x0e\n" +
 	"\x02id\x18\a \x01(\rR\x02id\x125\n" +
@@ -2458,7 +2843,7 @@ const file_krpc_proto_rawDesc = "" +
 	"\n" +
 	"deprecated\x18\x04 \x01(\bR\n" +
 	"deprecated\x12+\n" +
-	"\x11deprecated_reason\x18\x05 \x01(\tR\x10deprecatedReason\"\xf6\x03\n" +
+	"\x11deprecated_reason\x18\x05 \x01(\tR\x10deprecatedReason\"\xda\x03\n" +
 	"\x04Type\x12.\n" +
 	"\x04code\x18\x01 \x01(\x0e2\x1a.krpc.schema.Type.TypeCodeR\x04code\x12\x18\n" +
 	"\aservice\x18\x02 \x01(\tR\aservice\x12\x12\n" +
@@ -2467,7 +2852,7 @@ const file_krpc_proto_rawDesc = "" +
 	"service_id\x18\x06 \x01(\rR\tserviceId\x12\x0e\n" +
 	"\x02id\x18\a \x01(\rR\x02id\x12'\n" +
 	"\x05types\x18\x04 \x03(\v2\x11.krpc.schema.TypeR\x05types\x12\x1a\n" +
-	"\bnullable\x18\x05 \x01(\bR\bnullable\"\x9b\x02\n" +
+	"\bnullable\x18\x05 \x01(\bR\bnullable\"\xff\x01\n" +
 	"\bTypeCode\x12\b\n" +
 	"\x04NONE\x10\x00\x12\n" +
 	"\n" +
@@ -2491,15 +2876,13 @@ const file_krpc_proto_rawDesc = "" +
 	"\x06STRUCT\x10f\x12\n" +
 	"\n" +
 	"\x05EVENT\x10\xc8\x01\x12\x13\n" +
-	"\x0ePROCEDURE_CALL\x10\xc9\x01\x12\v\n" +
-	"\x06STREAM\x10\xca\x01\x12\r\n" +
-	"\bSERVICES\x10\xcc\x01\x12\n" +
+	"\x0ePROCEDURE_CALL\x10\xc9\x01\x12\n" +
 	"\n" +
 	"\x05TUPLE\x10\xac\x02\x12\t\n" +
 	"\x04LIST\x10\xad\x02\x12\b\n" +
 	"\x03SET\x10\xae\x02\x12\x0f\n" +
 	"\n" +
-	"DICTIONARY\x10\xaf\x02\"\x06\b\xcb\x01\x10\xcb\x01\"\x1d\n" +
+	"DICTIONARY\x10\xaf\x02\"\x06\b\xca\x01\x10\xcc\x01\"\x1d\n" +
 	"\x05Tuple\x12\x14\n" +
 	"\x05items\x18\x01 \x03(\fR\x05items\"\x1c\n" +
 	"\x04List\x12\x14\n" +
@@ -2511,7 +2894,12 @@ const file_krpc_proto_rawDesc = "" +
 	"\aentries\x18\x01 \x03(\v2\x1c.krpc.schema.DictionaryEntryR\aentries\"9\n" +
 	"\x0fDictionaryEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\fR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\fR\x05valueBU\n" +
+	"\x05value\x18\x02 \x01(\fR\x05value\"R\n" +
+	"\x06Object\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\x04R\x02id\x12\x1d\n" +
+	"\n" +
+	"service_id\x18\x02 \x01(\rR\tserviceId\x12\x19\n" +
+	"\bclass_id\x18\x03 \x01(\rR\aclassIdBU\n" +
 	"\vkrpc.schemaB\x04KRPCZ&github.com/atburke/krpc-go/types;types\xa2\x02\x04KRPC\xaa\x02\x10KRPC.Schema.KRPCb\x06proto3"
 
 var (
@@ -2527,7 +2915,7 @@ func file_krpc_proto_rawDescGZIP() []byte {
 }
 
 var file_krpc_proto_enumTypes = make([]protoimpl.EnumInfo, 4)
-var file_krpc_proto_msgTypes = make([]protoimpl.MessageInfo, 28)
+var file_krpc_proto_msgTypes = make([]protoimpl.MessageInfo, 32)
 var file_krpc_proto_goTypes = []any{
 	(Disconnect_Reason)(0),         // 0: krpc.schema.Disconnect.Reason
 	(ConnectionResponse_Status)(0), // 1: krpc.schema.ConnectionResponse.Status
@@ -2548,19 +2936,23 @@ var file_krpc_proto_goTypes = []any{
 	(*Services)(nil),               // 16: krpc.schema.Services
 	(*Service)(nil),                // 17: krpc.schema.Service
 	(*Procedure)(nil),              // 18: krpc.schema.Procedure
-	(*Parameter)(nil),              // 19: krpc.schema.Parameter
-	(*Class)(nil),                  // 20: krpc.schema.Class
-	(*Enumeration)(nil),            // 21: krpc.schema.Enumeration
-	(*EnumerationValue)(nil),       // 22: krpc.schema.EnumerationValue
-	(*Exception)(nil),              // 23: krpc.schema.Exception
-	(*Struct)(nil),                 // 24: krpc.schema.Struct
-	(*StructField)(nil),            // 25: krpc.schema.StructField
-	(*Type)(nil),                   // 26: krpc.schema.Type
-	(*Tuple)(nil),                  // 27: krpc.schema.Tuple
-	(*List)(nil),                   // 28: krpc.schema.List
-	(*Set)(nil),                    // 29: krpc.schema.Set
-	(*Dictionary)(nil),             // 30: krpc.schema.Dictionary
-	(*DictionaryEntry)(nil),        // 31: krpc.schema.DictionaryEntry
+	(*Property)(nil),               // 19: krpc.schema.Property
+	(*Accessor)(nil),               // 20: krpc.schema.Accessor
+	(*ModRequirement)(nil),         // 21: krpc.schema.ModRequirement
+	(*Parameter)(nil),              // 22: krpc.schema.Parameter
+	(*Class)(nil),                  // 23: krpc.schema.Class
+	(*Enumeration)(nil),            // 24: krpc.schema.Enumeration
+	(*EnumerationValue)(nil),       // 25: krpc.schema.EnumerationValue
+	(*Exception)(nil),              // 26: krpc.schema.Exception
+	(*Struct)(nil),                 // 27: krpc.schema.Struct
+	(*StructField)(nil),            // 28: krpc.schema.StructField
+	(*Type)(nil),                   // 29: krpc.schema.Type
+	(*Tuple)(nil),                  // 30: krpc.schema.Tuple
+	(*List)(nil),                   // 31: krpc.schema.List
+	(*Set)(nil),                    // 32: krpc.schema.Set
+	(*Dictionary)(nil),             // 33: krpc.schema.Dictionary
+	(*DictionaryEntry)(nil),        // 34: krpc.schema.DictionaryEntry
+	(*Object)(nil),                 // 35: krpc.schema.Object
 }
 var file_krpc_proto_depIdxs = []int32{
 	8,  // 0: krpc.schema.Message.request:type_name -> krpc.schema.Request
@@ -2580,25 +2972,36 @@ var file_krpc_proto_depIdxs = []int32{
 	12, // 14: krpc.schema.StreamResult.result:type_name -> krpc.schema.ProcedureResult
 	17, // 15: krpc.schema.Services.services:type_name -> krpc.schema.Service
 	18, // 16: krpc.schema.Service.procedures:type_name -> krpc.schema.Procedure
-	20, // 17: krpc.schema.Service.classes:type_name -> krpc.schema.Class
-	21, // 18: krpc.schema.Service.enumerations:type_name -> krpc.schema.Enumeration
-	24, // 19: krpc.schema.Service.structs:type_name -> krpc.schema.Struct
-	23, // 20: krpc.schema.Service.exceptions:type_name -> krpc.schema.Exception
-	19, // 21: krpc.schema.Procedure.parameters:type_name -> krpc.schema.Parameter
-	26, // 22: krpc.schema.Procedure.return_type:type_name -> krpc.schema.Type
-	2,  // 23: krpc.schema.Procedure.game_scenes:type_name -> krpc.schema.Procedure.GameScene
-	26, // 24: krpc.schema.Parameter.type:type_name -> krpc.schema.Type
-	22, // 25: krpc.schema.Enumeration.values:type_name -> krpc.schema.EnumerationValue
-	25, // 26: krpc.schema.Struct.fields:type_name -> krpc.schema.StructField
-	26, // 27: krpc.schema.StructField.type:type_name -> krpc.schema.Type
-	3,  // 28: krpc.schema.Type.code:type_name -> krpc.schema.Type.TypeCode
-	26, // 29: krpc.schema.Type.types:type_name -> krpc.schema.Type
-	31, // 30: krpc.schema.Dictionary.entries:type_name -> krpc.schema.DictionaryEntry
-	31, // [31:31] is the sub-list for method output_type
-	31, // [31:31] is the sub-list for method input_type
-	31, // [31:31] is the sub-list for extension type_name
-	31, // [31:31] is the sub-list for extension extendee
-	0,  // [0:31] is the sub-list for field type_name
+	19, // 17: krpc.schema.Service.properties:type_name -> krpc.schema.Property
+	23, // 18: krpc.schema.Service.classes:type_name -> krpc.schema.Class
+	24, // 19: krpc.schema.Service.enumerations:type_name -> krpc.schema.Enumeration
+	27, // 20: krpc.schema.Service.structs:type_name -> krpc.schema.Struct
+	26, // 21: krpc.schema.Service.exceptions:type_name -> krpc.schema.Exception
+	22, // 22: krpc.schema.Procedure.parameters:type_name -> krpc.schema.Parameter
+	29, // 23: krpc.schema.Procedure.return_type:type_name -> krpc.schema.Type
+	2,  // 24: krpc.schema.Procedure.game_scenes:type_name -> krpc.schema.Procedure.GameScene
+	21, // 25: krpc.schema.Procedure.required_mods:type_name -> krpc.schema.ModRequirement
+	29, // 26: krpc.schema.Property.type:type_name -> krpc.schema.Type
+	20, // 27: krpc.schema.Property.getter:type_name -> krpc.schema.Accessor
+	20, // 28: krpc.schema.Property.setter:type_name -> krpc.schema.Accessor
+	2,  // 29: krpc.schema.Accessor.game_scenes:type_name -> krpc.schema.Procedure.GameScene
+	21, // 30: krpc.schema.Accessor.required_mods:type_name -> krpc.schema.ModRequirement
+	29, // 31: krpc.schema.Parameter.type:type_name -> krpc.schema.Type
+	29, // 32: krpc.schema.Class.base:type_name -> krpc.schema.Type
+	18, // 33: krpc.schema.Class.methods:type_name -> krpc.schema.Procedure
+	18, // 34: krpc.schema.Class.static_methods:type_name -> krpc.schema.Procedure
+	19, // 35: krpc.schema.Class.properties:type_name -> krpc.schema.Property
+	25, // 36: krpc.schema.Enumeration.values:type_name -> krpc.schema.EnumerationValue
+	28, // 37: krpc.schema.Struct.fields:type_name -> krpc.schema.StructField
+	29, // 38: krpc.schema.StructField.type:type_name -> krpc.schema.Type
+	3,  // 39: krpc.schema.Type.code:type_name -> krpc.schema.Type.TypeCode
+	29, // 40: krpc.schema.Type.types:type_name -> krpc.schema.Type
+	34, // 41: krpc.schema.Dictionary.entries:type_name -> krpc.schema.DictionaryEntry
+	42, // [42:42] is the sub-list for method output_type
+	42, // [42:42] is the sub-list for method input_type
+	42, // [42:42] is the sub-list for extension type_name
+	42, // [42:42] is the sub-list for extension extendee
+	0,  // [0:42] is the sub-list for field type_name
 }
 
 func init() { file_krpc_proto_init() }
@@ -2620,7 +3023,7 @@ func file_krpc_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_krpc_proto_rawDesc), len(file_krpc_proto_rawDesc)),
 			NumEnums:      4,
-			NumMessages:   28,
+			NumMessages:   32,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

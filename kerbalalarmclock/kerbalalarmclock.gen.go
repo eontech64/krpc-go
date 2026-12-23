@@ -119,7 +119,8 @@ type Alarm struct {
 
 // NewAlarm creates a new Alarm.
 func NewAlarm(id uint64, client *krpcgo.KRPCClient) *Alarm {
-	c := &Alarm{BaseClass: service.BaseClass{Client: client}}
+	c := &Alarm{}
+	c.Client = client
 	c.SetID(id)
 	return c
 }
@@ -171,1618 +172,6 @@ func (s *KerbalAlarmClock) AlarmWithName(name string) (*Alarm, error) {
 	}
 	vv.Client = s.Client
 	return &vv, nil
-}
-
-// Remove - removes the alarm. Any further use of this object throws an
-// exception.
-//
-// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
-// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
-// ADMINISTRATION.
-func (s *Alarm) Remove() error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Alarm_Remove",
-		Service:   "KerbalAlarmClock",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// Action - the action that the alarm triggers.
-//
-// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
-// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
-// ADMINISTRATION.
-func (s *Alarm) Action() (AlarmAction, error) {
-	var err error
-	var argBytes []byte
-	var vv AlarmAction
-	request := &types.ProcedureCall{
-		Procedure: "Alarm_get_Action",
-		Service:   "KerbalAlarmClock",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	return vv, nil
-}
-
-// ActionStream - the action that the alarm triggers.
-//
-// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
-// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
-// ADMINISTRATION.
-func (s *Alarm) ActionStream() (*krpcgo.Stream[AlarmAction], error) {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Alarm_get_Action",
-		Service:   "KerbalAlarmClock",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	krpc := krpc.New(s.Client)
-	st, err := krpc.AddStream(request)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	rawStream := s.Client.GetStream(st)
-	stream := krpcgo.MapStream(rawStream, func(b []byte) AlarmAction {
-		var value AlarmAction
-		encode.Unmarshal(b, &value)
-		return value
-	})
-	stream.AddCloser(func() error {
-		return tracerr.Wrap(krpc.RemoveStream(st))
-	})
-	return stream, nil
-}
-
-// Enabled - whether the alarm is enabled. A disabled alarm does not fire.
-//
-// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
-// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
-// ADMINISTRATION.
-func (s *Alarm) Enabled() (bool, error) {
-	var err error
-	var argBytes []byte
-	var vv bool
-	request := &types.ProcedureCall{
-		Procedure: "Alarm_get_Enabled",
-		Service:   "KerbalAlarmClock",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	return vv, nil
-}
-
-// EnabledStream - whether the alarm is enabled. A disabled alarm does not fire.
-//
-// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
-// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
-// ADMINISTRATION.
-func (s *Alarm) EnabledStream() (*krpcgo.Stream[bool], error) {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Alarm_get_Enabled",
-		Service:   "KerbalAlarmClock",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	krpc := krpc.New(s.Client)
-	st, err := krpc.AddStream(request)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	rawStream := s.Client.GetStream(st)
-	stream := krpcgo.MapStream(rawStream, func(b []byte) bool {
-		var value bool
-		encode.Unmarshal(b, &value)
-		return value
-	})
-	stream.AddCloser(func() error {
-		return tracerr.Wrap(krpc.RemoveStream(st))
-	})
-	return stream, nil
-}
-
-// ID - the unique identifier for the alarm.
-//
-// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
-// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
-// ADMINISTRATION.
-func (s *Alarm) ID() (string, error) {
-	var err error
-	var argBytes []byte
-	var vv string
-	request := &types.ProcedureCall{
-		Procedure: "Alarm_get_ID",
-		Service:   "KerbalAlarmClock",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	return vv, nil
-}
-
-// IDStream - the unique identifier for the alarm.
-//
-// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
-// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
-// ADMINISTRATION.
-func (s *Alarm) IDStream() (*krpcgo.Stream[string], error) {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Alarm_get_ID",
-		Service:   "KerbalAlarmClock",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	krpc := krpc.New(s.Client)
-	st, err := krpc.AddStream(request)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	rawStream := s.Client.GetStream(st)
-	stream := krpcgo.MapStream(rawStream, func(b []byte) string {
-		var value string
-		encode.Unmarshal(b, &value)
-		return value
-	})
-	stream.AddCloser(func() error {
-		return tracerr.Wrap(krpc.RemoveStream(st))
-	})
-	return stream, nil
-}
-
-// Margin - the number of seconds before the event that the alarm will fire.
-//
-// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
-// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
-// ADMINISTRATION.
-func (s *Alarm) Margin() (float64, error) {
-	var err error
-	var argBytes []byte
-	var vv float64
-	request := &types.ProcedureCall{
-		Procedure: "Alarm_get_Margin",
-		Service:   "KerbalAlarmClock",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	return vv, nil
-}
-
-// MarginStream - the number of seconds before the event that the alarm will
-// fire.
-//
-// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
-// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
-// ADMINISTRATION.
-func (s *Alarm) MarginStream() (*krpcgo.Stream[float64], error) {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Alarm_get_Margin",
-		Service:   "KerbalAlarmClock",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	krpc := krpc.New(s.Client)
-	st, err := krpc.AddStream(request)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	rawStream := s.Client.GetStream(st)
-	stream := krpcgo.MapStream(rawStream, func(b []byte) float64 {
-		var value float64
-		encode.Unmarshal(b, &value)
-		return value
-	})
-	stream.AddCloser(func() error {
-		return tracerr.Wrap(krpc.RemoveStream(st))
-	})
-	return stream, nil
-}
-
-// Name - the short name of the alarm.
-//
-// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
-// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
-// ADMINISTRATION.
-func (s *Alarm) Name() (string, error) {
-	var err error
-	var argBytes []byte
-	var vv string
-	request := &types.ProcedureCall{
-		Procedure: "Alarm_get_Name",
-		Service:   "KerbalAlarmClock",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	return vv, nil
-}
-
-// NameStream - the short name of the alarm.
-//
-// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
-// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
-// ADMINISTRATION.
-func (s *Alarm) NameStream() (*krpcgo.Stream[string], error) {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Alarm_get_Name",
-		Service:   "KerbalAlarmClock",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	krpc := krpc.New(s.Client)
-	st, err := krpc.AddStream(request)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	rawStream := s.Client.GetStream(st)
-	stream := krpcgo.MapStream(rawStream, func(b []byte) string {
-		var value string
-		encode.Unmarshal(b, &value)
-		return value
-	})
-	stream.AddCloser(func() error {
-		return tracerr.Wrap(krpc.RemoveStream(st))
-	})
-	return stream, nil
-}
-
-// Notes - the long description of the alarm.
-//
-// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
-// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
-// ADMINISTRATION.
-func (s *Alarm) Notes() (string, error) {
-	var err error
-	var argBytes []byte
-	var vv string
-	request := &types.ProcedureCall{
-		Procedure: "Alarm_get_Notes",
-		Service:   "KerbalAlarmClock",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	return vv, nil
-}
-
-// NotesStream - the long description of the alarm.
-//
-// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
-// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
-// ADMINISTRATION.
-func (s *Alarm) NotesStream() (*krpcgo.Stream[string], error) {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Alarm_get_Notes",
-		Service:   "KerbalAlarmClock",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	krpc := krpc.New(s.Client)
-	st, err := krpc.AddStream(request)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	rawStream := s.Client.GetStream(st)
-	stream := krpcgo.MapStream(rawStream, func(b []byte) string {
-		var value string
-		encode.Unmarshal(b, &value)
-		return value
-	})
-	stream.AddCloser(func() error {
-		return tracerr.Wrap(krpc.RemoveStream(st))
-	})
-	return stream, nil
-}
-
-// PlaySound - whether the alarm plays a sound when it fires.
-//
-// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
-// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
-// ADMINISTRATION.
-func (s *Alarm) PlaySound() (bool, error) {
-	var err error
-	var argBytes []byte
-	var vv bool
-	request := &types.ProcedureCall{
-		Procedure: "Alarm_get_PlaySound",
-		Service:   "KerbalAlarmClock",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	return vv, nil
-}
-
-// PlaySoundStream - whether the alarm plays a sound when it fires.
-//
-// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
-// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
-// ADMINISTRATION.
-func (s *Alarm) PlaySoundStream() (*krpcgo.Stream[bool], error) {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Alarm_get_PlaySound",
-		Service:   "KerbalAlarmClock",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	krpc := krpc.New(s.Client)
-	st, err := krpc.AddStream(request)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	rawStream := s.Client.GetStream(st)
-	stream := krpcgo.MapStream(rawStream, func(b []byte) bool {
-		var value bool
-		encode.Unmarshal(b, &value)
-		return value
-	})
-	stream.AddCloser(func() error {
-		return tracerr.Wrap(krpc.RemoveStream(st))
-	})
-	return stream, nil
-}
-
-// Remaining - the number of seconds until the alarm will fire.
-//
-// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
-// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
-// ADMINISTRATION.
-func (s *Alarm) Remaining() (float64, error) {
-	var err error
-	var argBytes []byte
-	var vv float64
-	request := &types.ProcedureCall{
-		Procedure: "Alarm_get_Remaining",
-		Service:   "KerbalAlarmClock",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	return vv, nil
-}
-
-// RemainingStream - the number of seconds until the alarm will fire.
-//
-// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
-// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
-// ADMINISTRATION.
-func (s *Alarm) RemainingStream() (*krpcgo.Stream[float64], error) {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Alarm_get_Remaining",
-		Service:   "KerbalAlarmClock",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	krpc := krpc.New(s.Client)
-	st, err := krpc.AddStream(request)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	rawStream := s.Client.GetStream(st)
-	stream := krpcgo.MapStream(rawStream, func(b []byte) float64 {
-		var value float64
-		encode.Unmarshal(b, &value)
-		return value
-	})
-	stream.AddCloser(func() error {
-		return tracerr.Wrap(krpc.RemoveStream(st))
-	})
-	return stream, nil
-}
-
-// Repeat - whether the alarm will be repeated after it has fired. Only has an
-// effect for alarm types that support repeating (see <see
-// cref="M:KerbalAlarmClock.Alarm.SupportsRepeat" />).
-//
-// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
-// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
-// ADMINISTRATION.
-func (s *Alarm) Repeat() (bool, error) {
-	var err error
-	var argBytes []byte
-	var vv bool
-	request := &types.ProcedureCall{
-		Procedure: "Alarm_get_Repeat",
-		Service:   "KerbalAlarmClock",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	return vv, nil
-}
-
-// RepeatStream - whether the alarm will be repeated after it has fired. Only
-// has an effect for alarm types that support repeating (see <see
-// cref="M:KerbalAlarmClock.Alarm.SupportsRepeatStream" />).
-//
-// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
-// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
-// ADMINISTRATION.
-func (s *Alarm) RepeatStream() (*krpcgo.Stream[bool], error) {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Alarm_get_Repeat",
-		Service:   "KerbalAlarmClock",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	krpc := krpc.New(s.Client)
-	st, err := krpc.AddStream(request)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	rawStream := s.Client.GetStream(st)
-	stream := krpcgo.MapStream(rawStream, func(b []byte) bool {
-		var value bool
-		encode.Unmarshal(b, &value)
-		return value
-	})
-	stream.AddCloser(func() error {
-		return tracerr.Wrap(krpc.RemoveStream(st))
-	})
-	return stream, nil
-}
-
-// RepeatPeriod - the time delay to automatically create an alarm after it has
-// fired. Only has an effect for alarm types that support a repeat period (see
-// <see cref="M:KerbalAlarmClock.Alarm.SupportsRepeatPeriod" />).
-//
-// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
-// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
-// ADMINISTRATION.
-func (s *Alarm) RepeatPeriod() (float64, error) {
-	var err error
-	var argBytes []byte
-	var vv float64
-	request := &types.ProcedureCall{
-		Procedure: "Alarm_get_RepeatPeriod",
-		Service:   "KerbalAlarmClock",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	return vv, nil
-}
-
-// RepeatPeriodStream - the time delay to automatically create an alarm after it
-// has fired. Only has an effect for alarm types that support a repeat period
-// (see <see cref="M:KerbalAlarmClock.Alarm.SupportsRepeatPeriodStream" />).
-//
-// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
-// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
-// ADMINISTRATION.
-func (s *Alarm) RepeatPeriodStream() (*krpcgo.Stream[float64], error) {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Alarm_get_RepeatPeriod",
-		Service:   "KerbalAlarmClock",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	krpc := krpc.New(s.Client)
-	st, err := krpc.AddStream(request)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	rawStream := s.Client.GetStream(st)
-	stream := krpcgo.MapStream(rawStream, func(b []byte) float64 {
-		var value float64
-		encode.Unmarshal(b, &value)
-		return value
-	})
-	stream.AddCloser(func() error {
-		return tracerr.Wrap(krpc.RemoveStream(st))
-	})
-	return stream, nil
-}
-
-// SupportsRepeat - whether this alarm's type supports repeating (see <see
-// cref="M:KerbalAlarmClock.Alarm.Repeat" />).
-//
-// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
-// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
-// ADMINISTRATION.
-func (s *Alarm) SupportsRepeat() (bool, error) {
-	var err error
-	var argBytes []byte
-	var vv bool
-	request := &types.ProcedureCall{
-		Procedure: "Alarm_get_SupportsRepeat",
-		Service:   "KerbalAlarmClock",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	return vv, nil
-}
-
-// SupportsRepeatStream - whether this alarm's type supports repeating (see <see
-// cref="M:KerbalAlarmClock.Alarm.Repeat" />).
-//
-// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
-// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
-// ADMINISTRATION.
-func (s *Alarm) SupportsRepeatStream() (*krpcgo.Stream[bool], error) {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Alarm_get_SupportsRepeat",
-		Service:   "KerbalAlarmClock",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	krpc := krpc.New(s.Client)
-	st, err := krpc.AddStream(request)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	rawStream := s.Client.GetStream(st)
-	stream := krpcgo.MapStream(rawStream, func(b []byte) bool {
-		var value bool
-		encode.Unmarshal(b, &value)
-		return value
-	})
-	stream.AddCloser(func() error {
-		return tracerr.Wrap(krpc.RemoveStream(st))
-	})
-	return stream, nil
-}
-
-// SupportsRepeatPeriod - whether this alarm's type supports a repeat period
-// (see <see cref="M:KerbalAlarmClock.Alarm.RepeatPeriod" />).
-//
-// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
-// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
-// ADMINISTRATION.
-func (s *Alarm) SupportsRepeatPeriod() (bool, error) {
-	var err error
-	var argBytes []byte
-	var vv bool
-	request := &types.ProcedureCall{
-		Procedure: "Alarm_get_SupportsRepeatPeriod",
-		Service:   "KerbalAlarmClock",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	return vv, nil
-}
-
-// SupportsRepeatPeriodStream - whether this alarm's type supports a repeat
-// period (see <see cref="M:KerbalAlarmClock.Alarm.RepeatPeriod" />).
-//
-// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
-// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
-// ADMINISTRATION.
-func (s *Alarm) SupportsRepeatPeriodStream() (*krpcgo.Stream[bool], error) {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Alarm_get_SupportsRepeatPeriod",
-		Service:   "KerbalAlarmClock",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	krpc := krpc.New(s.Client)
-	st, err := krpc.AddStream(request)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	rawStream := s.Client.GetStream(st)
-	stream := krpcgo.MapStream(rawStream, func(b []byte) bool {
-		var value bool
-		encode.Unmarshal(b, &value)
-		return value
-	})
-	stream.AddCloser(func() error {
-		return tracerr.Wrap(krpc.RemoveStream(st))
-	})
-	return stream, nil
-}
-
-// Time - the time at which the alarm will fire.
-//
-// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
-// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
-// ADMINISTRATION.
-func (s *Alarm) Time() (float64, error) {
-	var err error
-	var argBytes []byte
-	var vv float64
-	request := &types.ProcedureCall{
-		Procedure: "Alarm_get_Time",
-		Service:   "KerbalAlarmClock",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	return vv, nil
-}
-
-// TimeStream - the time at which the alarm will fire.
-//
-// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
-// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
-// ADMINISTRATION.
-func (s *Alarm) TimeStream() (*krpcgo.Stream[float64], error) {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Alarm_get_Time",
-		Service:   "KerbalAlarmClock",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	krpc := krpc.New(s.Client)
-	st, err := krpc.AddStream(request)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	rawStream := s.Client.GetStream(st)
-	stream := krpcgo.MapStream(rawStream, func(b []byte) float64 {
-		var value float64
-		encode.Unmarshal(b, &value)
-		return value
-	})
-	stream.AddCloser(func() error {
-		return tracerr.Wrap(krpc.RemoveStream(st))
-	})
-	return stream, nil
-}
-
-// Triggered - whether the alarm has fired. Remains true once the alarm has
-// fired; stream this or use it in an event expression to react to the alarm
-// firing.
-//
-// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
-// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
-// ADMINISTRATION.
-func (s *Alarm) Triggered() (bool, error) {
-	var err error
-	var argBytes []byte
-	var vv bool
-	request := &types.ProcedureCall{
-		Procedure: "Alarm_get_Triggered",
-		Service:   "KerbalAlarmClock",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	return vv, nil
-}
-
-// TriggeredStream - whether the alarm has fired. Remains true once the alarm
-// has fired; stream this or use it in an event expression to react to the alarm
-// firing.
-//
-// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
-// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
-// ADMINISTRATION.
-func (s *Alarm) TriggeredStream() (*krpcgo.Stream[bool], error) {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Alarm_get_Triggered",
-		Service:   "KerbalAlarmClock",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	krpc := krpc.New(s.Client)
-	st, err := krpc.AddStream(request)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	rawStream := s.Client.GetStream(st)
-	stream := krpcgo.MapStream(rawStream, func(b []byte) bool {
-		var value bool
-		encode.Unmarshal(b, &value)
-		return value
-	})
-	stream.AddCloser(func() error {
-		return tracerr.Wrap(krpc.RemoveStream(st))
-	})
-	return stream, nil
-}
-
-// Type - the type of the alarm.
-//
-// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
-// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
-// ADMINISTRATION.
-func (s *Alarm) Type() (AlarmType, error) {
-	var err error
-	var argBytes []byte
-	var vv AlarmType
-	request := &types.ProcedureCall{
-		Procedure: "Alarm_get_Type",
-		Service:   "KerbalAlarmClock",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	return vv, nil
-}
-
-// TypeStream - the type of the alarm.
-//
-// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
-// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
-// ADMINISTRATION.
-func (s *Alarm) TypeStream() (*krpcgo.Stream[AlarmType], error) {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Alarm_get_Type",
-		Service:   "KerbalAlarmClock",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	krpc := krpc.New(s.Client)
-	st, err := krpc.AddStream(request)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	rawStream := s.Client.GetStream(st)
-	stream := krpcgo.MapStream(rawStream, func(b []byte) AlarmType {
-		var value AlarmType
-		encode.Unmarshal(b, &value)
-		return value
-	})
-	stream.AddCloser(func() error {
-		return tracerr.Wrap(krpc.RemoveStream(st))
-	})
-	return stream, nil
-}
-
-// Vessel - the vessel that the alarm is attached to.
-//
-// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
-// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
-// ADMINISTRATION.
-func (s *Alarm) Vessel() (*spacecenter.Vessel, error) {
-	var err error
-	var argBytes []byte
-	var vv spacecenter.Vessel
-	request := &types.ProcedureCall{
-		Procedure: "Alarm_get_Vessel",
-		Service:   "KerbalAlarmClock",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	if result.IsNull {
-		return nil, nil
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	vv.Client = s.Client
-	return &vv, nil
-}
-
-// XferOriginBody - the celestial body the vessel is departing from.
-//
-// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
-// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
-// ADMINISTRATION.
-func (s *Alarm) XferOriginBody() (*spacecenter.CelestialBody, error) {
-	var err error
-	var argBytes []byte
-	var vv spacecenter.CelestialBody
-	request := &types.ProcedureCall{
-		Procedure: "Alarm_get_XferOriginBody",
-		Service:   "KerbalAlarmClock",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	if result.IsNull {
-		return nil, nil
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	vv.Client = s.Client
-	return &vv, nil
-}
-
-// XferTargetBody - the celestial body the vessel is arriving at.
-//
-// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
-// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
-// ADMINISTRATION.
-func (s *Alarm) XferTargetBody() (*spacecenter.CelestialBody, error) {
-	var err error
-	var argBytes []byte
-	var vv spacecenter.CelestialBody
-	request := &types.ProcedureCall{
-		Procedure: "Alarm_get_XferTargetBody",
-		Service:   "KerbalAlarmClock",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	if result.IsNull {
-		return nil, nil
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	vv.Client = s.Client
-	return &vv, nil
-}
-
-// SetAction - the action that the alarm triggers.
-//
-// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
-// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
-// ADMINISTRATION.
-func (s *Alarm) SetAction(value AlarmAction) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Alarm_set_Action",
-		Service:   "KerbalAlarmClock",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetEnabled - whether the alarm is enabled. A disabled alarm does not fire.
-//
-// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
-// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
-// ADMINISTRATION.
-func (s *Alarm) SetEnabled(value bool) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Alarm_set_Enabled",
-		Service:   "KerbalAlarmClock",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetMargin - the number of seconds before the event that the alarm will fire.
-//
-// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
-// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
-// ADMINISTRATION.
-func (s *Alarm) SetMargin(value float64) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Alarm_set_Margin",
-		Service:   "KerbalAlarmClock",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetName - the short name of the alarm.
-//
-// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
-// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
-// ADMINISTRATION.
-func (s *Alarm) SetName(value string) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Alarm_set_Name",
-		Service:   "KerbalAlarmClock",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetNotes - the long description of the alarm.
-//
-// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
-// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
-// ADMINISTRATION.
-func (s *Alarm) SetNotes(value string) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Alarm_set_Notes",
-		Service:   "KerbalAlarmClock",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetPlaySound - whether the alarm plays a sound when it fires.
-//
-// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
-// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
-// ADMINISTRATION.
-func (s *Alarm) SetPlaySound(value bool) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Alarm_set_PlaySound",
-		Service:   "KerbalAlarmClock",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetRepeat - whether the alarm will be repeated after it has fired. Only has
-// an effect for alarm types that support repeating (see <see
-// cref="M:KerbalAlarmClock.Alarm.SupportsRepeat" />).
-//
-// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
-// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
-// ADMINISTRATION.
-func (s *Alarm) SetRepeat(value bool) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Alarm_set_Repeat",
-		Service:   "KerbalAlarmClock",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetRepeatPeriod - the time delay to automatically create an alarm after it
-// has fired. Only has an effect for alarm types that support a repeat period
-// (see <see cref="M:KerbalAlarmClock.Alarm.SupportsRepeatPeriod" />).
-//
-// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
-// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
-// ADMINISTRATION.
-func (s *Alarm) SetRepeatPeriod(value float64) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Alarm_set_RepeatPeriod",
-		Service:   "KerbalAlarmClock",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetTime - the time at which the alarm will fire.
-//
-// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
-// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
-// ADMINISTRATION.
-func (s *Alarm) SetTime(value float64) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Alarm_set_Time",
-		Service:   "KerbalAlarmClock",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetVessel - the vessel that the alarm is attached to.
-//
-// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
-// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
-// ADMINISTRATION.
-func (s *Alarm) SetVessel(value *spacecenter.Vessel) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Alarm_set_Vessel",
-		Service:   "KerbalAlarmClock",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetXferOriginBody - the celestial body the vessel is departing from.
-//
-// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
-// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
-// ADMINISTRATION.
-func (s *Alarm) SetXferOriginBody(value *spacecenter.CelestialBody) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Alarm_set_XferOriginBody",
-		Service:   "KerbalAlarmClock",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetXferTargetBody - the celestial body the vessel is arriving at.
-//
-// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
-// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
-// ADMINISTRATION.
-func (s *Alarm) SetXferTargetBody(value *spacecenter.CelestialBody) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Alarm_set_XferTargetBody",
-		Service:   "KerbalAlarmClock",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
 }
 
 // AlarmsWithType - get a list of alarms of the specified <paramref name="type"
@@ -2014,4 +403,1616 @@ func (s *KerbalAlarmClock) AvailableStream() (*krpcgo.Stream[bool], error) {
 		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
+}
+
+// Remove - removes the alarm. Any further use of this object throws an
+// exception.
+//
+// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
+// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
+// ADMINISTRATION.
+func (s *Alarm) Remove() error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Alarm_Remove",
+		Service:   "KerbalAlarmClock",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// Action - the action that the alarm triggers.
+//
+// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
+// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
+// ADMINISTRATION.
+func (s *Alarm) Action() (AlarmAction, error) {
+	var err error
+	var argBytes []byte
+	var vv AlarmAction
+	request := &types.ProcedureCall{
+		Procedure: "Alarm_get_Action",
+		Service:   "KerbalAlarmClock",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// ActionStream - the action that the alarm triggers.
+//
+// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
+// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
+// ADMINISTRATION.
+func (s *Alarm) ActionStream() (*krpcgo.Stream[AlarmAction], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Alarm_get_Action",
+		Service:   "KerbalAlarmClock",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) AlarmAction {
+		var value AlarmAction
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// SetAction - the action that the alarm triggers.
+//
+// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
+// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
+// ADMINISTRATION.
+func (s *Alarm) SetAction(value AlarmAction) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Alarm_set_Action",
+		Service:   "KerbalAlarmClock",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// Enabled - whether the alarm is enabled. A disabled alarm does not fire.
+//
+// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
+// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
+// ADMINISTRATION.
+func (s *Alarm) Enabled() (bool, error) {
+	var err error
+	var argBytes []byte
+	var vv bool
+	request := &types.ProcedureCall{
+		Procedure: "Alarm_get_Enabled",
+		Service:   "KerbalAlarmClock",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// EnabledStream - whether the alarm is enabled. A disabled alarm does not fire.
+//
+// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
+// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
+// ADMINISTRATION.
+func (s *Alarm) EnabledStream() (*krpcgo.Stream[bool], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Alarm_get_Enabled",
+		Service:   "KerbalAlarmClock",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) bool {
+		var value bool
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// SetEnabled - whether the alarm is enabled. A disabled alarm does not fire.
+//
+// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
+// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
+// ADMINISTRATION.
+func (s *Alarm) SetEnabled(value bool) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Alarm_set_Enabled",
+		Service:   "KerbalAlarmClock",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// ID - the unique identifier for the alarm.
+//
+// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
+// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
+// ADMINISTRATION.
+func (s *Alarm) ID() (string, error) {
+	var err error
+	var argBytes []byte
+	var vv string
+	request := &types.ProcedureCall{
+		Procedure: "Alarm_get_ID",
+		Service:   "KerbalAlarmClock",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// IDStream - the unique identifier for the alarm.
+//
+// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
+// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
+// ADMINISTRATION.
+func (s *Alarm) IDStream() (*krpcgo.Stream[string], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Alarm_get_ID",
+		Service:   "KerbalAlarmClock",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) string {
+		var value string
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// Margin - the number of seconds before the event that the alarm will fire.
+//
+// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
+// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
+// ADMINISTRATION.
+func (s *Alarm) Margin() (float64, error) {
+	var err error
+	var argBytes []byte
+	var vv float64
+	request := &types.ProcedureCall{
+		Procedure: "Alarm_get_Margin",
+		Service:   "KerbalAlarmClock",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// MarginStream - the number of seconds before the event that the alarm will
+// fire.
+//
+// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
+// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
+// ADMINISTRATION.
+func (s *Alarm) MarginStream() (*krpcgo.Stream[float64], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Alarm_get_Margin",
+		Service:   "KerbalAlarmClock",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) float64 {
+		var value float64
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// SetMargin - the number of seconds before the event that the alarm will fire.
+//
+// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
+// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
+// ADMINISTRATION.
+func (s *Alarm) SetMargin(value float64) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Alarm_set_Margin",
+		Service:   "KerbalAlarmClock",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// Name - the short name of the alarm.
+//
+// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
+// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
+// ADMINISTRATION.
+func (s *Alarm) Name() (string, error) {
+	var err error
+	var argBytes []byte
+	var vv string
+	request := &types.ProcedureCall{
+		Procedure: "Alarm_get_Name",
+		Service:   "KerbalAlarmClock",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// NameStream - the short name of the alarm.
+//
+// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
+// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
+// ADMINISTRATION.
+func (s *Alarm) NameStream() (*krpcgo.Stream[string], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Alarm_get_Name",
+		Service:   "KerbalAlarmClock",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) string {
+		var value string
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// SetName - the short name of the alarm.
+//
+// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
+// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
+// ADMINISTRATION.
+func (s *Alarm) SetName(value string) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Alarm_set_Name",
+		Service:   "KerbalAlarmClock",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// Notes - the long description of the alarm.
+//
+// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
+// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
+// ADMINISTRATION.
+func (s *Alarm) Notes() (string, error) {
+	var err error
+	var argBytes []byte
+	var vv string
+	request := &types.ProcedureCall{
+		Procedure: "Alarm_get_Notes",
+		Service:   "KerbalAlarmClock",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// NotesStream - the long description of the alarm.
+//
+// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
+// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
+// ADMINISTRATION.
+func (s *Alarm) NotesStream() (*krpcgo.Stream[string], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Alarm_get_Notes",
+		Service:   "KerbalAlarmClock",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) string {
+		var value string
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// SetNotes - the long description of the alarm.
+//
+// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
+// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
+// ADMINISTRATION.
+func (s *Alarm) SetNotes(value string) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Alarm_set_Notes",
+		Service:   "KerbalAlarmClock",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// PlaySound - whether the alarm plays a sound when it fires.
+//
+// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
+// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
+// ADMINISTRATION.
+func (s *Alarm) PlaySound() (bool, error) {
+	var err error
+	var argBytes []byte
+	var vv bool
+	request := &types.ProcedureCall{
+		Procedure: "Alarm_get_PlaySound",
+		Service:   "KerbalAlarmClock",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// PlaySoundStream - whether the alarm plays a sound when it fires.
+//
+// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
+// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
+// ADMINISTRATION.
+func (s *Alarm) PlaySoundStream() (*krpcgo.Stream[bool], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Alarm_get_PlaySound",
+		Service:   "KerbalAlarmClock",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) bool {
+		var value bool
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// SetPlaySound - whether the alarm plays a sound when it fires.
+//
+// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
+// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
+// ADMINISTRATION.
+func (s *Alarm) SetPlaySound(value bool) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Alarm_set_PlaySound",
+		Service:   "KerbalAlarmClock",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// Remaining - the number of seconds until the alarm will fire.
+//
+// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
+// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
+// ADMINISTRATION.
+func (s *Alarm) Remaining() (float64, error) {
+	var err error
+	var argBytes []byte
+	var vv float64
+	request := &types.ProcedureCall{
+		Procedure: "Alarm_get_Remaining",
+		Service:   "KerbalAlarmClock",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// RemainingStream - the number of seconds until the alarm will fire.
+//
+// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
+// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
+// ADMINISTRATION.
+func (s *Alarm) RemainingStream() (*krpcgo.Stream[float64], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Alarm_get_Remaining",
+		Service:   "KerbalAlarmClock",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) float64 {
+		var value float64
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// Repeat - whether the alarm will be repeated after it has fired. Only has an
+// effect for alarm types that support repeating (see <see
+// cref="M:KerbalAlarmClock.Alarm.SupportsRepeat" />).
+//
+// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
+// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
+// ADMINISTRATION.
+func (s *Alarm) Repeat() (bool, error) {
+	var err error
+	var argBytes []byte
+	var vv bool
+	request := &types.ProcedureCall{
+		Procedure: "Alarm_get_Repeat",
+		Service:   "KerbalAlarmClock",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// RepeatStream - whether the alarm will be repeated after it has fired. Only
+// has an effect for alarm types that support repeating (see <see
+// cref="M:KerbalAlarmClock.Alarm.SupportsRepeatStream" />).
+//
+// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
+// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
+// ADMINISTRATION.
+func (s *Alarm) RepeatStream() (*krpcgo.Stream[bool], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Alarm_get_Repeat",
+		Service:   "KerbalAlarmClock",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) bool {
+		var value bool
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// SetRepeat - whether the alarm will be repeated after it has fired. Only has
+// an effect for alarm types that support repeating (see <see
+// cref="M:KerbalAlarmClock.Alarm.SupportsRepeat" />).
+//
+// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
+// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
+// ADMINISTRATION.
+func (s *Alarm) SetRepeat(value bool) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Alarm_set_Repeat",
+		Service:   "KerbalAlarmClock",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// RepeatPeriod - the time delay to automatically create an alarm after it has
+// fired. Only has an effect for alarm types that support a repeat period (see
+// <see cref="M:KerbalAlarmClock.Alarm.SupportsRepeatPeriod" />).
+//
+// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
+// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
+// ADMINISTRATION.
+func (s *Alarm) RepeatPeriod() (float64, error) {
+	var err error
+	var argBytes []byte
+	var vv float64
+	request := &types.ProcedureCall{
+		Procedure: "Alarm_get_RepeatPeriod",
+		Service:   "KerbalAlarmClock",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// RepeatPeriodStream - the time delay to automatically create an alarm after it
+// has fired. Only has an effect for alarm types that support a repeat period
+// (see <see cref="M:KerbalAlarmClock.Alarm.SupportsRepeatPeriodStream" />).
+//
+// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
+// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
+// ADMINISTRATION.
+func (s *Alarm) RepeatPeriodStream() (*krpcgo.Stream[float64], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Alarm_get_RepeatPeriod",
+		Service:   "KerbalAlarmClock",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) float64 {
+		var value float64
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// SetRepeatPeriod - the time delay to automatically create an alarm after it
+// has fired. Only has an effect for alarm types that support a repeat period
+// (see <see cref="M:KerbalAlarmClock.Alarm.SupportsRepeatPeriod" />).
+//
+// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
+// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
+// ADMINISTRATION.
+func (s *Alarm) SetRepeatPeriod(value float64) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Alarm_set_RepeatPeriod",
+		Service:   "KerbalAlarmClock",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// SupportsRepeat - whether this alarm's type supports repeating (see <see
+// cref="M:KerbalAlarmClock.Alarm.Repeat" />).
+//
+// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
+// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
+// ADMINISTRATION.
+func (s *Alarm) SupportsRepeat() (bool, error) {
+	var err error
+	var argBytes []byte
+	var vv bool
+	request := &types.ProcedureCall{
+		Procedure: "Alarm_get_SupportsRepeat",
+		Service:   "KerbalAlarmClock",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// SupportsRepeatStream - whether this alarm's type supports repeating (see <see
+// cref="M:KerbalAlarmClock.Alarm.Repeat" />).
+//
+// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
+// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
+// ADMINISTRATION.
+func (s *Alarm) SupportsRepeatStream() (*krpcgo.Stream[bool], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Alarm_get_SupportsRepeat",
+		Service:   "KerbalAlarmClock",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) bool {
+		var value bool
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// SupportsRepeatPeriod - whether this alarm's type supports a repeat period
+// (see <see cref="M:KerbalAlarmClock.Alarm.RepeatPeriod" />).
+//
+// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
+// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
+// ADMINISTRATION.
+func (s *Alarm) SupportsRepeatPeriod() (bool, error) {
+	var err error
+	var argBytes []byte
+	var vv bool
+	request := &types.ProcedureCall{
+		Procedure: "Alarm_get_SupportsRepeatPeriod",
+		Service:   "KerbalAlarmClock",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// SupportsRepeatPeriodStream - whether this alarm's type supports a repeat
+// period (see <see cref="M:KerbalAlarmClock.Alarm.RepeatPeriod" />).
+//
+// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
+// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
+// ADMINISTRATION.
+func (s *Alarm) SupportsRepeatPeriodStream() (*krpcgo.Stream[bool], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Alarm_get_SupportsRepeatPeriod",
+		Service:   "KerbalAlarmClock",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) bool {
+		var value bool
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// Time - the time at which the alarm will fire.
+//
+// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
+// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
+// ADMINISTRATION.
+func (s *Alarm) Time() (float64, error) {
+	var err error
+	var argBytes []byte
+	var vv float64
+	request := &types.ProcedureCall{
+		Procedure: "Alarm_get_Time",
+		Service:   "KerbalAlarmClock",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// TimeStream - the time at which the alarm will fire.
+//
+// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
+// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
+// ADMINISTRATION.
+func (s *Alarm) TimeStream() (*krpcgo.Stream[float64], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Alarm_get_Time",
+		Service:   "KerbalAlarmClock",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) float64 {
+		var value float64
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// SetTime - the time at which the alarm will fire.
+//
+// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
+// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
+// ADMINISTRATION.
+func (s *Alarm) SetTime(value float64) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Alarm_set_Time",
+		Service:   "KerbalAlarmClock",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// Triggered - whether the alarm has fired. Remains true once the alarm has
+// fired; stream this or use it in an event expression to react to the alarm
+// firing.
+//
+// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
+// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
+// ADMINISTRATION.
+func (s *Alarm) Triggered() (bool, error) {
+	var err error
+	var argBytes []byte
+	var vv bool
+	request := &types.ProcedureCall{
+		Procedure: "Alarm_get_Triggered",
+		Service:   "KerbalAlarmClock",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// TriggeredStream - whether the alarm has fired. Remains true once the alarm
+// has fired; stream this or use it in an event expression to react to the alarm
+// firing.
+//
+// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
+// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
+// ADMINISTRATION.
+func (s *Alarm) TriggeredStream() (*krpcgo.Stream[bool], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Alarm_get_Triggered",
+		Service:   "KerbalAlarmClock",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) bool {
+		var value bool
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// Type - the type of the alarm.
+//
+// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
+// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
+// ADMINISTRATION.
+func (s *Alarm) Type() (AlarmType, error) {
+	var err error
+	var argBytes []byte
+	var vv AlarmType
+	request := &types.ProcedureCall{
+		Procedure: "Alarm_get_Type",
+		Service:   "KerbalAlarmClock",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// TypeStream - the type of the alarm.
+//
+// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
+// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
+// ADMINISTRATION.
+func (s *Alarm) TypeStream() (*krpcgo.Stream[AlarmType], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Alarm_get_Type",
+		Service:   "KerbalAlarmClock",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) AlarmType {
+		var value AlarmType
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// Vessel - the vessel that the alarm is attached to.
+//
+// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
+// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
+// ADMINISTRATION.
+func (s *Alarm) Vessel() (*spacecenter.Vessel, error) {
+	var err error
+	var argBytes []byte
+	var vv spacecenter.Vessel
+	request := &types.ProcedureCall{
+		Procedure: "Alarm_get_Vessel",
+		Service:   "KerbalAlarmClock",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// SetVessel - the vessel that the alarm is attached to.
+//
+// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
+// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
+// ADMINISTRATION.
+func (s *Alarm) SetVessel(value *spacecenter.Vessel) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Alarm_set_Vessel",
+		Service:   "KerbalAlarmClock",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// XferOriginBody - the celestial body the vessel is departing from.
+//
+// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
+// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
+// ADMINISTRATION.
+func (s *Alarm) XferOriginBody() (*spacecenter.CelestialBody, error) {
+	var err error
+	var argBytes []byte
+	var vv spacecenter.CelestialBody
+	request := &types.ProcedureCall{
+		Procedure: "Alarm_get_XferOriginBody",
+		Service:   "KerbalAlarmClock",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// SetXferOriginBody - the celestial body the vessel is departing from.
+//
+// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
+// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
+// ADMINISTRATION.
+func (s *Alarm) SetXferOriginBody(value *spacecenter.CelestialBody) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Alarm_set_XferOriginBody",
+		Service:   "KerbalAlarmClock",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// XferTargetBody - the celestial body the vessel is arriving at.
+//
+// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
+// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
+// ADMINISTRATION.
+func (s *Alarm) XferTargetBody() (*spacecenter.CelestialBody, error) {
+	var err error
+	var argBytes []byte
+	var vv spacecenter.CelestialBody
+	request := &types.ProcedureCall{
+		Procedure: "Alarm_get_XferTargetBody",
+		Service:   "KerbalAlarmClock",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// SetXferTargetBody - the celestial body the vessel is arriving at.
+//
+// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION, EDITOR_VAB,
+// EDITOR_SPH, ASTRONAUT_COMPLEX, MISSION_CONTROL, RESEARCH_AND_DEVELOPMENT,
+// ADMINISTRATION.
+func (s *Alarm) SetXferTargetBody(value *spacecenter.CelestialBody) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Alarm_set_XferTargetBody",
+		Service:   "KerbalAlarmClock",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
 }

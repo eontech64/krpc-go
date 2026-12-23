@@ -41,7 +41,8 @@ type DescentProfile struct {
 
 // NewDescentProfile creates a new DescentProfile.
 func NewDescentProfile(id uint64, client *krpcgo.KRPCClient) *DescentProfile {
-	c := &DescentProfile{BaseClass: service.BaseClass{Client: client}}
+	c := &DescentProfile{}
+	c.Client = client
 	c.SetID(id)
 	return c
 }
@@ -53,7 +54,8 @@ type DescentProfileNode struct {
 
 // NewDescentProfileNode creates a new DescentProfileNode.
 func NewDescentProfileNode(id uint64, client *krpcgo.KRPCClient) *DescentProfileNode {
-	c := &DescentProfileNode{BaseClass: service.BaseClass{Client: client}}
+	c := &DescentProfileNode{}
+	c.Client = client
 	c.SetID(id)
 	return c
 }
@@ -66,7 +68,8 @@ type Patch struct {
 
 // NewPatch creates a new Patch.
 func NewPatch(id uint64, client *krpcgo.KRPCClient) *Patch {
-	c := &Patch{BaseClass: service.BaseClass{Client: client}}
+	c := &Patch{}
+	c.Client = client
 	c.SetID(id)
 	return c
 }
@@ -162,386 +165,6 @@ func (s *Trajectories) CorrectedDirectionStream(referenceFrame *spacecenter.Refe
 		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
-}
-
-// Angle - the angle in degrees, from -180 to 180.
-//
-// Allowed game scenes: FLIGHT.
-func (s *DescentProfileNode) Angle() (float64, error) {
-	var err error
-	var argBytes []byte
-	var vv float64
-	request := &types.ProcedureCall{
-		Procedure: "DescentProfileNode_get_Angle",
-		Service:   "Trajectories",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	return vv, nil
-}
-
-// AngleStream - the angle in degrees, from -180 to 180.
-//
-// Allowed game scenes: FLIGHT.
-func (s *DescentProfileNode) AngleStream() (*krpcgo.Stream[float64], error) {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "DescentProfileNode_get_Angle",
-		Service:   "Trajectories",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	krpc := krpc.New(s.Client)
-	st, err := krpc.AddStream(request)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	rawStream := s.Client.GetStream(st)
-	stream := krpcgo.MapStream(rawStream, func(b []byte) float64 {
-		var value float64
-		encode.Unmarshal(b, &value)
-		return value
-	})
-	stream.AddCloser(func() error {
-		return tracerr.Wrap(krpc.RemoveStream(st))
-	})
-	return stream, nil
-}
-
-// Mode - whether <see cref="M:Trajectories.DescentProfileNode.Angle" /> is the
-// angle of attack or the angle from the horizon.
-//
-// Allowed game scenes: FLIGHT.
-func (s *DescentProfileNode) Mode() (DescentProfileMode, error) {
-	var err error
-	var argBytes []byte
-	var vv DescentProfileMode
-	request := &types.ProcedureCall{
-		Procedure: "DescentProfileNode_get_Mode",
-		Service:   "Trajectories",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	return vv, nil
-}
-
-// ModeStream - whether <see cref="M:Trajectories.DescentProfileNode.Angle" />
-// is the angle of attack or the angle from the horizon.
-//
-// Allowed game scenes: FLIGHT.
-func (s *DescentProfileNode) ModeStream() (*krpcgo.Stream[DescentProfileMode], error) {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "DescentProfileNode_get_Mode",
-		Service:   "Trajectories",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	krpc := krpc.New(s.Client)
-	st, err := krpc.AddStream(request)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	rawStream := s.Client.GetStream(st)
-	stream := krpcgo.MapStream(rawStream, func(b []byte) DescentProfileMode {
-		var value DescentProfileMode
-		encode.Unmarshal(b, &value)
-		return value
-	})
-	stream.AddCloser(func() error {
-		return tracerr.Wrap(krpc.RemoveStream(st))
-	})
-	return stream, nil
-}
-
-// SetAngle - the angle in degrees, from -180 to 180.
-//
-// Allowed game scenes: FLIGHT.
-func (s *DescentProfileNode) SetAngle(value float64) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "DescentProfileNode_set_Angle",
-		Service:   "Trajectories",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetMode - whether <see cref="M:Trajectories.DescentProfileNode.Angle" /> is
-// the angle of attack or the angle from the horizon.
-//
-// Allowed game scenes: FLIGHT.
-func (s *DescentProfileNode) SetMode(value DescentProfileMode) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "DescentProfileNode_set_Mode",
-		Service:   "Trajectories",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// Entry - the node for atmospheric entry, from 50% to 100% of the height of the
-// atmosphere.
-//
-// Allowed game scenes: FLIGHT.
-func (s *DescentProfile) Entry() (*DescentProfileNode, error) {
-	var err error
-	var argBytes []byte
-	var vv DescentProfileNode
-	request := &types.ProcedureCall{
-		Procedure: "DescentProfile_get_Entry",
-		Service:   "Trajectories",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	if result.IsNull {
-		return nil, nil
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	vv.Client = s.Client
-	return &vv, nil
-}
-
-// FinalApproach - the node for the final approach, below 5% of the height of
-// the atmosphere.
-//
-// Allowed game scenes: FLIGHT.
-func (s *DescentProfile) FinalApproach() (*DescentProfileNode, error) {
-	var err error
-	var argBytes []byte
-	var vv DescentProfileNode
-	request := &types.ProcedureCall{
-		Procedure: "DescentProfile_get_FinalApproach",
-		Service:   "Trajectories",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	if result.IsNull {
-		return nil, nil
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	vv.Client = s.Client
-	return &vv, nil
-}
-
-// HighAltitude - the node for high altitude, from 25% to 50% of the height of
-// the atmosphere.
-//
-// Allowed game scenes: FLIGHT.
-func (s *DescentProfile) HighAltitude() (*DescentProfileNode, error) {
-	var err error
-	var argBytes []byte
-	var vv DescentProfileNode
-	request := &types.ProcedureCall{
-		Procedure: "DescentProfile_get_HighAltitude",
-		Service:   "Trajectories",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	if result.IsNull {
-		return nil, nil
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	vv.Client = s.Client
-	return &vv, nil
-}
-
-// LowAltitude - the node for low altitude, from 5% to 25% of the height of the
-// atmosphere.
-//
-// Allowed game scenes: FLIGHT.
-func (s *DescentProfile) LowAltitude() (*DescentProfileNode, error) {
-	var err error
-	var argBytes []byte
-	var vv DescentProfileNode
-	request := &types.ProcedureCall{
-		Procedure: "DescentProfile_get_LowAltitude",
-		Service:   "Trajectories",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	if result.IsNull {
-		return nil, nil
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	vv.Client = s.Client
-	return &vv, nil
-}
-
-// Reset - sets every node to an angle of attack, and saves the descent profile.
-//
-// Allowed game scenes: FLIGHT.
-func (s *DescentProfile) Reset() error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "DescentProfile_static_Reset",
-		Service:   "Trajectories",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// Save - saves the descent profile to the active vessel.
-//
-// Allowed game scenes: FLIGHT.
-func (s *DescentProfile) Save() error {
-	var err error
-	request := &types.ProcedureCall{
-		Procedure: "DescentProfile_static_Save",
-		Service:   "Trajectories",
-	}
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
 }
 
 // ImpactPatch - the patch of the trajectory that ends in an impact.
@@ -697,6 +320,797 @@ func (s *Trajectories) ImpactVelocityStream(referenceFrame *spacecenter.Referenc
 		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
+}
+
+// Patches - the patches of the trajectory.
+//
+// Allowed game scenes: FLIGHT.
+func (s *Trajectories) Patches() ([]*Patch, error) {
+	var err error
+	var vv []*Patch
+	request := &types.ProcedureCall{
+		Procedure: "Patches",
+		Service:   "Trajectories",
+	}
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	for _, v := range vv {
+		if v != nil {
+			v.Client = s.Client
+		}
+	}
+	return vv, nil
+}
+
+// PatchesStream - the patches of the trajectory.
+//
+// Allowed game scenes: FLIGHT.
+func (s *Trajectories) PatchesStream() (*krpcgo.Stream[[]*Patch], error) {
+	var err error
+	request := &types.ProcedureCall{
+		Procedure: "Patches",
+		Service:   "Trajectories",
+	}
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) []*Patch {
+		var value []*Patch
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// PlannedDirection - the direction that the descent profile sets for the
+// vessel.
+//
+// Allowed game scenes: FLIGHT.
+func (s *Trajectories) PlannedDirection(referenceFrame *spacecenter.ReferenceFrame) (types.Tuple3[float64, float64, float64], error) {
+	var err error
+	var argBytes []byte
+	var vv types.Tuple3[float64, float64, float64]
+	request := &types.ProcedureCall{
+		Procedure: "PlannedDirection",
+		Service:   "Trajectories",
+	}
+	argBytes, err = encode.Marshal(referenceFrame)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// PlannedDirectionStream - the direction that the descent profile sets for the
+// vessel.
+//
+// Allowed game scenes: FLIGHT.
+func (s *Trajectories) PlannedDirectionStream(referenceFrame *spacecenter.ReferenceFrame) (*krpcgo.Stream[types.Tuple3[float64, float64, float64]], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "PlannedDirection",
+		Service:   "Trajectories",
+	}
+	argBytes, err = encode.Marshal(referenceFrame)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) types.Tuple3[float64, float64, float64] {
+		var value types.Tuple3[float64, float64, float64]
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// SetTarget - sets the target.
+//
+// Allowed game scenes: FLIGHT.
+func (s *Trajectories) SetTarget(referenceFrame *spacecenter.ReferenceFrame, position types.Tuple3[float64, float64, float64], body *spacecenter.CelestialBody) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "SetTarget",
+		Service:   "Trajectories",
+	}
+	argBytes, err = encode.Marshal(referenceFrame)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(position)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(body)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x2),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// TargetPosition - the position of the target, or nil without a target.
+//
+// Allowed game scenes: FLIGHT.
+func (s *Trajectories) TargetPosition(referenceFrame *spacecenter.ReferenceFrame) (types.Tuple3[float64, float64, float64], error) {
+	var err error
+	var argBytes []byte
+	var vv types.Tuple3[float64, float64, float64]
+	request := &types.ProcedureCall{
+		Procedure: "TargetPosition",
+		Service:   "Trajectories",
+	}
+	argBytes, err = encode.Marshal(referenceFrame)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// TargetPositionStream - the position of the target, or nil without a target.
+//
+// Allowed game scenes: FLIGHT.
+func (s *Trajectories) TargetPositionStream(referenceFrame *spacecenter.ReferenceFrame) (*krpcgo.Stream[types.Tuple3[float64, float64, float64]], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "TargetPosition",
+		Service:   "Trajectories",
+	}
+	argBytes, err = encode.Marshal(referenceFrame)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) types.Tuple3[float64, float64, float64] {
+		var value types.Tuple3[float64, float64, float64]
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// UpdateTrajectory - updates the trajectory.
+//
+// Allowed game scenes: FLIGHT.
+func (s *Trajectories) UpdateTrajectory() error {
+	var err error
+	request := &types.ProcedureCall{
+		Procedure: "UpdateTrajectory",
+		Service:   "Trajectories",
+	}
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// AlwaysUpdate - whether Trajectories updates the trajectory continuously.
+//
+// Allowed game scenes: FLIGHT.
+func (s *Trajectories) AlwaysUpdate() (bool, error) {
+	var err error
+	var vv bool
+	request := &types.ProcedureCall{
+		Procedure: "get_AlwaysUpdate",
+		Service:   "Trajectories",
+	}
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// AlwaysUpdateStream - whether Trajectories updates the trajectory
+// continuously.
+//
+// Allowed game scenes: FLIGHT.
+func (s *Trajectories) AlwaysUpdateStream() (*krpcgo.Stream[bool], error) {
+	var err error
+	request := &types.ProcedureCall{
+		Procedure: "get_AlwaysUpdate",
+		Service:   "Trajectories",
+	}
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) bool {
+		var value bool
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// SetAlwaysUpdate - whether Trajectories updates the trajectory continuously.
+//
+// Allowed game scenes: FLIGHT.
+func (s *Trajectories) SetAlwaysUpdate(value bool) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "set_AlwaysUpdate",
+		Service:   "Trajectories",
+	}
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// Available - whether Trajectories is available.
+//
+// Allowed game scenes: any.
+func (s *Trajectories) Available() (bool, error) {
+	var err error
+	var vv bool
+	request := &types.ProcedureCall{
+		Procedure: "get_Available",
+		Service:   "Trajectories",
+	}
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// AvailableStream - whether Trajectories is available.
+//
+// Allowed game scenes: any.
+func (s *Trajectories) AvailableStream() (*krpcgo.Stream[bool], error) {
+	var err error
+	request := &types.ProcedureCall{
+		Procedure: "get_Available",
+		Service:   "Trajectories",
+	}
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) bool {
+		var value bool
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// DescentProfile - the descent profile.
+//
+// Allowed game scenes: FLIGHT.
+func (s *Trajectories) DescentProfile() (*DescentProfile, error) {
+	var err error
+	var vv DescentProfile
+	request := &types.ProcedureCall{
+		Procedure: "get_DescentProfile",
+		Service:   "Trajectories",
+	}
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// TargetBody - the body of the target, or nil without a target.
+//
+// Allowed game scenes: FLIGHT.
+func (s *Trajectories) TargetBody() (*spacecenter.CelestialBody, error) {
+	var err error
+	var vv spacecenter.CelestialBody
+	request := &types.ProcedureCall{
+		Procedure: "get_TargetBody",
+		Service:   "Trajectories",
+	}
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// Reset - sets every node to an angle of attack, and saves the descent profile.
+//
+// Allowed game scenes: FLIGHT.
+func (s *DescentProfile) Reset() error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "DescentProfile_static_Reset",
+		Service:   "Trajectories",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// Save - saves the descent profile to the active vessel.
+//
+// Allowed game scenes: FLIGHT.
+func (s *DescentProfile) Save() error {
+	var err error
+	request := &types.ProcedureCall{
+		Procedure: "DescentProfile_static_Save",
+		Service:   "Trajectories",
+	}
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// Entry - the node for atmospheric entry, from 50% to 100% of the height of the
+// atmosphere.
+//
+// Allowed game scenes: FLIGHT.
+func (s *DescentProfile) Entry() (*DescentProfileNode, error) {
+	var err error
+	var argBytes []byte
+	var vv DescentProfileNode
+	request := &types.ProcedureCall{
+		Procedure: "DescentProfile_get_Entry",
+		Service:   "Trajectories",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// FinalApproach - the node for the final approach, below 5% of the height of
+// the atmosphere.
+//
+// Allowed game scenes: FLIGHT.
+func (s *DescentProfile) FinalApproach() (*DescentProfileNode, error) {
+	var err error
+	var argBytes []byte
+	var vv DescentProfileNode
+	request := &types.ProcedureCall{
+		Procedure: "DescentProfile_get_FinalApproach",
+		Service:   "Trajectories",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// HighAltitude - the node for high altitude, from 25% to 50% of the height of
+// the atmosphere.
+//
+// Allowed game scenes: FLIGHT.
+func (s *DescentProfile) HighAltitude() (*DescentProfileNode, error) {
+	var err error
+	var argBytes []byte
+	var vv DescentProfileNode
+	request := &types.ProcedureCall{
+		Procedure: "DescentProfile_get_HighAltitude",
+		Service:   "Trajectories",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// LowAltitude - the node for low altitude, from 5% to 25% of the height of the
+// atmosphere.
+//
+// Allowed game scenes: FLIGHT.
+func (s *DescentProfile) LowAltitude() (*DescentProfileNode, error) {
+	var err error
+	var argBytes []byte
+	var vv DescentProfileNode
+	request := &types.ProcedureCall{
+		Procedure: "DescentProfile_get_LowAltitude",
+		Service:   "Trajectories",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// Angle - the angle in degrees, from -180 to 180.
+//
+// Allowed game scenes: FLIGHT.
+func (s *DescentProfileNode) Angle() (float64, error) {
+	var err error
+	var argBytes []byte
+	var vv float64
+	request := &types.ProcedureCall{
+		Procedure: "DescentProfileNode_get_Angle",
+		Service:   "Trajectories",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// AngleStream - the angle in degrees, from -180 to 180.
+//
+// Allowed game scenes: FLIGHT.
+func (s *DescentProfileNode) AngleStream() (*krpcgo.Stream[float64], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "DescentProfileNode_get_Angle",
+		Service:   "Trajectories",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) float64 {
+		var value float64
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// SetAngle - the angle in degrees, from -180 to 180.
+//
+// Allowed game scenes: FLIGHT.
+func (s *DescentProfileNode) SetAngle(value float64) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "DescentProfileNode_set_Angle",
+		Service:   "Trajectories",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// Mode - whether <see cref="M:Trajectories.DescentProfileNode.Angle" /> is the
+// angle of attack or the angle from the horizon.
+//
+// Allowed game scenes: FLIGHT.
+func (s *DescentProfileNode) Mode() (DescentProfileMode, error) {
+	var err error
+	var argBytes []byte
+	var vv DescentProfileMode
+	request := &types.ProcedureCall{
+		Procedure: "DescentProfileNode_get_Mode",
+		Service:   "Trajectories",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// ModeStream - whether <see cref="M:Trajectories.DescentProfileNode.Angle" />
+// is the angle of attack or the angle from the horizon.
+//
+// Allowed game scenes: FLIGHT.
+func (s *DescentProfileNode) ModeStream() (*krpcgo.Stream[DescentProfileMode], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "DescentProfileNode_get_Mode",
+		Service:   "Trajectories",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) DescentProfileMode {
+		var value DescentProfileMode
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// SetMode - whether <see cref="M:Trajectories.DescentProfileNode.Angle" /> is
+// the angle of attack or the angle from the horizon.
+//
+// Allowed game scenes: FLIGHT.
+func (s *DescentProfileNode) SetMode(value DescentProfileMode) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "DescentProfileNode_set_Mode",
+		Service:   "Trajectories",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
 }
 
 // AtmosphericTrajectory - the points of an atmospheric patch, or nil for a
@@ -1206,415 +1620,4 @@ func (s *Patch) StartUTStream() (*krpcgo.Stream[float64], error) {
 		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
-}
-
-// Patches - the patches of the trajectory.
-//
-// Allowed game scenes: FLIGHT.
-func (s *Trajectories) Patches() ([]*Patch, error) {
-	var err error
-	var vv []*Patch
-	request := &types.ProcedureCall{
-		Procedure: "Patches",
-		Service:   "Trajectories",
-	}
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	for _, v := range vv {
-		if v != nil {
-			v.Client = s.Client
-		}
-	}
-	return vv, nil
-}
-
-// PatchesStream - the patches of the trajectory.
-//
-// Allowed game scenes: FLIGHT.
-func (s *Trajectories) PatchesStream() (*krpcgo.Stream[[]*Patch], error) {
-	var err error
-	request := &types.ProcedureCall{
-		Procedure: "Patches",
-		Service:   "Trajectories",
-	}
-	krpc := krpc.New(s.Client)
-	st, err := krpc.AddStream(request)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	rawStream := s.Client.GetStream(st)
-	stream := krpcgo.MapStream(rawStream, func(b []byte) []*Patch {
-		var value []*Patch
-		encode.Unmarshal(b, &value)
-		return value
-	})
-	stream.AddCloser(func() error {
-		return tracerr.Wrap(krpc.RemoveStream(st))
-	})
-	return stream, nil
-}
-
-// PlannedDirection - the direction that the descent profile sets for the
-// vessel.
-//
-// Allowed game scenes: FLIGHT.
-func (s *Trajectories) PlannedDirection(referenceFrame *spacecenter.ReferenceFrame) (types.Tuple3[float64, float64, float64], error) {
-	var err error
-	var argBytes []byte
-	var vv types.Tuple3[float64, float64, float64]
-	request := &types.ProcedureCall{
-		Procedure: "PlannedDirection",
-		Service:   "Trajectories",
-	}
-	argBytes, err = encode.Marshal(referenceFrame)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	return vv, nil
-}
-
-// PlannedDirectionStream - the direction that the descent profile sets for the
-// vessel.
-//
-// Allowed game scenes: FLIGHT.
-func (s *Trajectories) PlannedDirectionStream(referenceFrame *spacecenter.ReferenceFrame) (*krpcgo.Stream[types.Tuple3[float64, float64, float64]], error) {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "PlannedDirection",
-		Service:   "Trajectories",
-	}
-	argBytes, err = encode.Marshal(referenceFrame)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	krpc := krpc.New(s.Client)
-	st, err := krpc.AddStream(request)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	rawStream := s.Client.GetStream(st)
-	stream := krpcgo.MapStream(rawStream, func(b []byte) types.Tuple3[float64, float64, float64] {
-		var value types.Tuple3[float64, float64, float64]
-		encode.Unmarshal(b, &value)
-		return value
-	})
-	stream.AddCloser(func() error {
-		return tracerr.Wrap(krpc.RemoveStream(st))
-	})
-	return stream, nil
-}
-
-// SetTarget - sets the target.
-//
-// Allowed game scenes: FLIGHT.
-func (s *Trajectories) SetTarget(referenceFrame *spacecenter.ReferenceFrame, position types.Tuple3[float64, float64, float64], body *spacecenter.CelestialBody) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "SetTarget",
-		Service:   "Trajectories",
-	}
-	argBytes, err = encode.Marshal(referenceFrame)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(position)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(body)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x2),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// TargetPosition - the position of the target, or nil without a target.
-//
-// Allowed game scenes: FLIGHT.
-func (s *Trajectories) TargetPosition(referenceFrame *spacecenter.ReferenceFrame) (types.Tuple3[float64, float64, float64], error) {
-	var err error
-	var argBytes []byte
-	var vv types.Tuple3[float64, float64, float64]
-	request := &types.ProcedureCall{
-		Procedure: "TargetPosition",
-		Service:   "Trajectories",
-	}
-	argBytes, err = encode.Marshal(referenceFrame)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	return vv, nil
-}
-
-// TargetPositionStream - the position of the target, or nil without a target.
-//
-// Allowed game scenes: FLIGHT.
-func (s *Trajectories) TargetPositionStream(referenceFrame *spacecenter.ReferenceFrame) (*krpcgo.Stream[types.Tuple3[float64, float64, float64]], error) {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "TargetPosition",
-		Service:   "Trajectories",
-	}
-	argBytes, err = encode.Marshal(referenceFrame)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	krpc := krpc.New(s.Client)
-	st, err := krpc.AddStream(request)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	rawStream := s.Client.GetStream(st)
-	stream := krpcgo.MapStream(rawStream, func(b []byte) types.Tuple3[float64, float64, float64] {
-		var value types.Tuple3[float64, float64, float64]
-		encode.Unmarshal(b, &value)
-		return value
-	})
-	stream.AddCloser(func() error {
-		return tracerr.Wrap(krpc.RemoveStream(st))
-	})
-	return stream, nil
-}
-
-// UpdateTrajectory - updates the trajectory.
-//
-// Allowed game scenes: FLIGHT.
-func (s *Trajectories) UpdateTrajectory() error {
-	var err error
-	request := &types.ProcedureCall{
-		Procedure: "UpdateTrajectory",
-		Service:   "Trajectories",
-	}
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// AlwaysUpdate - whether Trajectories updates the trajectory continuously.
-//
-// Allowed game scenes: FLIGHT.
-func (s *Trajectories) AlwaysUpdate() (bool, error) {
-	var err error
-	var vv bool
-	request := &types.ProcedureCall{
-		Procedure: "get_AlwaysUpdate",
-		Service:   "Trajectories",
-	}
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	return vv, nil
-}
-
-// AlwaysUpdateStream - whether Trajectories updates the trajectory
-// continuously.
-//
-// Allowed game scenes: FLIGHT.
-func (s *Trajectories) AlwaysUpdateStream() (*krpcgo.Stream[bool], error) {
-	var err error
-	request := &types.ProcedureCall{
-		Procedure: "get_AlwaysUpdate",
-		Service:   "Trajectories",
-	}
-	krpc := krpc.New(s.Client)
-	st, err := krpc.AddStream(request)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	rawStream := s.Client.GetStream(st)
-	stream := krpcgo.MapStream(rawStream, func(b []byte) bool {
-		var value bool
-		encode.Unmarshal(b, &value)
-		return value
-	})
-	stream.AddCloser(func() error {
-		return tracerr.Wrap(krpc.RemoveStream(st))
-	})
-	return stream, nil
-}
-
-// Available - whether Trajectories is available.
-//
-// Allowed game scenes: any.
-func (s *Trajectories) Available() (bool, error) {
-	var err error
-	var vv bool
-	request := &types.ProcedureCall{
-		Procedure: "get_Available",
-		Service:   "Trajectories",
-	}
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	return vv, nil
-}
-
-// AvailableStream - whether Trajectories is available.
-//
-// Allowed game scenes: any.
-func (s *Trajectories) AvailableStream() (*krpcgo.Stream[bool], error) {
-	var err error
-	request := &types.ProcedureCall{
-		Procedure: "get_Available",
-		Service:   "Trajectories",
-	}
-	krpc := krpc.New(s.Client)
-	st, err := krpc.AddStream(request)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	rawStream := s.Client.GetStream(st)
-	stream := krpcgo.MapStream(rawStream, func(b []byte) bool {
-		var value bool
-		encode.Unmarshal(b, &value)
-		return value
-	})
-	stream.AddCloser(func() error {
-		return tracerr.Wrap(krpc.RemoveStream(st))
-	})
-	return stream, nil
-}
-
-// DescentProfile - the descent profile.
-//
-// Allowed game scenes: FLIGHT.
-func (s *Trajectories) DescentProfile() (*DescentProfile, error) {
-	var err error
-	var vv DescentProfile
-	request := &types.ProcedureCall{
-		Procedure: "get_DescentProfile",
-		Service:   "Trajectories",
-	}
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	if result.IsNull {
-		return nil, nil
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	vv.Client = s.Client
-	return &vv, nil
-}
-
-// TargetBody - the body of the target, or nil without a target.
-//
-// Allowed game scenes: FLIGHT.
-func (s *Trajectories) TargetBody() (*spacecenter.CelestialBody, error) {
-	var err error
-	var vv spacecenter.CelestialBody
-	request := &types.ProcedureCall{
-		Procedure: "get_TargetBody",
-		Service:   "Trajectories",
-	}
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	if result.IsNull {
-		return nil, nil
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	vv.Client = s.Client
-	return &vv, nil
-}
-
-// SetAlwaysUpdate - whether Trajectories updates the trajectory continuously.
-//
-// Allowed game scenes: FLIGHT.
-func (s *Trajectories) SetAlwaysUpdate(value bool) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "set_AlwaysUpdate",
-		Service:   "Trajectories",
-	}
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
 }

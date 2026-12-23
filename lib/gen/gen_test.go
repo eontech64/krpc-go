@@ -108,7 +108,8 @@ type Test struct {
 
 // NewTest creates a new Test.
 func NewTest(id uint64, client *krpcgo.KRPCClient) *Test {
-	c := &Test{BaseClass: service.BaseClass{Client: client}}
+	c := &Test{}
+	c.Client = client
 	c.SetID(id)
 	return c
 }
@@ -124,7 +125,7 @@ func TestGenerateClass(t *testing.T) {
 	}
 
 	f := jen.NewFile("gentest")
-	require.NoError(t, GenerateClass(f, class))
+	require.NoError(t, GenerateClass(f, "Gentest", class))
 
 	var out bytes.Buffer
 	require.NoError(t, f.Render(&out))

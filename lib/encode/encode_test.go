@@ -123,3 +123,10 @@ func TestMarshalAndUnmarshal(t *testing.T) {
 		})
 	}
 }
+
+// Protocol v3 sends an object as an Object message, not a bare varint id.
+func TestMarshalClassAsObject(t *testing.T) {
+	b, err := Marshal(newTestClass(99))
+	require.NoError(t, err)
+	require.Equal(t, []byte{0x08, 99}, b)
+}

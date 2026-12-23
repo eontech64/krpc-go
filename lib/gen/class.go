@@ -10,7 +10,7 @@ import (
 )
 
 // GenerateClass generates a struct for a given class definition.
-func GenerateClass(f *jen.File, class *types.Class) error {
+func GenerateClass(f *jen.File, serviceName string, class *types.Class) error {
 	className := class.Name
 	classDocs, err := utils.ParseXMLDocumentation(class.Documentation, className+" - ")
 	if err != nil {
@@ -18,10 +18,13 @@ func GenerateClass(f *jen.File, class *types.Class) error {
 	}
 
 	// Define the struct.
+	// A derived class embeds its base, so the base's members are promoted.
+	base := jen.Qual(servicePkg, "BaseClass")
+	if class.Base != nil {
+		base = GetGoType(class.Base, WithPackage(getServicePackage(serviceName)), NoPointerForClass)
+	}
 	f.Comment(WrapDocComment(classDocs))
-	f.Type().Id(className).Struct(
-		jen.Qual(servicePkg, "BaseClass"),
-	)
+	f.Type().Id(className).Struct(base)
 
 	// Define the constructor.
 	constructorName := "New" + className
@@ -30,11 +33,8 @@ func GenerateClass(f *jen.File, class *types.Class) error {
 		jen.Id("id").Uint64(),
 		jen.Id("client").Op("*").Qual(krpcPkg, "KRPCClient"),
 	).Op("*").Id(className).Block(
-		jen.Id("c").Op(":=").Op("&").Id(className).Values(jen.Dict{
-			jen.Id("BaseClass"): jen.Qual(servicePkg, "BaseClass").Values(jen.Dict{
-				jen.Id("Client"): jen.Id("client"),
-			}),
-		}),
+		jen.Id("c").Op(":=").Op("&").Id(className).Values(),
+		jen.Id("c").Dot("Client").Op("=").Id("client"),
 		jen.Id("c").Dot("SetID").Call(jen.Id("id")),
 		jen.Return(jen.Id("c")),
 	)

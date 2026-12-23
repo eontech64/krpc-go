@@ -333,6 +333,10 @@ const (
 	TypeCode_Enumeration TypeCode = 101
 	// A structure defined by a service.
 	TypeCode_Struct TypeCode = 102
+	// An event.
+	TypeCode_Event TypeCode = 200
+	// A call of a procedure.
+	TypeCode_ProcedureCall TypeCode = 201
 	// A tuple, with the types of its values in <see cref="M:KRPC.Type.Types" />.
 	TypeCode_Tuple TypeCode = 300
 	// A list, with the type of its values in <see cref="M:KRPC.Type.Types" />.
@@ -358,7 +362,8 @@ type Expression struct {
 
 // NewExpression creates a new Expression.
 func NewExpression(id uint64, client *krpcgo.KRPCClient) *Expression {
-	c := &Expression{BaseClass: service.BaseClass{Client: client}}
+	c := &Expression{}
+	c.Client = client
 	c.SetID(id)
 	return c
 }
@@ -370,7 +375,8 @@ type Type struct {
 
 // NewType creates a new Type.
 func NewType(id uint64, client *krpcgo.KRPCClient) *Type {
-	c := &Type{BaseClass: service.BaseClass{Client: client}}
+	c := &Type{}
+	c.Client = client
 	c.SetID(id)
 	return c
 }
@@ -611,23 +617,257 @@ func (s *KRPC) CompileFunction(function *Expression) error {
 	return nil
 }
 
-// HasReturnType - whether the expression evaluates to a value.
+// GetClientID - returns the identifier for the current client.
 //
 // Allowed game scenes: any.
-func (s *Expression) HasReturnType() (bool, error) {
+func (s *KRPC) GetClientID() ([]byte, error) {
 	var err error
-	var argBytes []byte
-	var vv bool
+	var vv []byte
 	request := &types.ProcedureCall{
-		Procedure: "Expression_get_HasReturnType",
+		Procedure: "GetClientID",
 		Service:   "KRPC",
 	}
-	argBytes, err = encode.Marshal(s)
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// GetClientIDStream - returns the identifier for the current client.
+//
+// Allowed game scenes: any.
+func (s *KRPC) GetClientIDStream() (*krpcgo.Stream[[]byte], error) {
+	var err error
+	request := &types.ProcedureCall{
+		Procedure: "GetClientID",
+		Service:   "KRPC",
+	}
+	krpc := New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) []byte {
+		var value []byte
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// GetClientName - returns the name of the current client. This is an empty
+// string if the client has no name.
+//
+// Allowed game scenes: any.
+func (s *KRPC) GetClientName() (string, error) {
+	var err error
+	var vv string
+	request := &types.ProcedureCall{
+		Procedure: "GetClientName",
+		Service:   "KRPC",
+	}
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// GetClientNameStream - returns the name of the current client. This is an
+// empty string if the client has no name.
+//
+// Allowed game scenes: any.
+func (s *KRPC) GetClientNameStream() (*krpcgo.Stream[string], error) {
+	var err error
+	request := &types.ProcedureCall{
+		Procedure: "GetClientName",
+		Service:   "KRPC",
+	}
+	krpc := New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) string {
+		var value string
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// GetServices - the services the server provides, as the encoded Services
+// message a client library builds its services from.
+//
+// Allowed game scenes: any.
+func (s *KRPC) GetServices() ([]byte, error) {
+	var err error
+	var vv []byte
+	request := &types.ProcedureCall{
+		Procedure: "GetServices",
+		Service:   "KRPC",
+	}
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// GetServicesStream - the services the server provides, as the encoded Services
+// message a client library builds its services from.
+//
+// Allowed game scenes: any.
+func (s *KRPC) GetServicesStream() (*krpcgo.Stream[[]byte], error) {
+	var err error
+	request := &types.ProcedureCall{
+		Procedure: "GetServices",
+		Service:   "KRPC",
+	}
+	krpc := New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) []byte {
+		var value []byte
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// HoldTick - hold the game on its current physics tick until <see
+// cref="M:KRPC.ReleaseTick" /> is called or the hold times out. Every call made
+// in between is executed before the game advances, so a read, compute and write
+// all happen in the state of one tick.
+//
+// Allowed game scenes: any.
+func (s *KRPC) HoldTick() error {
+	var err error
+	request := &types.ProcedureCall{
+		Procedure: "HoldTick",
+		Service:   "KRPC",
+	}
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// NextTick - let the game move on from the tick being held and hold the one
+// after it, so that a program acts on consecutive physics ticks. Holds the
+// soonest tick it can if no tick is currently being held.
+//
+// Allowed game scenes: any.
+func (s *KRPC) NextTick() error {
+	var err error
+	request := &types.ProcedureCall{
+		Procedure: "NextTick",
+		Service:   "KRPC",
+	}
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// ReleaseTick - let the game move on from the tick that <see
+// cref="M:KRPC.HoldTick" /> held it on. Does nothing when no tick is held,
+// which is the case once a hold has timed out.
+//
+// Allowed game scenes: any.
+func (s *KRPC) ReleaseTick() error {
+	var err error
+	request := &types.ProcedureCall{
+		Procedure: "ReleaseTick",
+		Service:   "KRPC",
+	}
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// RemoveStream - remove a streaming request.
+//
+// Allowed game scenes: any.
+func (s *KRPC) RemoveStream(id uint64) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "RemoveStream",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(id)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// RunFunction - run a server side function once, and return the value it
+// produces.
+//
+// Allowed game scenes: any.
+func (s *KRPC) RunFunction(function *Expression, arguments [][]byte) ([]byte, error) {
+	var err error
+	var argBytes []byte
+	var vv []byte
+	request := &types.ProcedureCall{
+		Procedure: "RunFunction",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(function)
 	if err != nil {
 		return vv, tracerr.Wrap(err)
 	}
 	request.Arguments = append(request.Arguments, &types.Argument{
 		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(arguments)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
 		Value:    argBytes,
 	})
 	result, err := s.Client.Call(request)
@@ -641,17 +881,18 @@ func (s *Expression) HasReturnType() (bool, error) {
 	return vv, nil
 }
 
-// HasReturnTypeStream - whether the expression evaluates to a value.
+// RunFunctionStream - run a server side function once, and return the value it
+// produces.
 //
 // Allowed game scenes: any.
-func (s *Expression) HasReturnTypeStream() (*krpcgo.Stream[bool], error) {
+func (s *KRPC) RunFunctionStream(function *Expression, arguments [][]byte) (*krpcgo.Stream[[]byte], error) {
 	var err error
 	var argBytes []byte
 	request := &types.ProcedureCall{
-		Procedure: "Expression_get_HasReturnType",
+		Procedure: "RunFunction",
 		Service:   "KRPC",
 	}
-	argBytes, err = encode.Marshal(s)
+	argBytes, err = encode.Marshal(function)
 	if err != nil {
 		return nil, tracerr.Wrap(err)
 	}
@@ -659,6 +900,244 @@ func (s *Expression) HasReturnTypeStream() (*krpcgo.Stream[bool], error) {
 		Position: uint32(0x0),
 		Value:    argBytes,
 	})
+	argBytes, err = encode.Marshal(arguments)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	krpc := New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) []byte {
+		var value []byte
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// SetStreamRate - set the update rate for a stream in Hz. Throws an exception
+// if the rate is negative or not a number.
+//
+// Allowed game scenes: any.
+func (s *KRPC) SetStreamRate(id uint64, rate float32) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "SetStreamRate",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(id)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(rate)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// GameScene - the current game scene. Setting this switches the game to the
+// given scene, or opens/closes the corresponding facility for the
+// pseudo-scenes. Scene changes happen asynchronously: setting this property
+// returns immediately, and clients should poll it until it reports the
+// requested scene. Setting it to <see cref="M:KRPC.GameScene.Flight" /> resumes
+// the save's active vessel, and fails if there is none. Moving between <see
+// cref="M:KRPC.GameScene.EditorVAB" /> and <see
+// cref="M:KRPC.GameScene.EditorSPH" /> keeps the vessel that is being
+// constructed, as the game's own switch editor button does. Leaving flight
+// saves the game first, unless the game cannot be saved, e.g. while under
+// acceleration.
+//
+// Allowed game scenes: any.
+func (s *KRPC) GameScene() (GameScene, error) {
+	var err error
+	var vv GameScene
+	request := &types.ProcedureCall{
+		Procedure: "get_GameScene",
+		Service:   "KRPC",
+	}
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// GameSceneStream - the current game scene. Setting this switches the game to
+// the given scene, or opens/closes the corresponding facility for the
+// pseudo-scenes. Scene changes happen asynchronously: setting this property
+// returns immediately, and clients should poll it until it reports the
+// requested scene. Setting it to <see cref="M:KRPC.GameSceneStream.Flight" />
+// resumes the save's active vessel, and fails if there is none. Moving between
+// <see cref="M:KRPC.GameSceneStream.EditorVAB" /> and <see
+// cref="M:KRPC.GameSceneStream.EditorSPH" /> keeps the vessel that is being
+// constructed, as the game's own switch editor button does. Leaving flight
+// saves the game first, unless the game cannot be saved, e.g. while under
+// acceleration.
+//
+// Allowed game scenes: any.
+func (s *KRPC) GameSceneStream() (*krpcgo.Stream[GameScene], error) {
+	var err error
+	request := &types.ProcedureCall{
+		Procedure: "get_GameScene",
+		Service:   "KRPC",
+	}
+	krpc := New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) GameScene {
+		var value GameScene
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// SetGameScene - the current game scene. Setting this switches the game to the
+// given scene, or opens/closes the corresponding facility for the
+// pseudo-scenes. Scene changes happen asynchronously: setting this property
+// returns immediately, and clients should poll it until it reports the
+// requested scene. Setting it to <see cref="M:KRPC.GameScene.Flight" /> resumes
+// the save's active vessel, and fails if there is none. Moving between <see
+// cref="M:KRPC.GameScene.EditorVAB" /> and <see
+// cref="M:KRPC.GameScene.EditorSPH" /> keeps the vessel that is being
+// constructed, as the game's own switch editor button does. Leaving flight
+// saves the game first, unless the game cannot be saved, e.g. while under
+// acceleration.
+//
+// Allowed game scenes: any.
+func (s *KRPC) SetGameScene(value GameScene) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "set_GameScene",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// GameStateLoads - the number of game states that have finished loading.
+//
+// Allowed game scenes: any.
+func (s *KRPC) GameStateLoads() (uint32, error) {
+	var err error
+	var vv uint32
+	request := &types.ProcedureCall{
+		Procedure: "get_GameStateLoads",
+		Service:   "KRPC",
+	}
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// GameStateLoadsStream - the number of game states that have finished loading.
+//
+// Allowed game scenes: any.
+func (s *KRPC) GameStateLoadsStream() (*krpcgo.Stream[uint32], error) {
+	var err error
+	request := &types.ProcedureCall{
+		Procedure: "get_GameStateLoads",
+		Service:   "KRPC",
+	}
+	krpc := New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) uint32 {
+		var value uint32
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// Paused - whether the game is paused.
+//
+// Allowed game scenes: any.
+func (s *KRPC) Paused() (bool, error) {
+	var err error
+	var vv bool
+	request := &types.ProcedureCall{
+		Procedure: "get_Paused",
+		Service:   "KRPC",
+	}
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// PausedStream - whether the game is paused.
+//
+// Allowed game scenes: any.
+func (s *KRPC) PausedStream() (*krpcgo.Stream[bool], error) {
+	var err error
+	request := &types.ProcedureCall{
+		Procedure: "get_Paused",
+		Service:   "KRPC",
+	}
 	krpc := New(s.Client)
 	st, err := krpc.AddStream(request)
 	if err != nil {
@@ -676,109 +1155,29 @@ func (s *Expression) HasReturnTypeStream() (*krpcgo.Stream[bool], error) {
 	return stream, nil
 }
 
-// ParameterTypes - the types of the function's parameters.
+// SetPaused - whether the game is paused.
 //
 // Allowed game scenes: any.
-func (s *Expression) ParameterTypes() ([]*Type, error) {
+func (s *KRPC) SetPaused(value bool) error {
 	var err error
 	var argBytes []byte
-	var vv []*Type
 	request := &types.ProcedureCall{
-		Procedure: "Expression_get_ParameterTypes",
+		Procedure: "set_Paused",
 		Service:   "KRPC",
 	}
-	argBytes, err = encode.Marshal(s)
+	argBytes, err = encode.Marshal(value)
 	if err != nil {
-		return vv, tracerr.Wrap(err)
+		return tracerr.Wrap(err)
 	}
 	request.Arguments = append(request.Arguments, &types.Argument{
 		Position: uint32(0x0),
 		Value:    argBytes,
 	})
-	result, err := s.Client.Call(request)
+	_, err = s.Client.Call(request)
 	if err != nil {
-		return vv, tracerr.Wrap(err)
+		return tracerr.Wrap(err)
 	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	for _, v := range vv {
-		if v != nil {
-			v.Client = s.Client
-		}
-	}
-	return vv, nil
-}
-
-// ParameterTypesStream - the types of the function's parameters.
-//
-// Allowed game scenes: any.
-func (s *Expression) ParameterTypesStream() (*krpcgo.Stream[[]*Type], error) {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Expression_get_ParameterTypes",
-		Service:   "KRPC",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	krpc := New(s.Client)
-	st, err := krpc.AddStream(request)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	rawStream := s.Client.GetStream(st)
-	stream := krpcgo.MapStream(rawStream, func(b []byte) []*Type {
-		var value []*Type
-		encode.Unmarshal(b, &value)
-		return value
-	})
-	stream.AddCloser(func() error {
-		return tracerr.Wrap(krpc.RemoveStream(st))
-	})
-	return stream, nil
-}
-
-// ReturnType - the type of the value the expression evaluates to. Throws an
-// exception if the value cannot be sent to a client.
-//
-// Allowed game scenes: any.
-func (s *Expression) ReturnType() (*Type, error) {
-	var err error
-	var argBytes []byte
-	var vv Type
-	request := &types.ProcedureCall{
-		Procedure: "Expression_get_ReturnType",
-		Service:   "KRPC",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	if result.IsNull {
-		return nil, nil
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	vv.Client = s.Client
-	return &vv, nil
+	return nil
 }
 
 // Add - numerical addition.
@@ -3436,6 +3835,49 @@ func (s *Expression) Invoke(args map[string]*Expression) (*Expression, error) {
 	return &vv, nil
 }
 
+// IsInstance - whether a value is an object of a class, or of a class derived
+// from it.
+//
+// Allowed game scenes: any.
+func (s *Expression) IsInstance(t *Type) (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_IsInstance",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(t)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
 // IsNull - whether a value is null. Throws an exception if the type of the
 // value cannot be null.
 //
@@ -5960,6 +6402,82 @@ func (s *Expression) Variable(t *Type) (*Expression, error) {
 	return &vv, nil
 }
 
+// WaitTicks - a statement that waits for the given number of ticks.
+//
+// Allowed game scenes: any.
+func (s *Expression) WaitTicks() (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_WaitTicks",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// WaitUntil - a statement that waits until a condition holds.
+//
+// Allowed game scenes: any.
+func (s *Expression) WaitUntil(timeoutTicks *Expression) (*Expression, error) {
+	var err error
+	var argBytes []byte
+	var vv Expression
+	request := &types.ProcedureCall{
+		Procedure: "Expression_static_WaitUntil",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(timeoutTicks)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
 // Where - the values of a collection for which a predicate function returns
 // true.
 //
@@ -6096,461 +6614,15 @@ func (s *Expression) Zip(arg2 *Expression, f *Expression) (*Expression, error) {
 	return &vv, nil
 }
 
-// GetClientID - returns the identifier for the current client.
+// HasReturnType - whether the expression evaluates to a value.
 //
 // Allowed game scenes: any.
-func (s *KRPC) GetClientID() ([]byte, error) {
-	var err error
-	var vv []byte
-	request := &types.ProcedureCall{
-		Procedure: "GetClientID",
-		Service:   "KRPC",
-	}
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	return vv, nil
-}
-
-// GetClientIDStream - returns the identifier for the current client.
-//
-// Allowed game scenes: any.
-func (s *KRPC) GetClientIDStream() (*krpcgo.Stream[[]byte], error) {
-	var err error
-	request := &types.ProcedureCall{
-		Procedure: "GetClientID",
-		Service:   "KRPC",
-	}
-	krpc := New(s.Client)
-	st, err := krpc.AddStream(request)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	rawStream := s.Client.GetStream(st)
-	stream := krpcgo.MapStream(rawStream, func(b []byte) []byte {
-		var value []byte
-		encode.Unmarshal(b, &value)
-		return value
-	})
-	stream.AddCloser(func() error {
-		return tracerr.Wrap(krpc.RemoveStream(st))
-	})
-	return stream, nil
-}
-
-// GetClientName - returns the name of the current client. This is an empty
-// string if the client has no name.
-//
-// Allowed game scenes: any.
-func (s *KRPC) GetClientName() (string, error) {
-	var err error
-	var vv string
-	request := &types.ProcedureCall{
-		Procedure: "GetClientName",
-		Service:   "KRPC",
-	}
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	return vv, nil
-}
-
-// GetClientNameStream - returns the name of the current client. This is an
-// empty string if the client has no name.
-//
-// Allowed game scenes: any.
-func (s *KRPC) GetClientNameStream() (*krpcgo.Stream[string], error) {
-	var err error
-	request := &types.ProcedureCall{
-		Procedure: "GetClientName",
-		Service:   "KRPC",
-	}
-	krpc := New(s.Client)
-	st, err := krpc.AddStream(request)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	rawStream := s.Client.GetStream(st)
-	stream := krpcgo.MapStream(rawStream, func(b []byte) string {
-		var value string
-		encode.Unmarshal(b, &value)
-		return value
-	})
-	stream.AddCloser(func() error {
-		return tracerr.Wrap(krpc.RemoveStream(st))
-	})
-	return stream, nil
-}
-
-// GetServices - the services the server provides, with their procedures,
-// classes, enumerations, structures and exceptions.
-//
-// Allowed game scenes: any.
-func (s *KRPC) GetServices() (*types.Services, error) {
-	var err error
-	var vv types.Services
-	request := &types.ProcedureCall{
-		Procedure: "GetServices",
-		Service:   "KRPC",
-	}
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	return &vv, nil
-}
-
-// HoldTick - hold the game on its current physics tick until <see
-// cref="M:KRPC.ReleaseTick" /> is called or the hold times out. Every call made
-// in between is executed before the game advances, so a read, compute and write
-// all happen in the state of one tick.
-//
-// Allowed game scenes: any.
-func (s *KRPC) HoldTick() error {
-	var err error
-	request := &types.ProcedureCall{
-		Procedure: "HoldTick",
-		Service:   "KRPC",
-	}
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// NextTick - let the game move on from the tick being held and hold the one
-// after it, so that a program acts on consecutive physics ticks. Holds the
-// soonest tick it can if no tick is currently being held.
-//
-// Allowed game scenes: any.
-func (s *KRPC) NextTick() error {
-	var err error
-	request := &types.ProcedureCall{
-		Procedure: "NextTick",
-		Service:   "KRPC",
-	}
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// ReleaseTick - let the game move on from the tick that <see
-// cref="M:KRPC.HoldTick" /> held it on. Does nothing when no tick is held,
-// which is the case once a hold has timed out.
-//
-// Allowed game scenes: any.
-func (s *KRPC) ReleaseTick() error {
-	var err error
-	request := &types.ProcedureCall{
-		Procedure: "ReleaseTick",
-		Service:   "KRPC",
-	}
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// RemoveStream - remove a streaming request.
-//
-// Allowed game scenes: any.
-func (s *KRPC) RemoveStream(id uint64) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "RemoveStream",
-		Service:   "KRPC",
-	}
-	argBytes, err = encode.Marshal(id)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// RunFunction - run a server side function once, within a single physics tick,
-// and return the value it produces.
-//
-// Allowed game scenes: any.
-func (s *KRPC) RunFunction(function *Expression, arguments [][]byte) ([]byte, error) {
-	var err error
-	var argBytes []byte
-	var vv []byte
-	request := &types.ProcedureCall{
-		Procedure: "RunFunction",
-		Service:   "KRPC",
-	}
-	argBytes, err = encode.Marshal(function)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(arguments)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	return vv, nil
-}
-
-// RunFunctionStream - run a server side function once, within a single physics
-// tick, and return the value it produces.
-//
-// Allowed game scenes: any.
-func (s *KRPC) RunFunctionStream(function *Expression, arguments [][]byte) (*krpcgo.Stream[[]byte], error) {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "RunFunction",
-		Service:   "KRPC",
-	}
-	argBytes, err = encode.Marshal(function)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(arguments)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	krpc := New(s.Client)
-	st, err := krpc.AddStream(request)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	rawStream := s.Client.GetStream(st)
-	stream := krpcgo.MapStream(rawStream, func(b []byte) []byte {
-		var value []byte
-		encode.Unmarshal(b, &value)
-		return value
-	})
-	stream.AddCloser(func() error {
-		return tracerr.Wrap(krpc.RemoveStream(st))
-	})
-	return stream, nil
-}
-
-// SetStreamRate - set the update rate for a stream in Hz.
-//
-// Allowed game scenes: any.
-func (s *KRPC) SetStreamRate(id uint64, rate float32) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "SetStreamRate",
-		Service:   "KRPC",
-	}
-	argBytes, err = encode.Marshal(id)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(rate)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// Code - the kind of the type.
-//
-// Allowed game scenes: any.
-func (s *Type) Code() (TypeCode, error) {
-	var err error
-	var argBytes []byte
-	var vv TypeCode
-	request := &types.ProcedureCall{
-		Procedure: "Type_get_Code",
-		Service:   "KRPC",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	return vv, nil
-}
-
-// CodeStream - the kind of the type.
-//
-// Allowed game scenes: any.
-func (s *Type) CodeStream() (*krpcgo.Stream[TypeCode], error) {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Type_get_Code",
-		Service:   "KRPC",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	krpc := New(s.Client)
-	st, err := krpc.AddStream(request)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	rawStream := s.Client.GetStream(st)
-	stream := krpcgo.MapStream(rawStream, func(b []byte) TypeCode {
-		var value TypeCode
-		encode.Unmarshal(b, &value)
-		return value
-	})
-	stream.AddCloser(func() error {
-		return tracerr.Wrap(krpc.RemoveStream(st))
-	})
-	return stream, nil
-}
-
-// Name - the name of a class, enumeration or structure type, or an empty
-// string.
-//
-// Allowed game scenes: any.
-func (s *Type) Name() (string, error) {
-	var err error
-	var argBytes []byte
-	var vv string
-	request := &types.ProcedureCall{
-		Procedure: "Type_get_Name",
-		Service:   "KRPC",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	return vv, nil
-}
-
-// NameStream - the name of a class, enumeration or structure type, or an empty
-// string.
-//
-// Allowed game scenes: any.
-func (s *Type) NameStream() (*krpcgo.Stream[string], error) {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Type_get_Name",
-		Service:   "KRPC",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	krpc := New(s.Client)
-	st, err := krpc.AddStream(request)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	rawStream := s.Client.GetStream(st)
-	stream := krpcgo.MapStream(rawStream, func(b []byte) string {
-		var value string
-		encode.Unmarshal(b, &value)
-		return value
-	})
-	stream.AddCloser(func() error {
-		return tracerr.Wrap(krpc.RemoveStream(st))
-	})
-	return stream, nil
-}
-
-// Nullable - whether a value of the type may be null.
-//
-// Allowed game scenes: any.
-func (s *Type) Nullable() (bool, error) {
+func (s *Expression) HasReturnType() (bool, error) {
 	var err error
 	var argBytes []byte
 	var vv bool
 	request := &types.ProcedureCall{
-		Procedure: "Type_get_Nullable",
+		Procedure: "Expression_get_HasReturnType",
 		Service:   "KRPC",
 	}
 	argBytes, err = encode.Marshal(s)
@@ -6572,14 +6644,14 @@ func (s *Type) Nullable() (bool, error) {
 	return vv, nil
 }
 
-// NullableStream - whether a value of the type may be null.
+// HasReturnTypeStream - whether the expression evaluates to a value.
 //
 // Allowed game scenes: any.
-func (s *Type) NullableStream() (*krpcgo.Stream[bool], error) {
+func (s *Expression) HasReturnTypeStream() (*krpcgo.Stream[bool], error) {
 	var err error
 	var argBytes []byte
 	request := &types.ProcedureCall{
-		Procedure: "Type_get_Nullable",
+		Procedure: "Expression_get_HasReturnType",
 		Service:   "KRPC",
 	}
 	argBytes, err = encode.Marshal(s)
@@ -6607,82 +6679,15 @@ func (s *Type) NullableStream() (*krpcgo.Stream[bool], error) {
 	return stream, nil
 }
 
-// Service - the service a class, enumeration or structure type is defined in,
-// or an empty string.
+// ParameterTypes - the types of the function's parameters.
 //
 // Allowed game scenes: any.
-func (s *Type) Service() (string, error) {
-	var err error
-	var argBytes []byte
-	var vv string
-	request := &types.ProcedureCall{
-		Procedure: "Type_get_Service",
-		Service:   "KRPC",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	return vv, nil
-}
-
-// ServiceStream - the service a class, enumeration or structure type is defined
-// in, or an empty string.
-//
-// Allowed game scenes: any.
-func (s *Type) ServiceStream() (*krpcgo.Stream[string], error) {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Type_get_Service",
-		Service:   "KRPC",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	krpc := New(s.Client)
-	st, err := krpc.AddStream(request)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	rawStream := s.Client.GetStream(st)
-	stream := krpcgo.MapStream(rawStream, func(b []byte) string {
-		var value string
-		encode.Unmarshal(b, &value)
-		return value
-	})
-	stream.AddCloser(func() error {
-		return tracerr.Wrap(krpc.RemoveStream(st))
-	})
-	return stream, nil
-}
-
-// Types - the types of the elements of a tuple, list, set or dictionary type.
-//
-// Allowed game scenes: any.
-func (s *Type) Types() ([]*Type, error) {
+func (s *Expression) ParameterTypes() ([]*Type, error) {
 	var err error
 	var argBytes []byte
 	var vv []*Type
 	request := &types.ProcedureCall{
-		Procedure: "Type_get_Types",
+		Procedure: "Expression_get_ParameterTypes",
 		Service:   "KRPC",
 	}
 	argBytes, err = encode.Marshal(s)
@@ -6709,15 +6714,14 @@ func (s *Type) Types() ([]*Type, error) {
 	return vv, nil
 }
 
-// TypesStream - the types of the elements of a tuple, list, set or dictionary
-// type.
+// ParameterTypesStream - the types of the function's parameters.
 //
 // Allowed game scenes: any.
-func (s *Type) TypesStream() (*krpcgo.Stream[[]*Type], error) {
+func (s *Expression) ParameterTypesStream() (*krpcgo.Stream[[]*Type], error) {
 	var err error
 	var argBytes []byte
 	request := &types.ProcedureCall{
-		Procedure: "Type_get_Types",
+		Procedure: "Expression_get_ParameterTypes",
 		Service:   "KRPC",
 	}
 	argBytes, err = encode.Marshal(s)
@@ -6743,6 +6747,41 @@ func (s *Type) TypesStream() (*krpcgo.Stream[[]*Type], error) {
 		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
+}
+
+// ReturnType - the type of the value the expression evaluates to. Throws an
+// exception if the value cannot be sent to a client.
+//
+// Allowed game scenes: any.
+func (s *Expression) ReturnType() (*Type, error) {
+	var err error
+	var argBytes []byte
+	var vv Type
+	request := &types.ProcedureCall{
+		Procedure: "Expression_get_ReturnType",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
 }
 
 // Bool - a boolean type.
@@ -7403,26 +7442,25 @@ func (s *Type) ULong() (*Type, error) {
 	return &vv, nil
 }
 
-// GameScene - the current game scene. Setting this switches the game to the
-// given scene, or opens/closes the corresponding facility for the
-// pseudo-scenes. Scene changes happen asynchronously: setting this property
-// returns immediately, and clients should poll it until it reports the
-// requested scene. Setting it to <see cref="M:KRPC.GameScene.Flight" /> resumes
-// the save's active vessel, and fails if there is none. Moving between <see
-// cref="M:KRPC.GameScene.EditorVAB" /> and <see
-// cref="M:KRPC.GameScene.EditorSPH" /> keeps the vessel that is being
-// constructed, as the game's own switch editor button does. Leaving flight
-// saves the game first, unless the game cannot be saved, e.g. while under
-// acceleration.
+// Code - the kind of the type.
 //
 // Allowed game scenes: any.
-func (s *KRPC) GameScene() (GameScene, error) {
+func (s *Type) Code() (TypeCode, error) {
 	var err error
-	var vv GameScene
+	var argBytes []byte
+	var vv TypeCode
 	request := &types.ProcedureCall{
-		Procedure: "get_GameScene",
+		Procedure: "Type_get_Code",
 		Service:   "KRPC",
 	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
 	result, err := s.Client.Call(request)
 	if err != nil {
 		return vv, tracerr.Wrap(err)
@@ -7434,33 +7472,32 @@ func (s *KRPC) GameScene() (GameScene, error) {
 	return vv, nil
 }
 
-// GameSceneStream - the current game scene. Setting this switches the game to
-// the given scene, or opens/closes the corresponding facility for the
-// pseudo-scenes. Scene changes happen asynchronously: setting this property
-// returns immediately, and clients should poll it until it reports the
-// requested scene. Setting it to <see cref="M:KRPC.GameSceneStream.Flight" />
-// resumes the save's active vessel, and fails if there is none. Moving between
-// <see cref="M:KRPC.GameSceneStream.EditorVAB" /> and <see
-// cref="M:KRPC.GameSceneStream.EditorSPH" /> keeps the vessel that is being
-// constructed, as the game's own switch editor button does. Leaving flight
-// saves the game first, unless the game cannot be saved, e.g. while under
-// acceleration.
+// CodeStream - the kind of the type.
 //
 // Allowed game scenes: any.
-func (s *KRPC) GameSceneStream() (*krpcgo.Stream[GameScene], error) {
+func (s *Type) CodeStream() (*krpcgo.Stream[TypeCode], error) {
 	var err error
+	var argBytes []byte
 	request := &types.ProcedureCall{
-		Procedure: "get_GameScene",
+		Procedure: "Type_get_Code",
 		Service:   "KRPC",
 	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
 	krpc := New(s.Client)
 	st, err := krpc.AddStream(request)
 	if err != nil {
 		return nil, tracerr.Wrap(err)
 	}
 	rawStream := s.Client.GetStream(st)
-	stream := krpcgo.MapStream(rawStream, func(b []byte) GameScene {
-		var value GameScene
+	stream := krpcgo.MapStream(rawStream, func(b []byte) TypeCode {
+		var value TypeCode
 		encode.Unmarshal(b, &value)
 		return value
 	})
@@ -7470,16 +7507,26 @@ func (s *KRPC) GameSceneStream() (*krpcgo.Stream[GameScene], error) {
 	return stream, nil
 }
 
-// GameStateLoads - the number of game states that have finished loading.
+// Name - the name of a class, enumeration or structure type, or an empty
+// string.
 //
 // Allowed game scenes: any.
-func (s *KRPC) GameStateLoads() (uint32, error) {
+func (s *Type) Name() (string, error) {
 	var err error
-	var vv uint32
+	var argBytes []byte
+	var vv string
 	request := &types.ProcedureCall{
-		Procedure: "get_GameStateLoads",
+		Procedure: "Type_get_Name",
 		Service:   "KRPC",
 	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
 	result, err := s.Client.Call(request)
 	if err != nil {
 		return vv, tracerr.Wrap(err)
@@ -7491,23 +7538,33 @@ func (s *KRPC) GameStateLoads() (uint32, error) {
 	return vv, nil
 }
 
-// GameStateLoadsStream - the number of game states that have finished loading.
+// NameStream - the name of a class, enumeration or structure type, or an empty
+// string.
 //
 // Allowed game scenes: any.
-func (s *KRPC) GameStateLoadsStream() (*krpcgo.Stream[uint32], error) {
+func (s *Type) NameStream() (*krpcgo.Stream[string], error) {
 	var err error
+	var argBytes []byte
 	request := &types.ProcedureCall{
-		Procedure: "get_GameStateLoads",
+		Procedure: "Type_get_Name",
 		Service:   "KRPC",
 	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
 	krpc := New(s.Client)
 	st, err := krpc.AddStream(request)
 	if err != nil {
 		return nil, tracerr.Wrap(err)
 	}
 	rawStream := s.Client.GetStream(st)
-	stream := krpcgo.MapStream(rawStream, func(b []byte) uint32 {
-		var value uint32
+	stream := krpcgo.MapStream(rawStream, func(b []byte) string {
+		var value string
 		encode.Unmarshal(b, &value)
 		return value
 	})
@@ -7517,16 +7574,25 @@ func (s *KRPC) GameStateLoadsStream() (*krpcgo.Stream[uint32], error) {
 	return stream, nil
 }
 
-// Paused - whether the game is paused.
+// Nullable - whether a value of the type may be null.
 //
 // Allowed game scenes: any.
-func (s *KRPC) Paused() (bool, error) {
+func (s *Type) Nullable() (bool, error) {
 	var err error
+	var argBytes []byte
 	var vv bool
 	request := &types.ProcedureCall{
-		Procedure: "get_Paused",
+		Procedure: "Type_get_Nullable",
 		Service:   "KRPC",
 	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
 	result, err := s.Client.Call(request)
 	if err != nil {
 		return vv, tracerr.Wrap(err)
@@ -7538,15 +7604,24 @@ func (s *KRPC) Paused() (bool, error) {
 	return vv, nil
 }
 
-// PausedStream - whether the game is paused.
+// NullableStream - whether a value of the type may be null.
 //
 // Allowed game scenes: any.
-func (s *KRPC) PausedStream() (*krpcgo.Stream[bool], error) {
+func (s *Type) NullableStream() (*krpcgo.Stream[bool], error) {
 	var err error
+	var argBytes []byte
 	request := &types.ProcedureCall{
-		Procedure: "get_Paused",
+		Procedure: "Type_get_Nullable",
 		Service:   "KRPC",
 	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
 	krpc := New(s.Client)
 	st, err := krpc.AddStream(request)
 	if err != nil {
@@ -7564,62 +7639,140 @@ func (s *KRPC) PausedStream() (*krpcgo.Stream[bool], error) {
 	return stream, nil
 }
 
-// SetGameScene - the current game scene. Setting this switches the game to the
-// given scene, or opens/closes the corresponding facility for the
-// pseudo-scenes. Scene changes happen asynchronously: setting this property
-// returns immediately, and clients should poll it until it reports the
-// requested scene. Setting it to <see cref="M:KRPC.GameScene.Flight" /> resumes
-// the save's active vessel, and fails if there is none. Moving between <see
-// cref="M:KRPC.GameScene.EditorVAB" /> and <see
-// cref="M:KRPC.GameScene.EditorSPH" /> keeps the vessel that is being
-// constructed, as the game's own switch editor button does. Leaving flight
-// saves the game first, unless the game cannot be saved, e.g. while under
-// acceleration.
+// Service - the service a class, enumeration or structure type is defined in,
+// or an empty string.
 //
 // Allowed game scenes: any.
-func (s *KRPC) SetGameScene(value GameScene) error {
+func (s *Type) Service() (string, error) {
 	var err error
 	var argBytes []byte
+	var vv string
 	request := &types.ProcedureCall{
-		Procedure: "set_GameScene",
+		Procedure: "Type_get_Service",
 		Service:   "KRPC",
 	}
-	argBytes, err = encode.Marshal(value)
+	argBytes, err = encode.Marshal(s)
 	if err != nil {
-		return tracerr.Wrap(err)
+		return vv, tracerr.Wrap(err)
 	}
 	request.Arguments = append(request.Arguments, &types.Argument{
 		Position: uint32(0x0),
 		Value:    argBytes,
 	})
-	_, err = s.Client.Call(request)
+	result, err := s.Client.Call(request)
 	if err != nil {
-		return tracerr.Wrap(err)
+		return vv, tracerr.Wrap(err)
 	}
-	return nil
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
 }
 
-// SetPaused - whether the game is paused.
+// ServiceStream - the service a class, enumeration or structure type is defined
+// in, or an empty string.
 //
 // Allowed game scenes: any.
-func (s *KRPC) SetPaused(value bool) error {
+func (s *Type) ServiceStream() (*krpcgo.Stream[string], error) {
 	var err error
 	var argBytes []byte
 	request := &types.ProcedureCall{
-		Procedure: "set_Paused",
+		Procedure: "Type_get_Service",
 		Service:   "KRPC",
 	}
-	argBytes, err = encode.Marshal(value)
+	argBytes, err = encode.Marshal(s)
 	if err != nil {
-		return tracerr.Wrap(err)
+		return nil, tracerr.Wrap(err)
 	}
 	request.Arguments = append(request.Arguments, &types.Argument{
 		Position: uint32(0x0),
 		Value:    argBytes,
 	})
-	_, err = s.Client.Call(request)
+	krpc := New(s.Client)
+	st, err := krpc.AddStream(request)
 	if err != nil {
-		return tracerr.Wrap(err)
+		return nil, tracerr.Wrap(err)
 	}
-	return nil
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) string {
+		var value string
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// Types - the types of the elements of a tuple, list, set or dictionary type.
+//
+// Allowed game scenes: any.
+func (s *Type) Types() ([]*Type, error) {
+	var err error
+	var argBytes []byte
+	var vv []*Type
+	request := &types.ProcedureCall{
+		Procedure: "Type_get_Types",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	for _, v := range vv {
+		if v != nil {
+			v.Client = s.Client
+		}
+	}
+	return vv, nil
+}
+
+// TypesStream - the types of the elements of a tuple, list, set or dictionary
+// type.
+//
+// Allowed game scenes: any.
+func (s *Type) TypesStream() (*krpcgo.Stream[[]*Type], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Type_get_Types",
+		Service:   "KRPC",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) []*Type {
+		var value []*Type
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
 }

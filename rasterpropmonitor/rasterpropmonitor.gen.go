@@ -52,7 +52,8 @@ type Computer struct {
 
 // NewComputer creates a new Computer.
 func NewComputer(id uint64, client *krpcgo.KRPCClient) *Computer {
-	c := &Computer{BaseClass: service.BaseClass{Client: client}}
+	c := &Computer{}
+	c.Client = client
 	c.SetID(id)
 	return c
 }
@@ -66,7 +67,8 @@ type Display struct {
 
 // NewDisplay creates a new Display.
 func NewDisplay(id uint64, client *krpcgo.KRPCClient) *Display {
-	c := &Display{BaseClass: service.BaseClass{Client: client}}
+	c := &Display{}
+	c.Client = client
 	c.SetID(id)
 	return c
 }
@@ -80,7 +82,8 @@ type ExternalCamera struct {
 
 // NewExternalCamera creates a new ExternalCamera.
 func NewExternalCamera(id uint64, client *krpcgo.KRPCClient) *ExternalCamera {
-	c := &ExternalCamera{BaseClass: service.BaseClass{Client: client}}
+	c := &ExternalCamera{}
+	c.Client = client
 	c.SetID(id)
 	return c
 }
@@ -93,7 +96,8 @@ type Monitor struct {
 
 // NewMonitor creates a new Monitor.
 func NewMonitor(id uint64, client *krpcgo.KRPCClient) *Monitor {
-	c := &Monitor{BaseClass: service.BaseClass{Client: client}}
+	c := &Monitor{}
+	c.Client = client
 	c.SetID(id)
 	return c
 }
@@ -214,6 +218,488 @@ func (s *RasterPropMonitor) Computer(part *spacecenter.Part) (*Computer, error) 
 	}
 	vv.Client = s.Client
 	return &vv, nil
+}
+
+// Computers - the computers of the parts of a vessel.
+//
+// Allowed game scenes: FLIGHT.
+func (s *RasterPropMonitor) Computers(vessel *spacecenter.Vessel) ([]*Computer, error) {
+	var err error
+	var argBytes []byte
+	var vv []*Computer
+	request := &types.ProcedureCall{
+		Procedure: "Computers",
+		Service:   "RasterPropMonitor",
+	}
+	argBytes, err = encode.Marshal(vessel)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	for _, v := range vv {
+		if v != nil {
+			v.Client = s.Client
+		}
+	}
+	return vv, nil
+}
+
+// ComputersStream - the computers of the parts of a vessel.
+//
+// Allowed game scenes: FLIGHT.
+func (s *RasterPropMonitor) ComputersStream(vessel *spacecenter.Vessel) (*krpcgo.Stream[[]*Computer], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Computers",
+		Service:   "RasterPropMonitor",
+	}
+	argBytes, err = encode.Marshal(vessel)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) []*Computer {
+		var value []*Computer
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// Display - the display of a vessel with the given name, which every page whose
+// KRPCDisplay handler names it shows.
+//
+// Allowed game scenes: FLIGHT.
+func (s *RasterPropMonitor) Display(vessel *spacecenter.Vessel, name string) (*Display, error) {
+	var err error
+	var argBytes []byte
+	var vv Display
+	request := &types.ProcedureCall{
+		Procedure: "Display",
+		Service:   "RasterPropMonitor",
+	}
+	argBytes, err = encode.Marshal(vessel)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(name)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// GlobalPersistentVariable - the value of a persistent variable of a vessel, or
+// nil if it is not set. Throws an exception if the vessel has no Raster Prop
+// Monitor computer.
+//
+// Allowed game scenes: FLIGHT.
+func (s *RasterPropMonitor) GlobalPersistentVariable(vessel *spacecenter.Vessel, name string) (float64, error) {
+	var err error
+	var argBytes []byte
+	var vv float64
+	request := &types.ProcedureCall{
+		Procedure: "GlobalPersistentVariable",
+		Service:   "RasterPropMonitor",
+	}
+	argBytes, err = encode.Marshal(vessel)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(name)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// GlobalPersistentVariableStream - the value of a persistent variable of a
+// vessel, or nil if it is not set. Throws an exception if the vessel has no
+// Raster Prop Monitor computer.
+//
+// Allowed game scenes: FLIGHT.
+func (s *RasterPropMonitor) GlobalPersistentVariableStream(vessel *spacecenter.Vessel, name string) (*krpcgo.Stream[float64], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "GlobalPersistentVariable",
+		Service:   "RasterPropMonitor",
+	}
+	argBytes, err = encode.Marshal(vessel)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(name)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) float64 {
+		var value float64
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// GlobalPersistentVariableChanged - an event that fires when <see
+// cref="M:RasterPropMonitor.GlobalPersistentVariable" /> changes. The event
+// lasts until it is removed. Throws an exception if the vessel has no Raster
+// Prop Monitor computer.
+//
+// Allowed game scenes: FLIGHT.
+func (s *RasterPropMonitor) GlobalPersistentVariableChanged(vessel *spacecenter.Vessel, name string) (uint64, error) {
+	var err error
+	var argBytes []byte
+	var vv uint64
+	request := &types.ProcedureCall{
+		Procedure: "GlobalPersistentVariableChanged",
+		Service:   "RasterPropMonitor",
+	}
+	argBytes, err = encode.Marshal(vessel)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(name)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// GlobalPersistentVariableChangedStream - an event that fires when <see
+// cref="M:RasterPropMonitor.GlobalPersistentVariable" /> changes. The event
+// lasts until it is removed. Throws an exception if the vessel has no Raster
+// Prop Monitor computer.
+//
+// Allowed game scenes: FLIGHT.
+func (s *RasterPropMonitor) GlobalPersistentVariableChangedStream(vessel *spacecenter.Vessel, name string) (*krpcgo.Stream[uint64], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "GlobalPersistentVariableChanged",
+		Service:   "RasterPropMonitor",
+	}
+	argBytes, err = encode.Marshal(vessel)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(name)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) uint64 {
+		var value uint64
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// Monitors - the monitors in the IVAs of a vessel's parts. Throws an exception
+// if the vessel is not the active vessel.
+//
+// Allowed game scenes: FLIGHT.
+func (s *RasterPropMonitor) Monitors(vessel *spacecenter.Vessel) ([]*Monitor, error) {
+	var err error
+	var argBytes []byte
+	var vv []*Monitor
+	request := &types.ProcedureCall{
+		Procedure: "Monitors",
+		Service:   "RasterPropMonitor",
+	}
+	argBytes, err = encode.Marshal(vessel)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	for _, v := range vv {
+		if v != nil {
+			v.Client = s.Client
+		}
+	}
+	return vv, nil
+}
+
+// MonitorsStream - the monitors in the IVAs of a vessel's parts. Throws an
+// exception if the vessel is not the active vessel.
+//
+// Allowed game scenes: FLIGHT.
+func (s *RasterPropMonitor) MonitorsStream(vessel *spacecenter.Vessel) (*krpcgo.Stream[[]*Monitor], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Monitors",
+		Service:   "RasterPropMonitor",
+	}
+	argBytes, err = encode.Marshal(vessel)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) []*Monitor {
+		var value []*Monitor
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// RemoveGlobalPersistentVariable - remove a persistent variable of a vessel.
+// The props that show it update. Throws an exception if the vessel has no
+// Raster Prop Monitor computer.
+//
+// Allowed game scenes: FLIGHT.
+func (s *RasterPropMonitor) RemoveGlobalPersistentVariable(vessel *spacecenter.Vessel, name string) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "RemoveGlobalPersistentVariable",
+		Service:   "RasterPropMonitor",
+	}
+	argBytes, err = encode.Marshal(vessel)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(name)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// SetGlobalPersistentVariable - set a persistent variable of a vessel. The
+// props that show it update. Throws an exception if the vessel has no Raster
+// Prop Monitor computer.
+//
+// Allowed game scenes: FLIGHT.
+func (s *RasterPropMonitor) SetGlobalPersistentVariable(vessel *spacecenter.Vessel, name string, value float64) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "SetGlobalPersistentVariable",
+		Service:   "RasterPropMonitor",
+	}
+	argBytes, err = encode.Marshal(vessel)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(name)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x2),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// Available - whether Raster Prop Monitor is installed.
+//
+// Allowed game scenes: any.
+func (s *RasterPropMonitor) Available() (bool, error) {
+	var err error
+	var vv bool
+	request := &types.ProcedureCall{
+		Procedure: "get_Available",
+		Service:   "RasterPropMonitor",
+	}
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// AvailableStream - whether Raster Prop Monitor is installed.
+//
+// Allowed game scenes: any.
+func (s *RasterPropMonitor) AvailableStream() (*krpcgo.Stream[bool], error) {
+	var err error
+	request := &types.ProcedureCall{
+		Procedure: "get_Available",
+		Service:   "RasterPropMonitor",
+	}
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) bool {
+		var value bool
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
 }
 
 // FormatVariables - text with its variables formatted as a monitor page formats
@@ -835,119 +1321,6 @@ func (s *Computer) Part() (*spacecenter.Part, error) {
 	return &vv, nil
 }
 
-// Computers - the computers of the parts of a vessel.
-//
-// Allowed game scenes: FLIGHT.
-func (s *RasterPropMonitor) Computers(vessel *spacecenter.Vessel) ([]*Computer, error) {
-	var err error
-	var argBytes []byte
-	var vv []*Computer
-	request := &types.ProcedureCall{
-		Procedure: "Computers",
-		Service:   "RasterPropMonitor",
-	}
-	argBytes, err = encode.Marshal(vessel)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	for _, v := range vv {
-		if v != nil {
-			v.Client = s.Client
-		}
-	}
-	return vv, nil
-}
-
-// ComputersStream - the computers of the parts of a vessel.
-//
-// Allowed game scenes: FLIGHT.
-func (s *RasterPropMonitor) ComputersStream(vessel *spacecenter.Vessel) (*krpcgo.Stream[[]*Computer], error) {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Computers",
-		Service:   "RasterPropMonitor",
-	}
-	argBytes, err = encode.Marshal(vessel)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	krpc := krpc.New(s.Client)
-	st, err := krpc.AddStream(request)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	rawStream := s.Client.GetStream(st)
-	stream := krpcgo.MapStream(rawStream, func(b []byte) []*Computer {
-		var value []*Computer
-		encode.Unmarshal(b, &value)
-		return value
-	})
-	stream.AddCloser(func() error {
-		return tracerr.Wrap(krpc.RemoveStream(st))
-	})
-	return stream, nil
-}
-
-// Display - the display of a vessel with the given name, which every page whose
-// KRPCDisplay handler names it shows.
-//
-// Allowed game scenes: FLIGHT.
-func (s *RasterPropMonitor) Display(vessel *spacecenter.Vessel, name string) (*Display, error) {
-	var err error
-	var argBytes []byte
-	var vv Display
-	request := &types.ProcedureCall{
-		Procedure: "Display",
-		Service:   "RasterPropMonitor",
-	}
-	argBytes, err = encode.Marshal(vessel)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(name)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	if result.IsNull {
-		return nil, nil
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	vv.Client = s.Client
-	return &vv, nil
-}
-
 // ButtonPressed - an event that fires when a monitor showing the display has a
 // button pressed. The event lasts until it is removed.
 //
@@ -1208,6 +1581,41 @@ func (s *Display) ImageStream() (*krpcgo.Stream[[]byte], error) {
 	return stream, nil
 }
 
+// SetImage - the background image of the display, drawn under the text and
+// scaled to the screen, as a PNG or JPEG image. nil for none. Throws an
+// exception if the image does not decode.
+//
+// Allowed game scenes: FLIGHT.
+func (s *Display) SetImage(value []byte) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Display_set_Image",
+		Service:   "RasterPropMonitor",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
 // Name - the name of the display, or nil for a monitor's own display.
 //
 // Allowed game scenes: FLIGHT.
@@ -1407,41 +1815,6 @@ func (s *Display) TextStream() (*krpcgo.Stream[string], error) {
 		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
-}
-
-// SetImage - the background image of the display, drawn under the text and
-// scaled to the screen, as a PNG or JPEG image. nil for none. Throws an
-// exception if the image does not decode.
-//
-// Allowed game scenes: FLIGHT.
-func (s *Display) SetImage(value []byte) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Display_set_Image",
-		Service:   "RasterPropMonitor",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
 }
 
 // SetText - the text of the display, in Raster Prop Monitor's page format. It
@@ -1684,6 +2057,42 @@ func (s *ExternalCamera) FoVStream() (*krpcgo.Stream[float32], error) {
 	return stream, nil
 }
 
+// SetFoV - the field of view that <see
+// cref="M:RasterPropMonitor.ExternalCamera.Image" /> renders at, in degrees. It
+// starts at <see cref="M:RasterPropMonitor.ExternalCamera.MaxFoV" />, as on an
+// MFD camera page, and a value set is clamped to the camera's range.
+//
+// Allowed game scenes: FLIGHT.
+func (s *ExternalCamera) SetFoV(value float32) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "ExternalCamera_set_FoV",
+		Service:   "RasterPropMonitor",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
 // MaxFoV - the largest field of view of the camera, in degrees.
 //
 // Allowed game scenes: FLIGHT.
@@ -1913,214 +2322,6 @@ func (s *ExternalCamera) Part() (*spacecenter.Part, error) {
 	}
 	vv.Client = s.Client
 	return &vv, nil
-}
-
-// SetFoV - the field of view that <see
-// cref="M:RasterPropMonitor.ExternalCamera.Image" /> renders at, in degrees. It
-// starts at <see cref="M:RasterPropMonitor.ExternalCamera.MaxFoV" />, as on an
-// MFD camera page, and a value set is clamped to the camera's range.
-//
-// Allowed game scenes: FLIGHT.
-func (s *ExternalCamera) SetFoV(value float32) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "ExternalCamera_set_FoV",
-		Service:   "RasterPropMonitor",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// GlobalPersistentVariable - the value of a persistent variable of a vessel, or
-// nil if it is not set. Throws an exception if the vessel has no Raster Prop
-// Monitor computer.
-//
-// Allowed game scenes: FLIGHT.
-func (s *RasterPropMonitor) GlobalPersistentVariable(vessel *spacecenter.Vessel, name string) (float64, error) {
-	var err error
-	var argBytes []byte
-	var vv float64
-	request := &types.ProcedureCall{
-		Procedure: "GlobalPersistentVariable",
-		Service:   "RasterPropMonitor",
-	}
-	argBytes, err = encode.Marshal(vessel)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(name)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	return vv, nil
-}
-
-// GlobalPersistentVariableStream - the value of a persistent variable of a
-// vessel, or nil if it is not set. Throws an exception if the vessel has no
-// Raster Prop Monitor computer.
-//
-// Allowed game scenes: FLIGHT.
-func (s *RasterPropMonitor) GlobalPersistentVariableStream(vessel *spacecenter.Vessel, name string) (*krpcgo.Stream[float64], error) {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "GlobalPersistentVariable",
-		Service:   "RasterPropMonitor",
-	}
-	argBytes, err = encode.Marshal(vessel)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(name)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	krpc := krpc.New(s.Client)
-	st, err := krpc.AddStream(request)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	rawStream := s.Client.GetStream(st)
-	stream := krpcgo.MapStream(rawStream, func(b []byte) float64 {
-		var value float64
-		encode.Unmarshal(b, &value)
-		return value
-	})
-	stream.AddCloser(func() error {
-		return tracerr.Wrap(krpc.RemoveStream(st))
-	})
-	return stream, nil
-}
-
-// GlobalPersistentVariableChanged - an event that fires when <see
-// cref="M:RasterPropMonitor.GlobalPersistentVariable" /> changes. The event
-// lasts until it is removed. Throws an exception if the vessel has no Raster
-// Prop Monitor computer.
-//
-// Allowed game scenes: FLIGHT.
-func (s *RasterPropMonitor) GlobalPersistentVariableChanged(vessel *spacecenter.Vessel, name string) (uint64, error) {
-	var err error
-	var argBytes []byte
-	var vv uint64
-	request := &types.ProcedureCall{
-		Procedure: "GlobalPersistentVariableChanged",
-		Service:   "RasterPropMonitor",
-	}
-	argBytes, err = encode.Marshal(vessel)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(name)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	return vv, nil
-}
-
-// GlobalPersistentVariableChangedStream - an event that fires when <see
-// cref="M:RasterPropMonitor.GlobalPersistentVariable" /> changes. The event
-// lasts until it is removed. Throws an exception if the vessel has no Raster
-// Prop Monitor computer.
-//
-// Allowed game scenes: FLIGHT.
-func (s *RasterPropMonitor) GlobalPersistentVariableChangedStream(vessel *spacecenter.Vessel, name string) (*krpcgo.Stream[uint64], error) {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "GlobalPersistentVariableChanged",
-		Service:   "RasterPropMonitor",
-	}
-	argBytes, err = encode.Marshal(vessel)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(name)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	krpc := krpc.New(s.Client)
-	st, err := krpc.AddStream(request)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	rawStream := s.Client.GetStream(st)
-	stream := krpcgo.MapStream(rawStream, func(b []byte) uint64 {
-		var value uint64
-		encode.Unmarshal(b, &value)
-		return value
-	})
-	stream.AddCloser(func() error {
-		return tracerr.Wrap(krpc.RemoveStream(st))
-	})
-	return stream, nil
 }
 
 // CaptureButton - take a page button from Raster Prop Monitor. A press of the
@@ -2526,6 +2727,42 @@ func (s *Monitor) ActivePageStream() (*krpcgo.Stream[string], error) {
 		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
+}
+
+// SetActivePage - returns the name of the page the monitor shows, and sets it
+// as a press of the page's button does. Raster Prop Monitor can refuse the
+// switch, or redirect it to another page, as the prop's configuration sets.
+// Throws an exception if the monitor has no page with the name.
+//
+// Allowed game scenes: FLIGHT.
+func (s *Monitor) SetActivePage(value string) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Monitor_set_ActivePage",
+		Service:   "RasterPropMonitor",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
 }
 
 // Buttons - the names of the monitor's buttons, e.g. button_UP. A button's
@@ -3452,239 +3689,6 @@ func (s *Monitor) VariablesStream() (*krpcgo.Stream[[]string], error) {
 	rawStream := s.Client.GetStream(st)
 	stream := krpcgo.MapStream(rawStream, func(b []byte) []string {
 		var value []string
-		encode.Unmarshal(b, &value)
-		return value
-	})
-	stream.AddCloser(func() error {
-		return tracerr.Wrap(krpc.RemoveStream(st))
-	})
-	return stream, nil
-}
-
-// SetActivePage - returns the name of the page the monitor shows, and sets it
-// as a press of the page's button does. Raster Prop Monitor can refuse the
-// switch, or redirect it to another page, as the prop's configuration sets.
-// Throws an exception if the monitor has no page with the name.
-//
-// Allowed game scenes: FLIGHT.
-func (s *Monitor) SetActivePage(value string) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Monitor_set_ActivePage",
-		Service:   "RasterPropMonitor",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// Monitors - the monitors in the IVAs of a vessel's parts. Throws an exception
-// if the vessel is not the active vessel.
-//
-// Allowed game scenes: FLIGHT.
-func (s *RasterPropMonitor) Monitors(vessel *spacecenter.Vessel) ([]*Monitor, error) {
-	var err error
-	var argBytes []byte
-	var vv []*Monitor
-	request := &types.ProcedureCall{
-		Procedure: "Monitors",
-		Service:   "RasterPropMonitor",
-	}
-	argBytes, err = encode.Marshal(vessel)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	for _, v := range vv {
-		if v != nil {
-			v.Client = s.Client
-		}
-	}
-	return vv, nil
-}
-
-// MonitorsStream - the monitors in the IVAs of a vessel's parts. Throws an
-// exception if the vessel is not the active vessel.
-//
-// Allowed game scenes: FLIGHT.
-func (s *RasterPropMonitor) MonitorsStream(vessel *spacecenter.Vessel) (*krpcgo.Stream[[]*Monitor], error) {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Monitors",
-		Service:   "RasterPropMonitor",
-	}
-	argBytes, err = encode.Marshal(vessel)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	krpc := krpc.New(s.Client)
-	st, err := krpc.AddStream(request)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	rawStream := s.Client.GetStream(st)
-	stream := krpcgo.MapStream(rawStream, func(b []byte) []*Monitor {
-		var value []*Monitor
-		encode.Unmarshal(b, &value)
-		return value
-	})
-	stream.AddCloser(func() error {
-		return tracerr.Wrap(krpc.RemoveStream(st))
-	})
-	return stream, nil
-}
-
-// RemoveGlobalPersistentVariable - remove a persistent variable of a vessel.
-// The props that show it update. Throws an exception if the vessel has no
-// Raster Prop Monitor computer.
-//
-// Allowed game scenes: FLIGHT.
-func (s *RasterPropMonitor) RemoveGlobalPersistentVariable(vessel *spacecenter.Vessel, name string) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "RemoveGlobalPersistentVariable",
-		Service:   "RasterPropMonitor",
-	}
-	argBytes, err = encode.Marshal(vessel)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(name)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetGlobalPersistentVariable - set a persistent variable of a vessel. The
-// props that show it update. Throws an exception if the vessel has no Raster
-// Prop Monitor computer.
-//
-// Allowed game scenes: FLIGHT.
-func (s *RasterPropMonitor) SetGlobalPersistentVariable(vessel *spacecenter.Vessel, name string, value float64) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "SetGlobalPersistentVariable",
-		Service:   "RasterPropMonitor",
-	}
-	argBytes, err = encode.Marshal(vessel)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(name)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x2),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// Available - whether Raster Prop Monitor is installed.
-//
-// Allowed game scenes: any.
-func (s *RasterPropMonitor) Available() (bool, error) {
-	var err error
-	var vv bool
-	request := &types.ProcedureCall{
-		Procedure: "get_Available",
-		Service:   "RasterPropMonitor",
-	}
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	return vv, nil
-}
-
-// AvailableStream - whether Raster Prop Monitor is installed.
-//
-// Allowed game scenes: any.
-func (s *RasterPropMonitor) AvailableStream() (*krpcgo.Stream[bool], error) {
-	var err error
-	request := &types.ProcedureCall{
-		Procedure: "get_Available",
-		Service:   "RasterPropMonitor",
-	}
-	krpc := krpc.New(s.Client)
-	st, err := krpc.AddStream(request)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	rawStream := s.Client.GetStream(st)
-	stream := krpcgo.MapStream(rawStream, func(b []byte) bool {
-		var value bool
 		encode.Unmarshal(b, &value)
 		return value
 	})

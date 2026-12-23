@@ -9,7 +9,6 @@ import (
 	krpcgo "github.com/atburke/krpc-go"
 	krpc "github.com/atburke/krpc-go/krpc"
 	encode "github.com/atburke/krpc-go/lib/encode"
-	service "github.com/atburke/krpc-go/lib/service"
 	spacecenter "github.com/atburke/krpc-go/spacecenter"
 	stdlib "github.com/atburke/krpc-go/stdlib"
 	types "github.com/atburke/krpc-go/types"
@@ -21,12 +20,13 @@ import (
 // Camera - a camera from Docking Camera (KURS), on an onboard camera part or a
 // docking port.
 type Camera struct {
-	service.BaseClass
+	spacecenter.Module
 }
 
 // NewCamera creates a new Camera.
 func NewCamera(id uint64, client *krpcgo.KRPCClient) *Camera {
-	c := &Camera{BaseClass: service.BaseClass{Client: client}}
+	c := &Camera{}
+	c.Client = client
 	c.SetID(id)
 	return c
 }
@@ -55,139 +55,6 @@ func (s *DockingCamera) Camera(part *spacecenter.Part) (*Camera, error) {
 		Service:   "DockingCamera",
 	}
 	argBytes, err = encode.Marshal(part)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	if result.IsNull {
-		return nil, nil
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	vv.Client = s.Client
-	return &vv, nil
-}
-
-// Image - the image from the camera, 256 by 256 pixels. Throws an exception if
-// the camera is off or not started.
-//
-// Allowed game scenes: any.
-func (s *Camera) Image(format stdlib.ImageFormat, quality int32) ([]byte, error) {
-	var err error
-	var argBytes []byte
-	var vv []byte
-	request := &types.ProcedureCall{
-		Procedure: "Camera_Image",
-		Service:   "DockingCamera",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(format)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(quality)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x2),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	return vv, nil
-}
-
-// ImageStream - the image from the camera, 256 by 256 pixels. Throws an
-// exception if the camera is off or not started.
-//
-// Allowed game scenes: any.
-func (s *Camera) ImageStream(format stdlib.ImageFormat, quality int32) (*krpcgo.Stream[[]byte], error) {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Camera_Image",
-		Service:   "DockingCamera",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(format)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(quality)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x2),
-		Value:    argBytes,
-	})
-	krpc := krpc.New(s.Client)
-	st, err := krpc.AddStream(request)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	rawStream := s.Client.GetStream(st)
-	stream := krpcgo.MapStream(rawStream, func(b []byte) []byte {
-		var value []byte
-		encode.Unmarshal(b, &value)
-		return value
-	})
-	stream.AddCloser(func() error {
-		return tracerr.Wrap(krpc.RemoveStream(st))
-	})
-	return stream, nil
-}
-
-// Part - get the part containing this camera.
-//
-// Allowed game scenes: any.
-func (s *Camera) Part() (*spacecenter.Part, error) {
-	var err error
-	var argBytes []byte
-	var vv spacecenter.Part
-	request := &types.ProcedureCall{
-		Procedure: "Camera_get_Part",
-		Service:   "DockingCamera",
-	}
-	argBytes, err = encode.Marshal(s)
 	if err != nil {
 		return &vv, tracerr.Wrap(err)
 	}
@@ -255,4 +122,466 @@ func (s *DockingCamera) AvailableStream() (*krpcgo.Stream[bool], error) {
 		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
+}
+
+// Image - the image from the camera, 256 by 256 pixels. Throws an exception if
+// the camera is off or not started.
+//
+// Allowed game scenes: FLIGHT.
+func (s *Camera) Image(format stdlib.ImageFormat, quality int32) ([]byte, error) {
+	var err error
+	var argBytes []byte
+	var vv []byte
+	request := &types.ProcedureCall{
+		Procedure: "Camera_Image",
+		Service:   "DockingCamera",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(format)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(quality)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x2),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// ImageStream - the image from the camera, 256 by 256 pixels. Throws an
+// exception if the camera is off or not started.
+//
+// Allowed game scenes: FLIGHT.
+func (s *Camera) ImageStream(format stdlib.ImageFormat, quality int32) (*krpcgo.Stream[[]byte], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Camera_Image",
+		Service:   "DockingCamera",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(format)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(quality)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x2),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) []byte {
+		var value []byte
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// ActionList - a list of all the actions of the module. These are the parts
+// actions that can be assigned to action groups in the in-game editor.
+//
+// Allowed game scenes: any.
+func (s *Camera) ActionList() ([]*spacecenter.PartAction, error) {
+	var err error
+	var argBytes []byte
+	var vv []*spacecenter.PartAction
+	request := &types.ProcedureCall{
+		Procedure: "Camera_get_ActionList",
+		Service:   "DockingCamera",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	for _, v := range vv {
+		if v != nil {
+			v.Client = s.Client
+		}
+	}
+	return vv, nil
+}
+
+// ActionListStream - a list of all the actions of the module. These are the
+// parts actions that can be assigned to action groups in the in-game editor.
+//
+// Allowed game scenes: any.
+func (s *Camera) ActionListStream() (*krpcgo.Stream[[]*spacecenter.PartAction], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Camera_get_ActionList",
+		Service:   "DockingCamera",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) []*spacecenter.PartAction {
+		var value []*spacecenter.PartAction
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// Config - the static configuration of the module, as found in the part's <a
+// href="https://wiki.kerbalspaceprogram.com/wiki/CFG_File_Documentation#MODULES">cfg
+// file</a>. This provides access to data that is not exposed as a field, such
+// as the resources produced by a generator. Returns nil if the module's
+// configuration node cannot be found.
+//
+// Allowed game scenes: any.
+func (s *Camera) Config() (*spacecenter.ConfigNode, error) {
+	var err error
+	var argBytes []byte
+	var vv spacecenter.ConfigNode
+	request := &types.ProcedureCall{
+		Procedure: "Camera_get_Config",
+		Service:   "DockingCamera",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// EventList - a list of all the events of the module, including those not
+// currently visible or active. Events are the clickable buttons visible in the
+// right-click menu of the part. Filter by <see
+// cref="M:SpaceCenter.PartEvent.Visible" /> and <see
+// cref="M:SpaceCenter.PartEvent.Active" /> to get just the ones shown in the
+// menu.
+//
+// Allowed game scenes: any.
+func (s *Camera) EventList() ([]*spacecenter.PartEvent, error) {
+	var err error
+	var argBytes []byte
+	var vv []*spacecenter.PartEvent
+	request := &types.ProcedureCall{
+		Procedure: "Camera_get_EventList",
+		Service:   "DockingCamera",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	for _, v := range vv {
+		if v != nil {
+			v.Client = s.Client
+		}
+	}
+	return vv, nil
+}
+
+// EventListStream - a list of all the events of the module, including those not
+// currently visible or active. Events are the clickable buttons visible in the
+// right-click menu of the part. Filter by <see
+// cref="M:SpaceCenter.PartEvent.Visible" /> and <see
+// cref="M:SpaceCenter.PartEvent.Active" /> to get just the ones shown in the
+// menu.
+//
+// Allowed game scenes: any.
+func (s *Camera) EventListStream() (*krpcgo.Stream[[]*spacecenter.PartEvent], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Camera_get_EventList",
+		Service:   "DockingCamera",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) []*spacecenter.PartEvent {
+		var value []*spacecenter.PartEvent
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// FieldList - a list of all the fields of the module, including those not
+// visible in the right-click menu of the part. Filter by <see
+// cref="M:SpaceCenter.PartField.Visible" /> to get just the visible ones.
+//
+// Allowed game scenes: any.
+func (s *Camera) FieldList() ([]*spacecenter.PartField, error) {
+	var err error
+	var argBytes []byte
+	var vv []*spacecenter.PartField
+	request := &types.ProcedureCall{
+		Procedure: "Camera_get_FieldList",
+		Service:   "DockingCamera",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	for _, v := range vv {
+		if v != nil {
+			v.Client = s.Client
+		}
+	}
+	return vv, nil
+}
+
+// FieldListStream - a list of all the fields of the module, including those not
+// visible in the right-click menu of the part. Filter by <see
+// cref="M:SpaceCenter.PartField.Visible" /> to get just the visible ones.
+//
+// Allowed game scenes: any.
+func (s *Camera) FieldListStream() (*krpcgo.Stream[[]*spacecenter.PartField], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Camera_get_FieldList",
+		Service:   "DockingCamera",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) []*spacecenter.PartField {
+		var value []*spacecenter.PartField
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// Name - name of the PartModule. For example, "ModuleEngines".
+//
+// Allowed game scenes: any.
+func (s *Camera) Name() (string, error) {
+	var err error
+	var argBytes []byte
+	var vv string
+	request := &types.ProcedureCall{
+		Procedure: "Camera_get_Name",
+		Service:   "DockingCamera",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// NameStream - name of the PartModule. For example, "ModuleEngines".
+//
+// Allowed game scenes: any.
+func (s *Camera) NameStream() (*krpcgo.Stream[string], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Camera_get_Name",
+		Service:   "DockingCamera",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) string {
+		var value string
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// Part - the part that contains this module.
+//
+// Allowed game scenes: any.
+func (s *Camera) Part() (*spacecenter.Part, error) {
+	var err error
+	var argBytes []byte
+	var vv spacecenter.Part
+	request := &types.ProcedureCall{
+		Procedure: "Camera_get_Part",
+		Service:   "DockingCamera",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
 }

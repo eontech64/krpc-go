@@ -37,7 +37,7 @@ func GenerateService(f *jen.File, service *types.Service) error {
 		}
 	}
 	for _, class := range service.Classes {
-		if err := GenerateClass(f, class); err != nil {
+		if err := GenerateClass(f, service.Name, class); err != nil {
 			return tracerr.Wrap(err)
 		}
 	}

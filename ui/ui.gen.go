@@ -190,12 +190,13 @@ func (v *TextAnchor) SetValue(val int32) {
 // Button - a button that the user can click. Added to a <see cref="T:UI.Canvas"
 // /> or a <see cref="T:UI.Panel" />.
 type Button struct {
-	service.BaseClass
+	Control
 }
 
 // NewButton creates a new Button.
 func NewButton(id uint64, client *krpcgo.KRPCClient) *Button {
-	c := &Button{BaseClass: service.BaseClass{Client: client}}
+	c := &Button{}
+	c.Client = client
 	c.SetID(id)
 	return c
 }
@@ -203,12 +204,41 @@ func NewButton(id uint64, client *krpcgo.KRPCClient) *Button {
 // Canvas - a canvas for user interface elements. See <see
 // cref="M:UI.StockCanvas" /> and <see cref="M:UI.AddCanvas" />.
 type Canvas struct {
-	service.BaseClass
+	Container
 }
 
 // NewCanvas creates a new Canvas.
 func NewCanvas(id uint64, client *krpcgo.KRPCClient) *Canvas {
-	c := &Canvas{BaseClass: service.BaseClass{Client: client}}
+	c := &Canvas{}
+	c.Client = client
+	c.SetID(id)
+	return c
+}
+
+// Container - the base class of canvases and panels, which other objects can be
+// added to.
+type Container struct {
+	Object
+}
+
+// NewContainer creates a new Container.
+func NewContainer(id uint64, client *krpcgo.KRPCClient) *Container {
+	c := &Container{}
+	c.Client = client
+	c.SetID(id)
+	return c
+}
+
+// Control - the base class of buttons, input fields, dropdowns, sliders and
+// toggles.
+type Control struct {
+	Object
+}
+
+// NewControl creates a new Control.
+func NewControl(id uint64, client *krpcgo.KRPCClient) *Control {
+	c := &Control{}
+	c.Client = client
 	c.SetID(id)
 	return c
 }
@@ -217,12 +247,13 @@ func NewCanvas(id uint64, client *krpcgo.KRPCClient) *Canvas {
 // when it is clicked. Added to a <see cref="T:UI.Canvas" /> or a <see
 // cref="T:UI.Panel" />.
 type Dropdown struct {
-	service.BaseClass
+	InputControl
 }
 
 // NewDropdown creates a new Dropdown.
 func NewDropdown(id uint64, client *krpcgo.KRPCClient) *Dropdown {
-	c := &Dropdown{BaseClass: service.BaseClass{Client: client}}
+	c := &Dropdown{}
+	c.Client = client
 	c.SetID(id)
 	return c
 }
@@ -230,12 +261,27 @@ func NewDropdown(id uint64, client *krpcgo.KRPCClient) *Dropdown {
 // Image - a picture, or a plain colored rectangle. Added to a <see
 // cref="T:UI.Canvas" /> or a <see cref="T:UI.Panel" />.
 type Image struct {
-	service.BaseClass
+	Object
 }
 
 // NewImage creates a new Image.
 func NewImage(id uint64, client *krpcgo.KRPCClient) *Image {
-	c := &Image{BaseClass: service.BaseClass{Client: client}}
+	c := &Image{}
+	c.Client = client
+	c.SetID(id)
+	return c
+}
+
+// InputControl - the base class of dropdowns, input fields, sliders and
+// toggles, which hold a value the user can change.
+type InputControl struct {
+	Control
+}
+
+// NewInputControl creates a new InputControl.
+func NewInputControl(id uint64, client *krpcgo.KRPCClient) *InputControl {
+	c := &InputControl{}
+	c.Client = client
 	c.SetID(id)
 	return c
 }
@@ -243,12 +289,13 @@ func NewImage(id uint64, client *krpcgo.KRPCClient) *Image {
 // InputField - an input field. Added to a <see cref="T:UI.Canvas" /> or a <see
 // cref="T:UI.Panel" />.
 type InputField struct {
-	service.BaseClass
+	InputControl
 }
 
 // NewInputField creates a new InputField.
 func NewInputField(id uint64, client *krpcgo.KRPCClient) *InputField {
-	c := &InputField{BaseClass: service.BaseClass{Client: client}}
+	c := &InputField{}
+	c.Client = client
 	c.SetID(id)
 	return c
 }
@@ -264,7 +311,8 @@ type Layout struct {
 
 // NewLayout creates a new Layout.
 func NewLayout(id uint64, client *krpcgo.KRPCClient) *Layout {
-	c := &Layout{BaseClass: service.BaseClass{Client: client}}
+	c := &Layout{}
+	c.Client = client
 	c.SetID(id)
 	return c
 }
@@ -277,7 +325,22 @@ type LayoutElement struct {
 
 // NewLayoutElement creates a new LayoutElement.
 func NewLayoutElement(id uint64, client *krpcgo.KRPCClient) *LayoutElement {
-	c := &LayoutElement{BaseClass: service.BaseClass{Client: client}}
+	c := &LayoutElement{}
+	c.Client = client
+	c.SetID(id)
+	return c
+}
+
+// Object - the base class of canvases, panels, controls, text, images, scroll
+// views and toggle groups.
+type Object struct {
+	service.BaseClass
+}
+
+// NewObject creates a new Object.
+func NewObject(id uint64, client *krpcgo.KRPCClient) *Object {
+	c := &Object{}
+	c.Client = client
 	c.SetID(id)
 	return c
 }
@@ -285,12 +348,13 @@ func NewLayoutElement(id uint64, client *krpcgo.KRPCClient) *LayoutElement {
 // Panel - a container for user interface elements. Added to a <see
 // cref="T:UI.Canvas" /> or another panel.
 type Panel struct {
-	service.BaseClass
+	Container
 }
 
 // NewPanel creates a new Panel.
 func NewPanel(id uint64, client *krpcgo.KRPCClient) *Panel {
-	c := &Panel{BaseClass: service.BaseClass{Client: client}}
+	c := &Panel{}
+	c.Client = client
 	c.SetID(id)
 	return c
 }
@@ -304,7 +368,8 @@ type RectTransform struct {
 
 // NewRectTransform creates a new RectTransform.
 func NewRectTransform(id uint64, client *krpcgo.KRPCClient) *RectTransform {
-	c := &RectTransform{BaseClass: service.BaseClass{Client: client}}
+	c := &RectTransform{}
+	c.Client = client
 	c.SetID(id)
 	return c
 }
@@ -313,12 +378,13 @@ func NewRectTransform(id uint64, client *krpcgo.KRPCClient) *RectTransform {
 // it, with scroll bars to move around it. Added to a <see cref="T:UI.Canvas" />
 // or a <see cref="T:UI.Panel" />.
 type ScrollView struct {
-	service.BaseClass
+	Object
 }
 
 // NewScrollView creates a new ScrollView.
 func NewScrollView(id uint64, client *krpcgo.KRPCClient) *ScrollView {
-	c := &ScrollView{BaseClass: service.BaseClass{Client: client}}
+	c := &ScrollView{}
+	c.Client = client
 	c.SetID(id)
 	return c
 }
@@ -331,7 +397,8 @@ type SizeFitter struct {
 
 // NewSizeFitter creates a new SizeFitter.
 func NewSizeFitter(id uint64, client *krpcgo.KRPCClient) *SizeFitter {
-	c := &SizeFitter{BaseClass: service.BaseClass{Client: client}}
+	c := &SizeFitter{}
+	c.Client = client
 	c.SetID(id)
 	return c
 }
@@ -339,12 +406,13 @@ func NewSizeFitter(id uint64, client *krpcgo.KRPCClient) *SizeFitter {
 // Slider - a control for choosing a number by dragging a handle along a track.
 // Added to a <see cref="T:UI.Canvas" /> or a <see cref="T:UI.Panel" />.
 type Slider struct {
-	service.BaseClass
+	InputControl
 }
 
 // NewSlider creates a new Slider.
 func NewSlider(id uint64, client *krpcgo.KRPCClient) *Slider {
-	c := &Slider{BaseClass: service.BaseClass{Client: client}}
+	c := &Slider{}
+	c.Client = client
 	c.SetID(id)
 	return c
 }
@@ -352,12 +420,13 @@ func NewSlider(id uint64, client *krpcgo.KRPCClient) *Slider {
 // Text - a text label. Added to a <see cref="T:UI.Canvas" /> or a <see
 // cref="T:UI.Panel" />.
 type Text struct {
-	service.BaseClass
+	Object
 }
 
 // NewText creates a new Text.
 func NewText(id uint64, client *krpcgo.KRPCClient) *Text {
-	c := &Text{BaseClass: service.BaseClass{Client: client}}
+	c := &Text{}
+	c.Client = client
 	c.SetID(id)
 	return c
 }
@@ -365,12 +434,13 @@ func NewText(id uint64, client *krpcgo.KRPCClient) *Text {
 // Toggle - a control that is either checked or not. Added to a <see
 // cref="T:UI.Canvas" /> or a <see cref="T:UI.Panel" />.
 type Toggle struct {
-	service.BaseClass
+	InputControl
 }
 
 // NewToggle creates a new Toggle.
 func NewToggle(id uint64, client *krpcgo.KRPCClient) *Toggle {
-	c := &Toggle{BaseClass: service.BaseClass{Client: client}}
+	c := &Toggle{}
+	c.Client = client
 	c.SetID(id)
 	return c
 }
@@ -380,12 +450,13 @@ func NewToggle(id uint64, client *krpcgo.KRPCClient) *Toggle {
 // buttons. Added to a <see cref="T:UI.Canvas" /> or a <see cref="T:UI.Panel"
 // />.
 type ToggleGroup struct {
-	service.BaseClass
+	Object
 }
 
 // NewToggleGroup creates a new ToggleGroup.
 func NewToggleGroup(id uint64, client *krpcgo.KRPCClient) *ToggleGroup {
-	c := &ToggleGroup{BaseClass: service.BaseClass{Client: client}}
+	c := &ToggleGroup{}
+	c.Client = client
 	c.SetID(id)
 	return c
 }
@@ -409,6 +480,56 @@ func (s *UI) AddCanvas() (*Canvas, error) {
 	var vv Canvas
 	request := &types.ProcedureCall{
 		Procedure: "AddCanvas",
+		Service:   "UI",
+	}
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// Clear - remove all user interface elements.
+//
+// Allowed game scenes: any.
+func (s *UI) Clear(clientOnly bool) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Clear",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(clientOnly)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// StockCanvas - the stock UI canvas.
+//
+// Allowed game scenes: any.
+func (s *UI) StockCanvas() (*Canvas, error) {
+	var err error
+	var vv Canvas
+	request := &types.ProcedureCall{
+		Procedure: "get_StockCanvas",
 		Service:   "UI",
 	}
 	result, err := s.Client.Call(request)
@@ -516,6 +637,39 @@ func (s *Button) ClickedStream() (*krpcgo.Stream[bool], error) {
 	return stream, nil
 }
 
+// SetClicked - whether the button has been clicked.
+//
+// Allowed game scenes: any.
+func (s *Button) SetClicked(value bool) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Button_set_Clicked",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
 // Interactable - whether the control responds to the user.
 //
 // Allowed game scenes: any.
@@ -579,6 +733,39 @@ func (s *Button) InteractableStream() (*krpcgo.Stream[bool], error) {
 		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
+}
+
+// SetInteractable - whether the control responds to the user.
+//
+// Allowed game scenes: any.
+func (s *Button) SetInteractable(value bool) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Button_set_Interactable",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
 }
 
 // LayoutElement - how much space the UI object asks a layout for.
@@ -815,6 +1002,40 @@ func (s *Button) TooltipStream() (*krpcgo.Stream[string], error) {
 	return stream, nil
 }
 
+// SetTooltip - a short piece of text shown beside the pointer while it rests on
+// the control. Empty, the default, shows nothing.
+//
+// Allowed game scenes: any.
+func (s *Button) SetTooltip(value string) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Button_set_Tooltip",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
 // Visible - whether the UI object is visible.
 //
 // Allowed game scenes: any.
@@ -878,106 +1099,6 @@ func (s *Button) VisibleStream() (*krpcgo.Stream[bool], error) {
 		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
-}
-
-// SetClicked - whether the button has been clicked.
-//
-// Allowed game scenes: any.
-func (s *Button) SetClicked(value bool) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Button_set_Clicked",
-		Service:   "UI",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetInteractable - whether the control responds to the user.
-//
-// Allowed game scenes: any.
-func (s *Button) SetInteractable(value bool) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Button_set_Interactable",
-		Service:   "UI",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetTooltip - a short piece of text shown beside the pointer while it rests on
-// the control. Empty, the default, shows nothing.
-//
-// Allowed game scenes: any.
-func (s *Button) SetTooltip(value string) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Button_set_Tooltip",
-		Service:   "UI",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
 }
 
 // SetVisible - whether the UI object is visible.
@@ -1189,7 +1310,7 @@ func (s *Canvas) AddInputField(visible bool) (*InputField, error) {
 	return &vv, nil
 }
 
-// AddPanel - create a panel within this object.
+// AddPanel - add a panel to this object.
 //
 // Allowed game scenes: any.
 func (s *Canvas) AddPanel(visible bool) (*Panel, error) {
@@ -1649,22 +1770,1023 @@ func (s *Canvas) SetVisible(value bool) error {
 	return nil
 }
 
-// Clear - remove all user interface elements.
+// AddButton - add a button to this object.
 //
 // Allowed game scenes: any.
-func (s *UI) Clear(clientOnly bool) error {
+func (s *Container) AddButton(content string, visible bool) (*Button, error) {
+	var err error
+	var argBytes []byte
+	var vv Button
+	request := &types.ProcedureCall{
+		Procedure: "Container_AddButton",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(content)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(visible)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x2),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// AddDropdown - add a dropdown to this object.
+//
+// Allowed game scenes: any.
+func (s *Container) AddDropdown(visible bool) (*Dropdown, error) {
+	var err error
+	var argBytes []byte
+	var vv Dropdown
+	request := &types.ProcedureCall{
+		Procedure: "Container_AddDropdown",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(visible)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// AddImage - add an image to this object.
+//
+// Allowed game scenes: any.
+func (s *Container) AddImage(visible bool) (*Image, error) {
+	var err error
+	var argBytes []byte
+	var vv Image
+	request := &types.ProcedureCall{
+		Procedure: "Container_AddImage",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(visible)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// AddInputField - add an input field to this object.
+//
+// Allowed game scenes: any.
+func (s *Container) AddInputField(visible bool) (*InputField, error) {
+	var err error
+	var argBytes []byte
+	var vv InputField
+	request := &types.ProcedureCall{
+		Procedure: "Container_AddInputField",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(visible)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// AddPanel - add a panel to this object.
+//
+// Allowed game scenes: any.
+func (s *Container) AddPanel(visible bool) (*Panel, error) {
+	var err error
+	var argBytes []byte
+	var vv Panel
+	request := &types.ProcedureCall{
+		Procedure: "Container_AddPanel",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(visible)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// AddScrollView - add a scroll view to this object.
+//
+// Allowed game scenes: any.
+func (s *Container) AddScrollView(visible bool) (*ScrollView, error) {
+	var err error
+	var argBytes []byte
+	var vv ScrollView
+	request := &types.ProcedureCall{
+		Procedure: "Container_AddScrollView",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(visible)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// AddSlider - add a slider to this object.
+//
+// Allowed game scenes: any.
+func (s *Container) AddSlider(vertical bool, visible bool) (*Slider, error) {
+	var err error
+	var argBytes []byte
+	var vv Slider
+	request := &types.ProcedureCall{
+		Procedure: "Container_AddSlider",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(vertical)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(visible)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x2),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// AddText - add text to this object.
+//
+// Allowed game scenes: any.
+func (s *Container) AddText(content string, visible bool) (*Text, error) {
+	var err error
+	var argBytes []byte
+	var vv Text
+	request := &types.ProcedureCall{
+		Procedure: "Container_AddText",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(content)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(visible)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x2),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// AddToggle - add a toggle to this object.
+//
+// Allowed game scenes: any.
+func (s *Container) AddToggle(content string, visible bool) (*Toggle, error) {
+	var err error
+	var argBytes []byte
+	var vv Toggle
+	request := &types.ProcedureCall{
+		Procedure: "Container_AddToggle",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(content)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(visible)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x2),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// AddToggleGroup - add a toggle group to this object, to make a set of toggles
+// into radio buttons.
+//
+// Allowed game scenes: any.
+func (s *Container) AddToggleGroup() (*ToggleGroup, error) {
+	var err error
+	var argBytes []byte
+	var vv ToggleGroup
+	request := &types.ProcedureCall{
+		Procedure: "Container_AddToggleGroup",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// Remove - remove the UI object.
+//
+// Allowed game scenes: any.
+func (s *Container) Remove() error {
 	var err error
 	var argBytes []byte
 	request := &types.ProcedureCall{
-		Procedure: "Clear",
+		Procedure: "Container_Remove",
 		Service:   "UI",
 	}
-	argBytes, err = encode.Marshal(clientOnly)
+	argBytes, err = encode.Marshal(s)
 	if err != nil {
 		return tracerr.Wrap(err)
 	}
 	request.Arguments = append(request.Arguments, &types.Argument{
 		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// LayoutElement - how much space the UI object asks a layout for.
+//
+// Allowed game scenes: any.
+func (s *Container) LayoutElement() (*LayoutElement, error) {
+	var err error
+	var argBytes []byte
+	var vv LayoutElement
+	request := &types.ProcedureCall{
+		Procedure: "Container_get_LayoutElement",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// RectTransform - the rect transform for the UI object.
+//
+// Allowed game scenes: any.
+func (s *Container) RectTransform() (*RectTransform, error) {
+	var err error
+	var argBytes []byte
+	var vv RectTransform
+	request := &types.ProcedureCall{
+		Procedure: "Container_get_RectTransform",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// Visible - whether the UI object is visible.
+//
+// Allowed game scenes: any.
+func (s *Container) Visible() (bool, error) {
+	var err error
+	var argBytes []byte
+	var vv bool
+	request := &types.ProcedureCall{
+		Procedure: "Container_get_Visible",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// VisibleStream - whether the UI object is visible.
+//
+// Allowed game scenes: any.
+func (s *Container) VisibleStream() (*krpcgo.Stream[bool], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Container_get_Visible",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) bool {
+		var value bool
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// SetVisible - whether the UI object is visible.
+//
+// Allowed game scenes: any.
+func (s *Container) SetVisible(value bool) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Container_set_Visible",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// Remove - remove the UI object.
+//
+// Allowed game scenes: any.
+func (s *Control) Remove() error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Control_Remove",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// Interactable - whether the control responds to the user.
+//
+// Allowed game scenes: any.
+func (s *Control) Interactable() (bool, error) {
+	var err error
+	var argBytes []byte
+	var vv bool
+	request := &types.ProcedureCall{
+		Procedure: "Control_get_Interactable",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// InteractableStream - whether the control responds to the user.
+//
+// Allowed game scenes: any.
+func (s *Control) InteractableStream() (*krpcgo.Stream[bool], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Control_get_Interactable",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) bool {
+		var value bool
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// SetInteractable - whether the control responds to the user.
+//
+// Allowed game scenes: any.
+func (s *Control) SetInteractable(value bool) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Control_set_Interactable",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// LayoutElement - how much space the UI object asks a layout for.
+//
+// Allowed game scenes: any.
+func (s *Control) LayoutElement() (*LayoutElement, error) {
+	var err error
+	var argBytes []byte
+	var vv LayoutElement
+	request := &types.ProcedureCall{
+		Procedure: "Control_get_LayoutElement",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// RectTransform - the rect transform for the UI object.
+//
+// Allowed game scenes: any.
+func (s *Control) RectTransform() (*RectTransform, error) {
+	var err error
+	var argBytes []byte
+	var vv RectTransform
+	request := &types.ProcedureCall{
+		Procedure: "Control_get_RectTransform",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// Tooltip - a short piece of text shown beside the pointer while it rests on
+// the control. Empty, the default, shows nothing.
+//
+// Allowed game scenes: any.
+func (s *Control) Tooltip() (string, error) {
+	var err error
+	var argBytes []byte
+	var vv string
+	request := &types.ProcedureCall{
+		Procedure: "Control_get_Tooltip",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// TooltipStream - a short piece of text shown beside the pointer while it rests
+// on the control. Empty, the default, shows nothing.
+//
+// Allowed game scenes: any.
+func (s *Control) TooltipStream() (*krpcgo.Stream[string], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Control_get_Tooltip",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) string {
+		var value string
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// SetTooltip - a short piece of text shown beside the pointer while it rests on
+// the control. Empty, the default, shows nothing.
+//
+// Allowed game scenes: any.
+func (s *Control) SetTooltip(value string) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Control_set_Tooltip",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// Visible - whether the UI object is visible.
+//
+// Allowed game scenes: any.
+func (s *Control) Visible() (bool, error) {
+	var err error
+	var argBytes []byte
+	var vv bool
+	request := &types.ProcedureCall{
+		Procedure: "Control_get_Visible",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// VisibleStream - whether the UI object is visible.
+//
+// Allowed game scenes: any.
+func (s *Control) VisibleStream() (*krpcgo.Stream[bool], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Control_get_Visible",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) bool {
+		var value bool
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// SetVisible - whether the UI object is visible.
+//
+// Allowed game scenes: any.
+func (s *Control) SetVisible(value bool) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Control_set_Visible",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
 		Value:    argBytes,
 	})
 	_, err = s.Client.Call(request)
@@ -1699,7 +2821,7 @@ func (s *Dropdown) Remove() error {
 	return nil
 }
 
-// Changed - whether the chosen option has been changed.
+// Changed - whether the user has changed the control's value.
 //
 // Allowed game scenes: any.
 func (s *Dropdown) Changed() (bool, error) {
@@ -1729,7 +2851,7 @@ func (s *Dropdown) Changed() (bool, error) {
 	return vv, nil
 }
 
-// ChangedStream - whether the chosen option has been changed.
+// ChangedStream - whether the user has changed the control's value.
 //
 // Allowed game scenes: any.
 func (s *Dropdown) ChangedStream() (*krpcgo.Stream[bool], error) {
@@ -1762,6 +2884,39 @@ func (s *Dropdown) ChangedStream() (*krpcgo.Stream[bool], error) {
 		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
+}
+
+// SetChanged - whether the user has changed the control's value.
+//
+// Allowed game scenes: any.
+func (s *Dropdown) SetChanged(value bool) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Dropdown_set_Changed",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
 }
 
 // Interactable - whether the control responds to the user.
@@ -1827,6 +2982,39 @@ func (s *Dropdown) InteractableStream() (*krpcgo.Stream[bool], error) {
 		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
+}
+
+// SetInteractable - whether the control responds to the user.
+//
+// Allowed game scenes: any.
+func (s *Dropdown) SetInteractable(value bool) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Dropdown_set_Interactable",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
 }
 
 // LayoutElement - how much space the UI object asks a layout for.
@@ -1926,6 +3114,39 @@ func (s *Dropdown) OptionsStream() (*krpcgo.Stream[[]string], error) {
 		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
+}
+
+// SetOptions - the options that the dropdown offers.
+//
+// Allowed game scenes: any.
+func (s *Dropdown) SetOptions(value []string) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Dropdown_set_Options",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
 }
 
 // RectTransform - the rect transform for the UI object.
@@ -2029,6 +3250,40 @@ func (s *Dropdown) SelectedIndexStream() (*krpcgo.Stream[int32], error) {
 	return stream, nil
 }
 
+// SetSelectedIndex - the position in <see cref="M:UI.Dropdown.Options" /> of
+// the option that is chosen.
+//
+// Allowed game scenes: any.
+func (s *Dropdown) SetSelectedIndex(value int32) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Dropdown_set_SelectedIndex",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
 // Tooltip - a short piece of text shown beside the pointer while it rests on
 // the control. Empty, the default, shows nothing.
 //
@@ -2096,6 +3351,40 @@ func (s *Dropdown) TooltipStream() (*krpcgo.Stream[string], error) {
 	return stream, nil
 }
 
+// SetTooltip - a short piece of text shown beside the pointer while it rests on
+// the control. Empty, the default, shows nothing.
+//
+// Allowed game scenes: any.
+func (s *Dropdown) SetTooltip(value string) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Dropdown_set_Tooltip",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
 // Visible - whether the UI object is visible.
 //
 // Allowed game scenes: any.
@@ -2159,173 +3448,6 @@ func (s *Dropdown) VisibleStream() (*krpcgo.Stream[bool], error) {
 		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
-}
-
-// SetChanged - whether the chosen option has been changed.
-//
-// Allowed game scenes: any.
-func (s *Dropdown) SetChanged(value bool) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Dropdown_set_Changed",
-		Service:   "UI",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetInteractable - whether the control responds to the user.
-//
-// Allowed game scenes: any.
-func (s *Dropdown) SetInteractable(value bool) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Dropdown_set_Interactable",
-		Service:   "UI",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetOptions - the options that the dropdown offers.
-//
-// Allowed game scenes: any.
-func (s *Dropdown) SetOptions(value []string) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Dropdown_set_Options",
-		Service:   "UI",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetSelectedIndex - the position in <see cref="M:UI.Dropdown.Options" /> of
-// the option that is chosen.
-//
-// Allowed game scenes: any.
-func (s *Dropdown) SetSelectedIndex(value int32) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Dropdown_set_SelectedIndex",
-		Service:   "UI",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetTooltip - a short piece of text shown beside the pointer while it rests on
-// the control. Empty, the default, shows nothing.
-//
-// Allowed game scenes: any.
-func (s *Dropdown) SetTooltip(value string) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Dropdown_set_Tooltip",
-		Service:   "UI",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
 }
 
 // SetVisible - whether the UI object is visible.
@@ -2574,6 +3696,40 @@ func (s *Image) ContentStream() (*krpcgo.Stream[[]byte], error) {
 	return stream, nil
 }
 
+// SetContent - the picture to show, as the contents of a PNG or JPEG file. Set
+// it to an empty array to show a plain rectangle instead.
+//
+// Allowed game scenes: any.
+func (s *Image) SetContent(value []byte) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Image_set_Content",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
 // LayoutElement - how much space the UI object asks a layout for.
 //
 // Allowed game scenes: any.
@@ -2707,15 +3863,14 @@ func (s *Image) VisibleStream() (*krpcgo.Stream[bool], error) {
 	return stream, nil
 }
 
-// SetContent - the picture to show, as the contents of a PNG or JPEG file. Set
-// it to an empty array to show a plain rectangle instead.
+// SetVisible - whether the UI object is visible.
 //
 // Allowed game scenes: any.
-func (s *Image) SetContent(value []byte) error {
+func (s *Image) SetVisible(value bool) error {
 	var err error
 	var argBytes []byte
 	request := &types.ProcedureCall{
-		Procedure: "Image_set_Content",
+		Procedure: "Image_set_Visible",
 		Service:   "UI",
 	}
 	argBytes, err = encode.Marshal(s)
@@ -2741,14 +3896,469 @@ func (s *Image) SetContent(value []byte) error {
 	return nil
 }
 
-// SetVisible - whether the UI object is visible.
+// Remove - remove the UI object.
 //
 // Allowed game scenes: any.
-func (s *Image) SetVisible(value bool) error {
+func (s *InputControl) Remove() error {
 	var err error
 	var argBytes []byte
 	request := &types.ProcedureCall{
-		Procedure: "Image_set_Visible",
+		Procedure: "InputControl_Remove",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// Changed - whether the user has changed the control's value.
+//
+// Allowed game scenes: any.
+func (s *InputControl) Changed() (bool, error) {
+	var err error
+	var argBytes []byte
+	var vv bool
+	request := &types.ProcedureCall{
+		Procedure: "InputControl_get_Changed",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// ChangedStream - whether the user has changed the control's value.
+//
+// Allowed game scenes: any.
+func (s *InputControl) ChangedStream() (*krpcgo.Stream[bool], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "InputControl_get_Changed",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) bool {
+		var value bool
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// SetChanged - whether the user has changed the control's value.
+//
+// Allowed game scenes: any.
+func (s *InputControl) SetChanged(value bool) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "InputControl_set_Changed",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// Interactable - whether the control responds to the user.
+//
+// Allowed game scenes: any.
+func (s *InputControl) Interactable() (bool, error) {
+	var err error
+	var argBytes []byte
+	var vv bool
+	request := &types.ProcedureCall{
+		Procedure: "InputControl_get_Interactable",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// InteractableStream - whether the control responds to the user.
+//
+// Allowed game scenes: any.
+func (s *InputControl) InteractableStream() (*krpcgo.Stream[bool], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "InputControl_get_Interactable",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) bool {
+		var value bool
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// SetInteractable - whether the control responds to the user.
+//
+// Allowed game scenes: any.
+func (s *InputControl) SetInteractable(value bool) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "InputControl_set_Interactable",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// LayoutElement - how much space the UI object asks a layout for.
+//
+// Allowed game scenes: any.
+func (s *InputControl) LayoutElement() (*LayoutElement, error) {
+	var err error
+	var argBytes []byte
+	var vv LayoutElement
+	request := &types.ProcedureCall{
+		Procedure: "InputControl_get_LayoutElement",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// RectTransform - the rect transform for the UI object.
+//
+// Allowed game scenes: any.
+func (s *InputControl) RectTransform() (*RectTransform, error) {
+	var err error
+	var argBytes []byte
+	var vv RectTransform
+	request := &types.ProcedureCall{
+		Procedure: "InputControl_get_RectTransform",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// Tooltip - a short piece of text shown beside the pointer while it rests on
+// the control. Empty, the default, shows nothing.
+//
+// Allowed game scenes: any.
+func (s *InputControl) Tooltip() (string, error) {
+	var err error
+	var argBytes []byte
+	var vv string
+	request := &types.ProcedureCall{
+		Procedure: "InputControl_get_Tooltip",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// TooltipStream - a short piece of text shown beside the pointer while it rests
+// on the control. Empty, the default, shows nothing.
+//
+// Allowed game scenes: any.
+func (s *InputControl) TooltipStream() (*krpcgo.Stream[string], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "InputControl_get_Tooltip",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) string {
+		var value string
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// SetTooltip - a short piece of text shown beside the pointer while it rests on
+// the control. Empty, the default, shows nothing.
+//
+// Allowed game scenes: any.
+func (s *InputControl) SetTooltip(value string) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "InputControl_set_Tooltip",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// Visible - whether the UI object is visible.
+//
+// Allowed game scenes: any.
+func (s *InputControl) Visible() (bool, error) {
+	var err error
+	var argBytes []byte
+	var vv bool
+	request := &types.ProcedureCall{
+		Procedure: "InputControl_get_Visible",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// VisibleStream - whether the UI object is visible.
+//
+// Allowed game scenes: any.
+func (s *InputControl) VisibleStream() (*krpcgo.Stream[bool], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "InputControl_get_Visible",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) bool {
+		var value bool
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// SetVisible - whether the UI object is visible.
+//
+// Allowed game scenes: any.
+func (s *InputControl) SetVisible(value bool) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "InputControl_set_Visible",
 		Service:   "UI",
 	}
 	argBytes, err = encode.Marshal(s)
@@ -2799,7 +4409,7 @@ func (s *InputField) Remove() error {
 	return nil
 }
 
-// Changed - whether the input field has been changed.
+// Changed - whether the user has changed the control's value.
 //
 // Allowed game scenes: any.
 func (s *InputField) Changed() (bool, error) {
@@ -2829,7 +4439,7 @@ func (s *InputField) Changed() (bool, error) {
 	return vv, nil
 }
 
-// ChangedStream - whether the input field has been changed.
+// ChangedStream - whether the user has changed the control's value.
 //
 // Allowed game scenes: any.
 func (s *InputField) ChangedStream() (*krpcgo.Stream[bool], error) {
@@ -2862,6 +4472,39 @@ func (s *InputField) ChangedStream() (*krpcgo.Stream[bool], error) {
 		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
+}
+
+// SetChanged - whether the user has changed the control's value.
+//
+// Allowed game scenes: any.
+func (s *InputField) SetChanged(value bool) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "InputField_set_Changed",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
 }
 
 // CharacterLimit - the most characters the user can type into the field, or 0
@@ -2929,6 +4572,40 @@ func (s *InputField) CharacterLimitStream() (*krpcgo.Stream[int32], error) {
 		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
+}
+
+// SetCharacterLimit - the most characters the user can type into the field, or
+// 0 for no limit.
+//
+// Allowed game scenes: any.
+func (s *InputField) SetCharacterLimit(value int32) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "InputField_set_CharacterLimit",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
 }
 
 // ContentType - the content the field accepts from the user. Keystrokes that do
@@ -3000,6 +4677,41 @@ func (s *InputField) ContentTypeStream() (*krpcgo.Stream[InputContentType], erro
 	return stream, nil
 }
 
+// SetContentType - the content the field accepts from the user. Keystrokes that
+// do not fit are ignored as they are typed, so a numeric field only ever shows
+// a number.
+//
+// Allowed game scenes: any.
+func (s *InputField) SetContentType(value InputContentType) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "InputField_set_ContentType",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
 // Interactable - whether the control responds to the user.
 //
 // Allowed game scenes: any.
@@ -3063,6 +4775,39 @@ func (s *InputField) InteractableStream() (*krpcgo.Stream[bool], error) {
 		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
+}
+
+// SetInteractable - whether the control responds to the user.
+//
+// Allowed game scenes: any.
+func (s *InputField) SetInteractable(value bool) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "InputField_set_Interactable",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
 }
 
 // LayoutElement - how much space the UI object asks a layout for.
@@ -3200,6 +4945,40 @@ func (s *InputField) ReadOnlyStream() (*krpcgo.Stream[bool], error) {
 	return stream, nil
 }
 
+// SetReadOnly - whether the user is stopped from editing the field. The value
+// can still be selected and copied, and a client can still set it.
+//
+// Allowed game scenes: any.
+func (s *InputField) SetReadOnly(value bool) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "InputField_set_ReadOnly",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
 // RectTransform - the rect transform for the UI object.
 //
 // Allowed game scenes: any.
@@ -3335,6 +5114,40 @@ func (s *InputField) TooltipStream() (*krpcgo.Stream[string], error) {
 	return stream, nil
 }
 
+// SetTooltip - a short piece of text shown beside the pointer while it rests on
+// the control. Empty, the default, shows nothing.
+//
+// Allowed game scenes: any.
+func (s *InputField) SetTooltip(value string) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "InputField_set_Tooltip",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
 // Value - the value of the input field.
 //
 // Allowed game scenes: any.
@@ -3398,6 +5211,39 @@ func (s *InputField) ValueStream() (*krpcgo.Stream[string], error) {
 		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
+}
+
+// SetValue - the value of the input field.
+//
+// Allowed game scenes: any.
+func (s *InputField) SetValue(value string) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "InputField_set_Value",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
 }
 
 // Visible - whether the UI object is visible.
@@ -3465,242 +5311,6 @@ func (s *InputField) VisibleStream() (*krpcgo.Stream[bool], error) {
 	return stream, nil
 }
 
-// SetChanged - whether the input field has been changed.
-//
-// Allowed game scenes: any.
-func (s *InputField) SetChanged(value bool) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "InputField_set_Changed",
-		Service:   "UI",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetCharacterLimit - the most characters the user can type into the field, or
-// 0 for no limit.
-//
-// Allowed game scenes: any.
-func (s *InputField) SetCharacterLimit(value int32) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "InputField_set_CharacterLimit",
-		Service:   "UI",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetContentType - the content the field accepts from the user. Keystrokes that
-// do not fit are ignored as they are typed, so a numeric field only ever shows
-// a number.
-//
-// Allowed game scenes: any.
-func (s *InputField) SetContentType(value InputContentType) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "InputField_set_ContentType",
-		Service:   "UI",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetInteractable - whether the control responds to the user.
-//
-// Allowed game scenes: any.
-func (s *InputField) SetInteractable(value bool) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "InputField_set_Interactable",
-		Service:   "UI",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetReadOnly - whether the user is stopped from editing the field. The value
-// can still be selected and copied, and a client can still set it.
-//
-// Allowed game scenes: any.
-func (s *InputField) SetReadOnly(value bool) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "InputField_set_ReadOnly",
-		Service:   "UI",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetTooltip - a short piece of text shown beside the pointer while it rests on
-// the control. Empty, the default, shows nothing.
-//
-// Allowed game scenes: any.
-func (s *InputField) SetTooltip(value string) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "InputField_set_Tooltip",
-		Service:   "UI",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetValue - the value of the input field.
-//
-// Allowed game scenes: any.
-func (s *InputField) SetValue(value string) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "InputField_set_Value",
-		Service:   "UI",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
 // SetVisible - whether the UI object is visible.
 //
 // Allowed game scenes: any.
@@ -3709,6 +5319,508 @@ func (s *InputField) SetVisible(value bool) error {
 	var argBytes []byte
 	request := &types.ProcedureCall{
 		Procedure: "InputField_set_Visible",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// CellSize - the size of each cell of a grid layout, in pixels.
+//
+// Allowed game scenes: any.
+func (s *Layout) CellSize() (types.Tuple2[float64, float64], error) {
+	var err error
+	var argBytes []byte
+	var vv types.Tuple2[float64, float64]
+	request := &types.ProcedureCall{
+		Procedure: "Layout_get_CellSize",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// CellSizeStream - the size of each cell of a grid layout, in pixels.
+//
+// Allowed game scenes: any.
+func (s *Layout) CellSizeStream() (*krpcgo.Stream[types.Tuple2[float64, float64]], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Layout_get_CellSize",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) types.Tuple2[float64, float64] {
+		var value types.Tuple2[float64, float64]
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// SetCellSize - the size of each cell of a grid layout, in pixels.
+//
+// Allowed game scenes: any.
+func (s *Layout) SetCellSize(value types.Tuple2[float64, float64]) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Layout_set_CellSize",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// ChildAlignment - where the elements are placed within the space the layout
+// has to fill.
+//
+// Allowed game scenes: any.
+func (s *Layout) ChildAlignment() (TextAnchor, error) {
+	var err error
+	var argBytes []byte
+	var vv TextAnchor
+	request := &types.ProcedureCall{
+		Procedure: "Layout_get_ChildAlignment",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// ChildAlignmentStream - where the elements are placed within the space the
+// layout has to fill.
+//
+// Allowed game scenes: any.
+func (s *Layout) ChildAlignmentStream() (*krpcgo.Stream[TextAnchor], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Layout_get_ChildAlignment",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) TextAnchor {
+		var value TextAnchor
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// SetChildAlignment - where the elements are placed within the space the layout
+// has to fill.
+//
+// Allowed game scenes: any.
+func (s *Layout) SetChildAlignment(value TextAnchor) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Layout_set_ChildAlignment",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// Constraint - what fixes the shape of a grid layout.
+//
+// Allowed game scenes: any.
+func (s *Layout) Constraint() (GridConstraint, error) {
+	var err error
+	var argBytes []byte
+	var vv GridConstraint
+	request := &types.ProcedureCall{
+		Procedure: "Layout_get_Constraint",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// ConstraintStream - what fixes the shape of a grid layout.
+//
+// Allowed game scenes: any.
+func (s *Layout) ConstraintStream() (*krpcgo.Stream[GridConstraint], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Layout_get_Constraint",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) GridConstraint {
+		var value GridConstraint
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// SetConstraint - what fixes the shape of a grid layout.
+//
+// Allowed game scenes: any.
+func (s *Layout) SetConstraint(value GridConstraint) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Layout_set_Constraint",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// ConstraintCount - the number of columns or rows that <see
+// cref="M:UI.Layout.Constraint" /> fixes, ignored when the constraint is <see
+// cref="M:UI.GridConstraint.Flexible" />.
+//
+// Allowed game scenes: any.
+func (s *Layout) ConstraintCount() (int32, error) {
+	var err error
+	var argBytes []byte
+	var vv int32
+	request := &types.ProcedureCall{
+		Procedure: "Layout_get_ConstraintCount",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// ConstraintCountStream - the number of columns or rows that <see
+// cref="M:UI.Layout.Constraint" /> fixes, ignored when the constraint is <see
+// cref="M:UI.GridConstraint.Flexible" />.
+//
+// Allowed game scenes: any.
+func (s *Layout) ConstraintCountStream() (*krpcgo.Stream[int32], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Layout_get_ConstraintCount",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) int32 {
+		var value int32
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// SetConstraintCount - the number of columns or rows that <see
+// cref="M:UI.Layout.Constraint" /> fixes, ignored when the constraint is <see
+// cref="M:UI.GridConstraint.Flexible" />.
+//
+// Allowed game scenes: any.
+func (s *Layout) SetConstraintCount(value int32) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Layout_set_ConstraintCount",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// Spacing - the gap left between the elements, in pixels. A grid layout uses it
+// in both directions.
+//
+// Allowed game scenes: any.
+func (s *Layout) Spacing() (float32, error) {
+	var err error
+	var argBytes []byte
+	var vv float32
+	request := &types.ProcedureCall{
+		Procedure: "Layout_get_Spacing",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// SpacingStream - the gap left between the elements, in pixels. A grid layout
+// uses it in both directions.
+//
+// Allowed game scenes: any.
+func (s *Layout) SpacingStream() (*krpcgo.Stream[float32], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Layout_get_Spacing",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) float32 {
+		var value float32
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// SetSpacing - the gap left between the elements, in pixels. A grid layout uses
+// it in both directions.
+//
+// Allowed game scenes: any.
+func (s *Layout) SetSpacing(value float32) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Layout_set_Spacing",
 		Service:   "UI",
 	}
 	argBytes, err = encode.Marshal(s)
@@ -3803,6 +5915,41 @@ func (s *LayoutElement) FlexibleSizeStream() (*krpcgo.Stream[types.Tuple2[float6
 	return stream, nil
 }
 
+// SetFlexibleSize - the share the element takes of the space left over once
+// every element has its preferred size. A negative value in either direction
+// takes no share.
+//
+// Allowed game scenes: any.
+func (s *LayoutElement) SetFlexibleSize(value types.Tuple2[float64, float64]) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "LayoutElement_set_FlexibleSize",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
 // IgnoreLayout - whether the layout leaves the element out and lets it be
 // positioned by hand.
 //
@@ -3868,6 +6015,40 @@ func (s *LayoutElement) IgnoreLayoutStream() (*krpcgo.Stream[bool], error) {
 		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
+}
+
+// SetIgnoreLayout - whether the layout leaves the element out and lets it be
+// positioned by hand.
+//
+// Allowed game scenes: any.
+func (s *LayoutElement) SetIgnoreLayout(value bool) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "LayoutElement_set_IgnoreLayout",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
 }
 
 // MinSize - the smallest size the element can be given, in pixels. A negative
@@ -3937,6 +6118,40 @@ func (s *LayoutElement) MinSizeStream() (*krpcgo.Stream[types.Tuple2[float64, fl
 	return stream, nil
 }
 
+// SetMinSize - the smallest size the element can be given, in pixels. A
+// negative value in either direction leaves that direction unconstrained.
+//
+// Allowed game scenes: any.
+func (s *LayoutElement) SetMinSize(value types.Tuple2[float64, float64]) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "LayoutElement_set_MinSize",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
 // PreferredSize - the size the element asks for, in pixels. A negative value in
 // either direction leaves that direction unconstrained.
 //
@@ -4004,109 +6219,6 @@ func (s *LayoutElement) PreferredSizeStream() (*krpcgo.Stream[types.Tuple2[float
 	return stream, nil
 }
 
-// SetFlexibleSize - the share the element takes of the space left over once
-// every element has its preferred size. A negative value in either direction
-// takes no share.
-//
-// Allowed game scenes: any.
-func (s *LayoutElement) SetFlexibleSize(value types.Tuple2[float64, float64]) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "LayoutElement_set_FlexibleSize",
-		Service:   "UI",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetIgnoreLayout - whether the layout leaves the element out and lets it be
-// positioned by hand.
-//
-// Allowed game scenes: any.
-func (s *LayoutElement) SetIgnoreLayout(value bool) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "LayoutElement_set_IgnoreLayout",
-		Service:   "UI",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetMinSize - the smallest size the element can be given, in pixels. A
-// negative value in either direction leaves that direction unconstrained.
-//
-// Allowed game scenes: any.
-func (s *LayoutElement) SetMinSize(value types.Tuple2[float64, float64]) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "LayoutElement_set_MinSize",
-		Service:   "UI",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
 // SetPreferredSize - the size the element asks for, in pixels. A negative value
 // in either direction leaves that direction unconstrained.
 //
@@ -4141,347 +6253,14 @@ func (s *LayoutElement) SetPreferredSize(value types.Tuple2[float64, float64]) e
 	return nil
 }
 
-// CellSize - the size of each cell of a grid layout, in pixels.
+// Remove - remove the UI object.
 //
 // Allowed game scenes: any.
-func (s *Layout) CellSize() (types.Tuple2[float64, float64], error) {
-	var err error
-	var argBytes []byte
-	var vv types.Tuple2[float64, float64]
-	request := &types.ProcedureCall{
-		Procedure: "Layout_get_CellSize",
-		Service:   "UI",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	return vv, nil
-}
-
-// CellSizeStream - the size of each cell of a grid layout, in pixels.
-//
-// Allowed game scenes: any.
-func (s *Layout) CellSizeStream() (*krpcgo.Stream[types.Tuple2[float64, float64]], error) {
+func (s *Object) Remove() error {
 	var err error
 	var argBytes []byte
 	request := &types.ProcedureCall{
-		Procedure: "Layout_get_CellSize",
-		Service:   "UI",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	krpc := krpc.New(s.Client)
-	st, err := krpc.AddStream(request)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	rawStream := s.Client.GetStream(st)
-	stream := krpcgo.MapStream(rawStream, func(b []byte) types.Tuple2[float64, float64] {
-		var value types.Tuple2[float64, float64]
-		encode.Unmarshal(b, &value)
-		return value
-	})
-	stream.AddCloser(func() error {
-		return tracerr.Wrap(krpc.RemoveStream(st))
-	})
-	return stream, nil
-}
-
-// ChildAlignment - where the elements are placed within the space the layout
-// has to fill.
-//
-// Allowed game scenes: any.
-func (s *Layout) ChildAlignment() (TextAnchor, error) {
-	var err error
-	var argBytes []byte
-	var vv TextAnchor
-	request := &types.ProcedureCall{
-		Procedure: "Layout_get_ChildAlignment",
-		Service:   "UI",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	return vv, nil
-}
-
-// ChildAlignmentStream - where the elements are placed within the space the
-// layout has to fill.
-//
-// Allowed game scenes: any.
-func (s *Layout) ChildAlignmentStream() (*krpcgo.Stream[TextAnchor], error) {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Layout_get_ChildAlignment",
-		Service:   "UI",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	krpc := krpc.New(s.Client)
-	st, err := krpc.AddStream(request)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	rawStream := s.Client.GetStream(st)
-	stream := krpcgo.MapStream(rawStream, func(b []byte) TextAnchor {
-		var value TextAnchor
-		encode.Unmarshal(b, &value)
-		return value
-	})
-	stream.AddCloser(func() error {
-		return tracerr.Wrap(krpc.RemoveStream(st))
-	})
-	return stream, nil
-}
-
-// Constraint - what fixes the shape of a grid layout.
-//
-// Allowed game scenes: any.
-func (s *Layout) Constraint() (GridConstraint, error) {
-	var err error
-	var argBytes []byte
-	var vv GridConstraint
-	request := &types.ProcedureCall{
-		Procedure: "Layout_get_Constraint",
-		Service:   "UI",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	return vv, nil
-}
-
-// ConstraintStream - what fixes the shape of a grid layout.
-//
-// Allowed game scenes: any.
-func (s *Layout) ConstraintStream() (*krpcgo.Stream[GridConstraint], error) {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Layout_get_Constraint",
-		Service:   "UI",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	krpc := krpc.New(s.Client)
-	st, err := krpc.AddStream(request)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	rawStream := s.Client.GetStream(st)
-	stream := krpcgo.MapStream(rawStream, func(b []byte) GridConstraint {
-		var value GridConstraint
-		encode.Unmarshal(b, &value)
-		return value
-	})
-	stream.AddCloser(func() error {
-		return tracerr.Wrap(krpc.RemoveStream(st))
-	})
-	return stream, nil
-}
-
-// ConstraintCount - the number of columns or rows that <see
-// cref="M:UI.Layout.Constraint" /> fixes, ignored when the constraint is <see
-// cref="M:UI.GridConstraint.Flexible" />.
-//
-// Allowed game scenes: any.
-func (s *Layout) ConstraintCount() (int32, error) {
-	var err error
-	var argBytes []byte
-	var vv int32
-	request := &types.ProcedureCall{
-		Procedure: "Layout_get_ConstraintCount",
-		Service:   "UI",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	return vv, nil
-}
-
-// ConstraintCountStream - the number of columns or rows that <see
-// cref="M:UI.Layout.Constraint" /> fixes, ignored when the constraint is <see
-// cref="M:UI.GridConstraint.Flexible" />.
-//
-// Allowed game scenes: any.
-func (s *Layout) ConstraintCountStream() (*krpcgo.Stream[int32], error) {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Layout_get_ConstraintCount",
-		Service:   "UI",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	krpc := krpc.New(s.Client)
-	st, err := krpc.AddStream(request)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	rawStream := s.Client.GetStream(st)
-	stream := krpcgo.MapStream(rawStream, func(b []byte) int32 {
-		var value int32
-		encode.Unmarshal(b, &value)
-		return value
-	})
-	stream.AddCloser(func() error {
-		return tracerr.Wrap(krpc.RemoveStream(st))
-	})
-	return stream, nil
-}
-
-// Spacing - the gap left between the elements, in pixels. A grid layout uses it
-// in both directions.
-//
-// Allowed game scenes: any.
-func (s *Layout) Spacing() (float32, error) {
-	var err error
-	var argBytes []byte
-	var vv float32
-	request := &types.ProcedureCall{
-		Procedure: "Layout_get_Spacing",
-		Service:   "UI",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	return vv, nil
-}
-
-// SpacingStream - the gap left between the elements, in pixels. A grid layout
-// uses it in both directions.
-//
-// Allowed game scenes: any.
-func (s *Layout) SpacingStream() (*krpcgo.Stream[float32], error) {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Layout_get_Spacing",
-		Service:   "UI",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	krpc := krpc.New(s.Client)
-	st, err := krpc.AddStream(request)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	rawStream := s.Client.GetStream(st)
-	stream := krpcgo.MapStream(rawStream, func(b []byte) float32 {
-		var value float32
-		encode.Unmarshal(b, &value)
-		return value
-	})
-	stream.AddCloser(func() error {
-		return tracerr.Wrap(krpc.RemoveStream(st))
-	})
-	return stream, nil
-}
-
-// SetCellSize - the size of each cell of a grid layout, in pixels.
-//
-// Allowed game scenes: any.
-func (s *Layout) SetCellSize(value types.Tuple2[float64, float64]) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Layout_set_CellSize",
+		Procedure: "Object_Remove",
 		Service:   "UI",
 	}
 	argBytes, err = encode.Marshal(s)
@@ -4490,14 +6269,6 @@ func (s *Layout) SetCellSize(value types.Tuple2[float64, float64]) error {
 	}
 	request.Arguments = append(request.Arguments, &types.Argument{
 		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
 		Value:    argBytes,
 	})
 	_, err = s.Client.Call(request)
@@ -4507,117 +6278,147 @@ func (s *Layout) SetCellSize(value types.Tuple2[float64, float64]) error {
 	return nil
 }
 
-// SetChildAlignment - where the elements are placed within the space the layout
-// has to fill.
+// LayoutElement - how much space the UI object asks a layout for.
 //
 // Allowed game scenes: any.
-func (s *Layout) SetChildAlignment(value TextAnchor) error {
+func (s *Object) LayoutElement() (*LayoutElement, error) {
 	var err error
 	var argBytes []byte
+	var vv LayoutElement
 	request := &types.ProcedureCall{
-		Procedure: "Layout_set_ChildAlignment",
+		Procedure: "Object_get_LayoutElement",
 		Service:   "UI",
 	}
 	argBytes, err = encode.Marshal(s)
 	if err != nil {
-		return tracerr.Wrap(err)
+		return &vv, tracerr.Wrap(err)
 	}
 	request.Arguments = append(request.Arguments, &types.Argument{
 		Position: uint32(0x0),
 		Value:    argBytes,
 	})
-	argBytes, err = encode.Marshal(value)
+	result, err := s.Client.Call(request)
 	if err != nil {
-		return tracerr.Wrap(err)
+		return &vv, tracerr.Wrap(err)
 	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
 	if err != nil {
-		return tracerr.Wrap(err)
+		return &vv, tracerr.Wrap(err)
 	}
-	return nil
+	vv.Client = s.Client
+	return &vv, nil
 }
 
-// SetConstraint - what fixes the shape of a grid layout.
+// RectTransform - the rect transform for the UI object.
 //
 // Allowed game scenes: any.
-func (s *Layout) SetConstraint(value GridConstraint) error {
+func (s *Object) RectTransform() (*RectTransform, error) {
 	var err error
 	var argBytes []byte
+	var vv RectTransform
 	request := &types.ProcedureCall{
-		Procedure: "Layout_set_Constraint",
+		Procedure: "Object_get_RectTransform",
 		Service:   "UI",
 	}
 	argBytes, err = encode.Marshal(s)
 	if err != nil {
-		return tracerr.Wrap(err)
+		return &vv, tracerr.Wrap(err)
 	}
 	request.Arguments = append(request.Arguments, &types.Argument{
 		Position: uint32(0x0),
 		Value:    argBytes,
 	})
-	argBytes, err = encode.Marshal(value)
+	result, err := s.Client.Call(request)
 	if err != nil {
-		return tracerr.Wrap(err)
+		return &vv, tracerr.Wrap(err)
 	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
 	if err != nil {
-		return tracerr.Wrap(err)
+		return &vv, tracerr.Wrap(err)
 	}
-	return nil
+	vv.Client = s.Client
+	return &vv, nil
 }
 
-// SetConstraintCount - the number of columns or rows that <see
-// cref="M:UI.Layout.Constraint" /> fixes, ignored when the constraint is <see
-// cref="M:UI.GridConstraint.Flexible" />.
+// Visible - whether the UI object is visible.
 //
 // Allowed game scenes: any.
-func (s *Layout) SetConstraintCount(value int32) error {
+func (s *Object) Visible() (bool, error) {
 	var err error
 	var argBytes []byte
+	var vv bool
 	request := &types.ProcedureCall{
-		Procedure: "Layout_set_ConstraintCount",
+		Procedure: "Object_get_Visible",
 		Service:   "UI",
 	}
 	argBytes, err = encode.Marshal(s)
 	if err != nil {
-		return tracerr.Wrap(err)
+		return vv, tracerr.Wrap(err)
 	}
 	request.Arguments = append(request.Arguments, &types.Argument{
 		Position: uint32(0x0),
 		Value:    argBytes,
 	})
-	argBytes, err = encode.Marshal(value)
+	result, err := s.Client.Call(request)
 	if err != nil {
-		return tracerr.Wrap(err)
+		return vv, tracerr.Wrap(err)
 	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
+	err = encode.Unmarshal(result.Value, &vv)
 	if err != nil {
-		return tracerr.Wrap(err)
+		return vv, tracerr.Wrap(err)
 	}
-	return nil
+	return vv, nil
 }
 
-// SetSpacing - the gap left between the elements, in pixels. A grid layout uses
-// it in both directions.
+// VisibleStream - whether the UI object is visible.
 //
 // Allowed game scenes: any.
-func (s *Layout) SetSpacing(value float32) error {
+func (s *Object) VisibleStream() (*krpcgo.Stream[bool], error) {
 	var err error
 	var argBytes []byte
 	request := &types.ProcedureCall{
-		Procedure: "Layout_set_Spacing",
+		Procedure: "Object_get_Visible",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) bool {
+		var value bool
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// SetVisible - whether the UI object is visible.
+//
+// Allowed game scenes: any.
+func (s *Object) SetVisible(value bool) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Object_set_Visible",
 		Service:   "UI",
 	}
 	argBytes, err = encode.Marshal(s)
@@ -4888,7 +6689,7 @@ func (s *Panel) AddInputField(visible bool) (*InputField, error) {
 	return &vv, nil
 }
 
-// AddPanel - create a panel within this object.
+// AddPanel - add a panel to this object.
 //
 // Allowed game scenes: any.
 func (s *Panel) AddPanel(visible bool) (*Panel, error) {
@@ -5308,6 +7109,39 @@ func (s *Panel) DraggableStream() (*krpcgo.Stream[bool], error) {
 	return stream, nil
 }
 
+// SetDraggable - whether the user can move the panel by dragging it.
+//
+// Allowed game scenes: any.
+func (s *Panel) SetDraggable(value bool) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Panel_set_Draggable",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
 // Layout - the layout that arranges the elements of the panel, or nil if they
 // are positioned by hand.
 //
@@ -5512,6 +7346,40 @@ func (s *Panel) StyleStream() (*krpcgo.Stream[PanelStyle], error) {
 	return stream, nil
 }
 
+// SetStyle - how the background of the panel is drawn. A box is the frame to
+// group related controls in, and is how a group box is made.
+//
+// Allowed game scenes: any.
+func (s *Panel) SetStyle(value PanelStyle) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Panel_set_Style",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
 // Visible - whether the UI object is visible.
 //
 // Allowed game scenes: any.
@@ -5577,73 +7445,6 @@ func (s *Panel) VisibleStream() (*krpcgo.Stream[bool], error) {
 	return stream, nil
 }
 
-// SetDraggable - whether the user can move the panel by dragging it.
-//
-// Allowed game scenes: any.
-func (s *Panel) SetDraggable(value bool) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Panel_set_Draggable",
-		Service:   "UI",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetStyle - how the background of the panel is drawn. A box is the frame to
-// group related controls in, and is how a group box is made.
-//
-// Allowed game scenes: any.
-func (s *Panel) SetStyle(value PanelStyle) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Panel_set_Style",
-		Service:   "UI",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
 // SetVisible - whether the UI object is visible.
 //
 // Allowed game scenes: any.
@@ -5652,6 +7453,40 @@ func (s *Panel) SetVisible(value bool) error {
 	var argBytes []byte
 	request := &types.ProcedureCall{
 		Procedure: "Panel_set_Visible",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// SetAnchor - set the minimum and maximum anchor points as a fraction of the
+// size of the parent rectangle.
+//
+// Allowed game scenes: any.
+func (s *RectTransform) SetAnchor(value types.Tuple2[float64, float64]) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "RectTransform_set_Anchor",
 		Service:   "UI",
 	}
 	argBytes, err = encode.Marshal(s)
@@ -5744,6 +7579,40 @@ func (s *RectTransform) AnchorMaxStream() (*krpcgo.Stream[types.Tuple2[float64, 
 	return stream, nil
 }
 
+// SetAnchorMax - the anchor point for the lower left corner of the rectangle
+// defined as a fraction of the size of the parent rectangle.
+//
+// Allowed game scenes: any.
+func (s *RectTransform) SetAnchorMax(value types.Tuple2[float64, float64]) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "RectTransform_set_AnchorMax",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
 // AnchorMin - the anchor point for the upper right corner of the rectangle
 // defined as a fraction of the size of the parent rectangle.
 //
@@ -5809,6 +7678,40 @@ func (s *RectTransform) AnchorMinStream() (*krpcgo.Stream[types.Tuple2[float64, 
 		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
+}
+
+// SetAnchorMin - the anchor point for the upper right corner of the rectangle
+// defined as a fraction of the size of the parent rectangle.
+//
+// Allowed game scenes: any.
+func (s *RectTransform) SetAnchorMin(value types.Tuple2[float64, float64]) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "RectTransform_set_AnchorMin",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
 }
 
 // LocalPosition - position of the rectangles pivot point relative to the
@@ -5878,6 +7781,40 @@ func (s *RectTransform) LocalPositionStream() (*krpcgo.Stream[types.Tuple3[float
 	return stream, nil
 }
 
+// SetLocalPosition - position of the rectangles pivot point relative to the
+// anchors.
+//
+// Allowed game scenes: any.
+func (s *RectTransform) SetLocalPosition(value types.Tuple3[float64, float64, float64]) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "RectTransform_set_LocalPosition",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
 // LowerLeft - position of the rectangles lower left corner relative to the
 // anchors.
 //
@@ -5943,6 +7880,40 @@ func (s *RectTransform) LowerLeftStream() (*krpcgo.Stream[types.Tuple2[float64, 
 		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
+}
+
+// SetLowerLeft - position of the rectangles lower left corner relative to the
+// anchors.
+//
+// Allowed game scenes: any.
+func (s *RectTransform) SetLowerLeft(value types.Tuple2[float64, float64]) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "RectTransform_set_LowerLeft",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
 }
 
 // Pivot - location of the pivot point around which the rectangle rotates,
@@ -6012,6 +7983,40 @@ func (s *RectTransform) PivotStream() (*krpcgo.Stream[types.Tuple2[float64, floa
 	return stream, nil
 }
 
+// SetPivot - location of the pivot point around which the rectangle rotates,
+// defined as a fraction of the size of the rectangle itself.
+//
+// Allowed game scenes: any.
+func (s *RectTransform) SetPivot(value types.Tuple2[float64, float64]) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "RectTransform_set_Pivot",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
 // Position - position of the rectangles pivot point relative to the anchors.
 //
 // Allowed game scenes: any.
@@ -6076,6 +8081,39 @@ func (s *RectTransform) PositionStream() (*krpcgo.Stream[types.Tuple2[float64, f
 		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
+}
+
+// SetPosition - position of the rectangles pivot point relative to the anchors.
+//
+// Allowed game scenes: any.
+func (s *RectTransform) SetPosition(value types.Tuple2[float64, float64]) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "RectTransform_set_Position",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
 }
 
 // Rotation - rotation, as a quaternion, of the object around its pivot point.
@@ -6144,6 +8182,40 @@ func (s *RectTransform) RotationStream() (*krpcgo.Stream[types.Tuple4[float64, f
 	return stream, nil
 }
 
+// SetRotation - rotation, as a quaternion, of the object around its pivot
+// point.
+//
+// Allowed game scenes: any.
+func (s *RectTransform) SetRotation(value types.Tuple4[float64, float64, float64, float64]) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "RectTransform_set_Rotation",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
 // Scale - scale factor applied to the object in the x, y and z dimensions.
 //
 // Allowed game scenes: any.
@@ -6208,6 +8280,39 @@ func (s *RectTransform) ScaleStream() (*krpcgo.Stream[types.Tuple3[float64, floa
 		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
+}
+
+// SetScale - scale factor applied to the object in the x, y and z dimensions.
+//
+// Allowed game scenes: any.
+func (s *RectTransform) SetScale(value types.Tuple3[float64, float64, float64]) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "RectTransform_set_Scale",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
 }
 
 // Size - width and height of the rectangle.
@@ -6275,6 +8380,39 @@ func (s *RectTransform) SizeStream() (*krpcgo.Stream[types.Tuple2[float64, float
 	return stream, nil
 }
 
+// SetSize - width and height of the rectangle.
+//
+// Allowed game scenes: any.
+func (s *RectTransform) SetSize(value types.Tuple2[float64, float64]) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "RectTransform_set_Size",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
 // UpperRight - position of the rectangles upper right corner relative to the
 // anchors.
 //
@@ -6340,343 +8478,6 @@ func (s *RectTransform) UpperRightStream() (*krpcgo.Stream[types.Tuple2[float64,
 		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
-}
-
-// SetAnchor - set the minimum and maximum anchor points as a fraction of the
-// size of the parent rectangle.
-//
-// Allowed game scenes: any.
-func (s *RectTransform) SetAnchor(value types.Tuple2[float64, float64]) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "RectTransform_set_Anchor",
-		Service:   "UI",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetAnchorMax - the anchor point for the lower left corner of the rectangle
-// defined as a fraction of the size of the parent rectangle.
-//
-// Allowed game scenes: any.
-func (s *RectTransform) SetAnchorMax(value types.Tuple2[float64, float64]) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "RectTransform_set_AnchorMax",
-		Service:   "UI",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetAnchorMin - the anchor point for the upper right corner of the rectangle
-// defined as a fraction of the size of the parent rectangle.
-//
-// Allowed game scenes: any.
-func (s *RectTransform) SetAnchorMin(value types.Tuple2[float64, float64]) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "RectTransform_set_AnchorMin",
-		Service:   "UI",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetLocalPosition - position of the rectangles pivot point relative to the
-// anchors.
-//
-// Allowed game scenes: any.
-func (s *RectTransform) SetLocalPosition(value types.Tuple3[float64, float64, float64]) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "RectTransform_set_LocalPosition",
-		Service:   "UI",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetLowerLeft - position of the rectangles lower left corner relative to the
-// anchors.
-//
-// Allowed game scenes: any.
-func (s *RectTransform) SetLowerLeft(value types.Tuple2[float64, float64]) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "RectTransform_set_LowerLeft",
-		Service:   "UI",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetPivot - location of the pivot point around which the rectangle rotates,
-// defined as a fraction of the size of the rectangle itself.
-//
-// Allowed game scenes: any.
-func (s *RectTransform) SetPivot(value types.Tuple2[float64, float64]) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "RectTransform_set_Pivot",
-		Service:   "UI",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetPosition - position of the rectangles pivot point relative to the anchors.
-//
-// Allowed game scenes: any.
-func (s *RectTransform) SetPosition(value types.Tuple2[float64, float64]) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "RectTransform_set_Position",
-		Service:   "UI",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetRotation - rotation, as a quaternion, of the object around its pivot
-// point.
-//
-// Allowed game scenes: any.
-func (s *RectTransform) SetRotation(value types.Tuple4[float64, float64, float64, float64]) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "RectTransform_set_Rotation",
-		Service:   "UI",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetScale - scale factor applied to the object in the x, y and z dimensions.
-//
-// Allowed game scenes: any.
-func (s *RectTransform) SetScale(value types.Tuple3[float64, float64, float64]) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "RectTransform_set_Scale",
-		Service:   "UI",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetSize - width and height of the rectangle.
-//
-// Allowed game scenes: any.
-func (s *RectTransform) SetSize(value types.Tuple2[float64, float64]) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "RectTransform_set_Size",
-		Service:   "UI",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
 }
 
 // SetUpperRight - position of the rectangles upper right corner relative to the
@@ -6838,6 +8639,39 @@ func (s *ScrollView) HorizontalStream() (*krpcgo.Stream[bool], error) {
 	return stream, nil
 }
 
+// SetHorizontal - whether the view can be scrolled from side to side.
+//
+// Allowed game scenes: any.
+func (s *ScrollView) SetHorizontal(value bool) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "ScrollView_set_Horizontal",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
 // LayoutElement - how much space the UI object asks a layout for.
 //
 // Allowed game scenes: any.
@@ -6971,6 +8805,39 @@ func (s *ScrollView) VerticalStream() (*krpcgo.Stream[bool], error) {
 	return stream, nil
 }
 
+// SetVertical - whether the view can be scrolled up and down.
+//
+// Allowed game scenes: any.
+func (s *ScrollView) SetVertical(value bool) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "ScrollView_set_Vertical",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
 // Visible - whether the UI object is visible.
 //
 // Allowed game scenes: any.
@@ -7034,72 +8901,6 @@ func (s *ScrollView) VisibleStream() (*krpcgo.Stream[bool], error) {
 		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
-}
-
-// SetHorizontal - whether the view can be scrolled from side to side.
-//
-// Allowed game scenes: any.
-func (s *ScrollView) SetHorizontal(value bool) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "ScrollView_set_Horizontal",
-		Service:   "UI",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetVertical - whether the view can be scrolled up and down.
-//
-// Allowed game scenes: any.
-func (s *ScrollView) SetVertical(value bool) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "ScrollView_set_Vertical",
-		Service:   "UI",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
 }
 
 // SetVisible - whether the UI object is visible.
@@ -7200,6 +9001,39 @@ func (s *SizeFitter) HorizontalFitStream() (*krpcgo.Stream[ContentSizeFit], erro
 	return stream, nil
 }
 
+// SetHorizontalFit - how the width of the panel is chosen.
+//
+// Allowed game scenes: any.
+func (s *SizeFitter) SetHorizontalFit(value ContentSizeFit) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "SizeFitter_set_HorizontalFit",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
 // VerticalFit - how the height of the panel is chosen.
 //
 // Allowed game scenes: any.
@@ -7265,39 +9099,6 @@ func (s *SizeFitter) VerticalFitStream() (*krpcgo.Stream[ContentSizeFit], error)
 	return stream, nil
 }
 
-// SetHorizontalFit - how the width of the panel is chosen.
-//
-// Allowed game scenes: any.
-func (s *SizeFitter) SetHorizontalFit(value ContentSizeFit) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "SizeFitter_set_HorizontalFit",
-		Service:   "UI",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
 // SetVerticalFit - how the height of the panel is chosen.
 //
 // Allowed game scenes: any.
@@ -7356,7 +9157,7 @@ func (s *Slider) Remove() error {
 	return nil
 }
 
-// Changed - whether the slider has been changed.
+// Changed - whether the user has changed the control's value.
 //
 // Allowed game scenes: any.
 func (s *Slider) Changed() (bool, error) {
@@ -7386,7 +9187,7 @@ func (s *Slider) Changed() (bool, error) {
 	return vv, nil
 }
 
-// ChangedStream - whether the slider has been changed.
+// ChangedStream - whether the user has changed the control's value.
 //
 // Allowed game scenes: any.
 func (s *Slider) ChangedStream() (*krpcgo.Stream[bool], error) {
@@ -7419,6 +9220,39 @@ func (s *Slider) ChangedStream() (*krpcgo.Stream[bool], error) {
 		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
+}
+
+// SetChanged - whether the user has changed the control's value.
+//
+// Allowed game scenes: any.
+func (s *Slider) SetChanged(value bool) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Slider_set_Changed",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
 }
 
 // Interactable - whether the control responds to the user.
@@ -7484,6 +9318,39 @@ func (s *Slider) InteractableStream() (*krpcgo.Stream[bool], error) {
 		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
+}
+
+// SetInteractable - whether the control responds to the user.
+//
+// Allowed game scenes: any.
+func (s *Slider) SetInteractable(value bool) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Slider_set_Interactable",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
 }
 
 // LayoutElement - how much space the UI object asks a layout for.
@@ -7589,6 +9456,41 @@ func (s *Slider) MaxStream() (*krpcgo.Stream[float32], error) {
 	return stream, nil
 }
 
+// SetMax - the value at the high end of the slider, which is its right hand
+// end, or the top of a vertical slider. Must not be less than <see
+// cref="M:UI.Slider.Min" />.
+//
+// Allowed game scenes: any.
+func (s *Slider) SetMax(value float32) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Slider_set_Max",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
 // Min - the value at the low end of the slider, which is its left hand end, or
 // the bottom of a vertical slider. Must not be greater than <see
 // cref="M:UI.Slider.Max" />.
@@ -7656,6 +9558,41 @@ func (s *Slider) MinStream() (*krpcgo.Stream[float32], error) {
 		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
+}
+
+// SetMin - the value at the low end of the slider, which is its left hand end,
+// or the bottom of a vertical slider. Must not be greater than <see
+// cref="M:UI.Slider.Max" />.
+//
+// Allowed game scenes: any.
+func (s *Slider) SetMin(value float32) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Slider_set_Min",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
 }
 
 // RectTransform - the rect transform for the UI object.
@@ -7759,6 +9696,40 @@ func (s *Slider) TooltipStream() (*krpcgo.Stream[string], error) {
 	return stream, nil
 }
 
+// SetTooltip - a short piece of text shown beside the pointer while it rests on
+// the control. Empty, the default, shows nothing.
+//
+// Allowed game scenes: any.
+func (s *Slider) SetTooltip(value string) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Slider_set_Tooltip",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
 // Value - the value of the slider, between <see cref="M:UI.Slider.Min" /> and
 // <see cref="M:UI.Slider.Max" />. Setting a value outside the range is refused.
 //
@@ -7827,6 +9798,41 @@ func (s *Slider) ValueStream() (*krpcgo.Stream[float32], error) {
 	return stream, nil
 }
 
+// SetValue - the value of the slider, between <see cref="M:UI.Slider.Min" />
+// and <see cref="M:UI.Slider.Max" />. Setting a value outside the range is
+// refused.
+//
+// Allowed game scenes: any.
+func (s *Slider) SetValue(value float32) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Slider_set_Value",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
 // Visible - whether the UI object is visible.
 //
 // Allowed game scenes: any.
@@ -7890,211 +9896,6 @@ func (s *Slider) VisibleStream() (*krpcgo.Stream[bool], error) {
 		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
-}
-
-// SetChanged - whether the slider has been changed.
-//
-// Allowed game scenes: any.
-func (s *Slider) SetChanged(value bool) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Slider_set_Changed",
-		Service:   "UI",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetInteractable - whether the control responds to the user.
-//
-// Allowed game scenes: any.
-func (s *Slider) SetInteractable(value bool) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Slider_set_Interactable",
-		Service:   "UI",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetMax - the value at the high end of the slider, which is its right hand
-// end, or the top of a vertical slider. Must not be less than <see
-// cref="M:UI.Slider.Min" />.
-//
-// Allowed game scenes: any.
-func (s *Slider) SetMax(value float32) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Slider_set_Max",
-		Service:   "UI",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetMin - the value at the low end of the slider, which is its left hand end,
-// or the bottom of a vertical slider. Must not be greater than <see
-// cref="M:UI.Slider.Max" />.
-//
-// Allowed game scenes: any.
-func (s *Slider) SetMin(value float32) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Slider_set_Min",
-		Service:   "UI",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetTooltip - a short piece of text shown beside the pointer while it rests on
-// the control. Empty, the default, shows nothing.
-//
-// Allowed game scenes: any.
-func (s *Slider) SetTooltip(value string) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Slider_set_Tooltip",
-		Service:   "UI",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetValue - the value of the slider, between <see cref="M:UI.Slider.Min" />
-// and <see cref="M:UI.Slider.Max" />. Setting a value outside the range is
-// refused.
-//
-// Allowed game scenes: any.
-func (s *Slider) SetValue(value float32) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Slider_set_Value",
-		Service:   "UI",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
 }
 
 // SetVisible - whether the UI object is visible.
@@ -8218,6 +10019,39 @@ func (s *Text) AlignmentStream() (*krpcgo.Stream[TextAnchor], error) {
 		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
+}
+
+// SetAlignment - alignment.
+//
+// Allowed game scenes: any.
+func (s *Text) SetAlignment(value TextAnchor) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Text_set_Alignment",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
 }
 
 // AvailableFonts - a list of all available fonts.
@@ -8350,6 +10184,39 @@ func (s *Text) ContentStream() (*krpcgo.Stream[string], error) {
 	return stream, nil
 }
 
+// SetContent - the text string
+//
+// Allowed game scenes: any.
+func (s *Text) SetContent(value string) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Text_set_Content",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
 // Font - name of the font
 //
 // Allowed game scenes: any.
@@ -8413,6 +10280,39 @@ func (s *Text) FontStream() (*krpcgo.Stream[string], error) {
 		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
+}
+
+// SetFont - name of the font
+//
+// Allowed game scenes: any.
+func (s *Text) SetFont(value string) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Text_set_Font",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
 }
 
 // LayoutElement - how much space the UI object asks a layout for.
@@ -8514,6 +10414,39 @@ func (s *Text) LineSpacingStream() (*krpcgo.Stream[float32], error) {
 	return stream, nil
 }
 
+// SetLineSpacing - line spacing.
+//
+// Allowed game scenes: any.
+func (s *Text) SetLineSpacing(value float32) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Text_set_LineSpacing",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
 // RectTransform - the rect transform for the UI object.
 //
 // Allowed game scenes: any.
@@ -8613,6 +10546,39 @@ func (s *Text) SizeStream() (*krpcgo.Stream[int32], error) {
 	return stream, nil
 }
 
+// SetSize - font size.
+//
+// Allowed game scenes: any.
+func (s *Text) SetSize(value int32) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Text_set_Size",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
 // Style - font style.
 //
 // Allowed game scenes: any.
@@ -8678,6 +10644,39 @@ func (s *Text) StyleStream() (*krpcgo.Stream[FontStyle], error) {
 	return stream, nil
 }
 
+// SetStyle - font style.
+//
+// Allowed game scenes: any.
+func (s *Text) SetStyle(value FontStyle) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Text_set_Style",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
 // Visible - whether the UI object is visible.
 //
 // Allowed game scenes: any.
@@ -8741,6 +10740,39 @@ func (s *Text) VisibleStream() (*krpcgo.Stream[bool], error) {
 		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
+}
+
+// SetVisible - whether the UI object is visible.
+//
+// Allowed game scenes: any.
+func (s *Text) SetVisible(value bool) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Text_set_Visible",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
 }
 
 // WordWrap - whether the text wraps onto further lines when it is wider than
@@ -8814,237 +10846,6 @@ func (s *Text) WordWrapStream() (*krpcgo.Stream[bool], error) {
 	return stream, nil
 }
 
-// SetAlignment - alignment.
-//
-// Allowed game scenes: any.
-func (s *Text) SetAlignment(value TextAnchor) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Text_set_Alignment",
-		Service:   "UI",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetContent - the text string
-//
-// Allowed game scenes: any.
-func (s *Text) SetContent(value string) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Text_set_Content",
-		Service:   "UI",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetFont - name of the font
-//
-// Allowed game scenes: any.
-func (s *Text) SetFont(value string) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Text_set_Font",
-		Service:   "UI",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetLineSpacing - line spacing.
-//
-// Allowed game scenes: any.
-func (s *Text) SetLineSpacing(value float32) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Text_set_LineSpacing",
-		Service:   "UI",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetSize - font size.
-//
-// Allowed game scenes: any.
-func (s *Text) SetSize(value int32) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Text_set_Size",
-		Service:   "UI",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetStyle - font style.
-//
-// Allowed game scenes: any.
-func (s *Text) SetStyle(value FontStyle) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Text_set_Style",
-		Service:   "UI",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetVisible - whether the UI object is visible.
-//
-// Allowed game scenes: any.
-func (s *Text) SetVisible(value bool) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Text_set_Visible",
-		Service:   "UI",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
 // SetWordWrap - whether the text wraps onto further lines when it is wider than
 // the space it has. Text that does not wrap carries on past the edge, and its
 // preferred size is that of a single line, so a changing value leaves a layout
@@ -9056,333 +10857,6 @@ func (s *Text) SetWordWrap(value bool) error {
 	var argBytes []byte
 	request := &types.ProcedureCall{
 		Procedure: "Text_set_WordWrap",
-		Service:   "UI",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// Remove - remove the UI object.
-//
-// Allowed game scenes: any.
-func (s *ToggleGroup) Remove() error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "ToggleGroup_Remove",
-		Service:   "UI",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// AllowSwitchOff - whether all of the toggles in the group are allowed to be
-// unchecked at once.
-//
-// Allowed game scenes: any.
-func (s *ToggleGroup) AllowSwitchOff() (bool, error) {
-	var err error
-	var argBytes []byte
-	var vv bool
-	request := &types.ProcedureCall{
-		Procedure: "ToggleGroup_get_AllowSwitchOff",
-		Service:   "UI",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	return vv, nil
-}
-
-// AllowSwitchOffStream - whether all of the toggles in the group are allowed to
-// be unchecked at once.
-//
-// Allowed game scenes: any.
-func (s *ToggleGroup) AllowSwitchOffStream() (*krpcgo.Stream[bool], error) {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "ToggleGroup_get_AllowSwitchOff",
-		Service:   "UI",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	krpc := krpc.New(s.Client)
-	st, err := krpc.AddStream(request)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	rawStream := s.Client.GetStream(st)
-	stream := krpcgo.MapStream(rawStream, func(b []byte) bool {
-		var value bool
-		encode.Unmarshal(b, &value)
-		return value
-	})
-	stream.AddCloser(func() error {
-		return tracerr.Wrap(krpc.RemoveStream(st))
-	})
-	return stream, nil
-}
-
-// LayoutElement - how much space the UI object asks a layout for.
-//
-// Allowed game scenes: any.
-func (s *ToggleGroup) LayoutElement() (*LayoutElement, error) {
-	var err error
-	var argBytes []byte
-	var vv LayoutElement
-	request := &types.ProcedureCall{
-		Procedure: "ToggleGroup_get_LayoutElement",
-		Service:   "UI",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	if result.IsNull {
-		return nil, nil
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	vv.Client = s.Client
-	return &vv, nil
-}
-
-// RectTransform - the rect transform for the UI object.
-//
-// Allowed game scenes: any.
-func (s *ToggleGroup) RectTransform() (*RectTransform, error) {
-	var err error
-	var argBytes []byte
-	var vv RectTransform
-	request := &types.ProcedureCall{
-		Procedure: "ToggleGroup_get_RectTransform",
-		Service:   "UI",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	if result.IsNull {
-		return nil, nil
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	vv.Client = s.Client
-	return &vv, nil
-}
-
-// Selected - the toggle in the group that is checked, or nil if none of them
-// are.
-//
-// Allowed game scenes: any.
-func (s *ToggleGroup) Selected() (*Toggle, error) {
-	var err error
-	var argBytes []byte
-	var vv Toggle
-	request := &types.ProcedureCall{
-		Procedure: "ToggleGroup_get_Selected",
-		Service:   "UI",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	if result.IsNull {
-		return nil, nil
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return &vv, tracerr.Wrap(err)
-	}
-	vv.Client = s.Client
-	return &vv, nil
-}
-
-// Visible - whether the UI object is visible.
-//
-// Allowed game scenes: any.
-func (s *ToggleGroup) Visible() (bool, error) {
-	var err error
-	var argBytes []byte
-	var vv bool
-	request := &types.ProcedureCall{
-		Procedure: "ToggleGroup_get_Visible",
-		Service:   "UI",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	return vv, nil
-}
-
-// VisibleStream - whether the UI object is visible.
-//
-// Allowed game scenes: any.
-func (s *ToggleGroup) VisibleStream() (*krpcgo.Stream[bool], error) {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "ToggleGroup_get_Visible",
-		Service:   "UI",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	krpc := krpc.New(s.Client)
-	st, err := krpc.AddStream(request)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	rawStream := s.Client.GetStream(st)
-	stream := krpcgo.MapStream(rawStream, func(b []byte) bool {
-		var value bool
-		encode.Unmarshal(b, &value)
-		return value
-	})
-	stream.AddCloser(func() error {
-		return tracerr.Wrap(krpc.RemoveStream(st))
-	})
-	return stream, nil
-}
-
-// SetAllowSwitchOff - whether all of the toggles in the group are allowed to be
-// unchecked at once.
-//
-// Allowed game scenes: any.
-func (s *ToggleGroup) SetAllowSwitchOff(value bool) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "ToggleGroup_set_AllowSwitchOff",
-		Service:   "UI",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetVisible - whether the UI object is visible.
-//
-// Allowed game scenes: any.
-func (s *ToggleGroup) SetVisible(value bool) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "ToggleGroup_set_Visible",
 		Service:   "UI",
 	}
 	argBytes, err = encode.Marshal(s)
@@ -9433,7 +10907,7 @@ func (s *Toggle) Remove() error {
 	return nil
 }
 
-// Changed - whether the toggle has been changed.
+// Changed - whether the user has changed the control's value.
 //
 // Allowed game scenes: any.
 func (s *Toggle) Changed() (bool, error) {
@@ -9463,7 +10937,7 @@ func (s *Toggle) Changed() (bool, error) {
 	return vv, nil
 }
 
-// ChangedStream - whether the toggle has been changed.
+// ChangedStream - whether the user has changed the control's value.
 //
 // Allowed game scenes: any.
 func (s *Toggle) ChangedStream() (*krpcgo.Stream[bool], error) {
@@ -9496,6 +10970,39 @@ func (s *Toggle) ChangedStream() (*krpcgo.Stream[bool], error) {
 		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
+}
+
+// SetChanged - whether the user has changed the control's value.
+//
+// Allowed game scenes: any.
+func (s *Toggle) SetChanged(value bool) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Toggle_set_Changed",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
 }
 
 // Checked - whether the toggle is checked.
@@ -9563,6 +11070,39 @@ func (s *Toggle) CheckedStream() (*krpcgo.Stream[bool], error) {
 	return stream, nil
 }
 
+// SetChecked - whether the toggle is checked.
+//
+// Allowed game scenes: any.
+func (s *Toggle) SetChecked(value bool) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Toggle_set_Checked",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
 // Group - the group that the toggle belongs to, or nil if it does not belong to
 // one.
 //
@@ -9596,6 +11136,40 @@ func (s *Toggle) Group() (*ToggleGroup, error) {
 	}
 	vv.Client = s.Client
 	return &vv, nil
+}
+
+// SetGroup - the group that the toggle belongs to, or nil if it does not belong
+// to one.
+//
+// Allowed game scenes: any.
+func (s *Toggle) SetGroup(value *ToggleGroup) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Toggle_set_Group",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
 }
 
 // Interactable - whether the control responds to the user.
@@ -9661,6 +11235,39 @@ func (s *Toggle) InteractableStream() (*krpcgo.Stream[bool], error) {
 		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
+}
+
+// SetInteractable - whether the control responds to the user.
+//
+// Allowed game scenes: any.
+func (s *Toggle) SetInteractable(value bool) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Toggle_set_Interactable",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
 }
 
 // LayoutElement - how much space the UI object asks a layout for.
@@ -9832,6 +11439,40 @@ func (s *Toggle) TooltipStream() (*krpcgo.Stream[string], error) {
 	return stream, nil
 }
 
+// SetTooltip - a short piece of text shown beside the pointer while it rests on
+// the control. Empty, the default, shows nothing.
+//
+// Allowed game scenes: any.
+func (s *Toggle) SetTooltip(value string) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Toggle_set_Tooltip",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
 // Visible - whether the UI object is visible.
 //
 // Allowed game scenes: any.
@@ -9897,173 +11538,6 @@ func (s *Toggle) VisibleStream() (*krpcgo.Stream[bool], error) {
 	return stream, nil
 }
 
-// SetChanged - whether the toggle has been changed.
-//
-// Allowed game scenes: any.
-func (s *Toggle) SetChanged(value bool) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Toggle_set_Changed",
-		Service:   "UI",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetChecked - whether the toggle is checked.
-//
-// Allowed game scenes: any.
-func (s *Toggle) SetChecked(value bool) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Toggle_set_Checked",
-		Service:   "UI",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetGroup - the group that the toggle belongs to, or nil if it does not belong
-// to one.
-//
-// Allowed game scenes: any.
-func (s *Toggle) SetGroup(value *ToggleGroup) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Toggle_set_Group",
-		Service:   "UI",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetInteractable - whether the control responds to the user.
-//
-// Allowed game scenes: any.
-func (s *Toggle) SetInteractable(value bool) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Toggle_set_Interactable",
-		Service:   "UI",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetTooltip - a short piece of text shown beside the pointer while it rests on
-// the control. Empty, the default, shows nothing.
-//
-// Allowed game scenes: any.
-func (s *Toggle) SetTooltip(value string) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Toggle_set_Tooltip",
-		Service:   "UI",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
 // SetVisible - whether the UI object is visible.
 //
 // Allowed game scenes: any.
@@ -10097,16 +11571,151 @@ func (s *Toggle) SetVisible(value bool) error {
 	return nil
 }
 
-// StockCanvas - the stock UI canvas.
+// Remove - remove the UI object.
 //
 // Allowed game scenes: any.
-func (s *UI) StockCanvas() (*Canvas, error) {
+func (s *ToggleGroup) Remove() error {
 	var err error
-	var vv Canvas
+	var argBytes []byte
 	request := &types.ProcedureCall{
-		Procedure: "get_StockCanvas",
+		Procedure: "ToggleGroup_Remove",
 		Service:   "UI",
 	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// AllowSwitchOff - whether all of the toggles in the group are allowed to be
+// unchecked at once.
+//
+// Allowed game scenes: any.
+func (s *ToggleGroup) AllowSwitchOff() (bool, error) {
+	var err error
+	var argBytes []byte
+	var vv bool
+	request := &types.ProcedureCall{
+		Procedure: "ToggleGroup_get_AllowSwitchOff",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// AllowSwitchOffStream - whether all of the toggles in the group are allowed to
+// be unchecked at once.
+//
+// Allowed game scenes: any.
+func (s *ToggleGroup) AllowSwitchOffStream() (*krpcgo.Stream[bool], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "ToggleGroup_get_AllowSwitchOff",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) bool {
+		var value bool
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// SetAllowSwitchOff - whether all of the toggles in the group are allowed to be
+// unchecked at once.
+//
+// Allowed game scenes: any.
+func (s *ToggleGroup) SetAllowSwitchOff(value bool) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "ToggleGroup_set_AllowSwitchOff",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// LayoutElement - how much space the UI object asks a layout for.
+//
+// Allowed game scenes: any.
+func (s *ToggleGroup) LayoutElement() (*LayoutElement, error) {
+	var err error
+	var argBytes []byte
+	var vv LayoutElement
+	request := &types.ProcedureCall{
+		Procedure: "ToggleGroup_get_LayoutElement",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
 	result, err := s.Client.Call(request)
 	if err != nil {
 		return &vv, tracerr.Wrap(err)
@@ -10120,4 +11729,171 @@ func (s *UI) StockCanvas() (*Canvas, error) {
 	}
 	vv.Client = s.Client
 	return &vv, nil
+}
+
+// RectTransform - the rect transform for the UI object.
+//
+// Allowed game scenes: any.
+func (s *ToggleGroup) RectTransform() (*RectTransform, error) {
+	var err error
+	var argBytes []byte
+	var vv RectTransform
+	request := &types.ProcedureCall{
+		Procedure: "ToggleGroup_get_RectTransform",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// Selected - the toggle in the group that is checked, or nil if none of them
+// are.
+//
+// Allowed game scenes: any.
+func (s *ToggleGroup) Selected() (*Toggle, error) {
+	var err error
+	var argBytes []byte
+	var vv Toggle
+	request := &types.ProcedureCall{
+		Procedure: "ToggleGroup_get_Selected",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// Visible - whether the UI object is visible.
+//
+// Allowed game scenes: any.
+func (s *ToggleGroup) Visible() (bool, error) {
+	var err error
+	var argBytes []byte
+	var vv bool
+	request := &types.ProcedureCall{
+		Procedure: "ToggleGroup_get_Visible",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// VisibleStream - whether the UI object is visible.
+//
+// Allowed game scenes: any.
+func (s *ToggleGroup) VisibleStream() (*krpcgo.Stream[bool], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "ToggleGroup_get_Visible",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) bool {
+		var value bool
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// SetVisible - whether the UI object is visible.
+//
+// Allowed game scenes: any.
+func (s *ToggleGroup) SetVisible(value bool) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "ToggleGroup_set_Visible",
+		Service:   "UI",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
 }

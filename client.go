@@ -12,11 +12,11 @@ import (
 	"github.com/ztrue/tracerr"
 )
 
-// ProtocolVersion is the kRPC protocol version this client speaks (kRPC 0.8+).
-const ProtocolVersion = 2
+// ProtocolVersion is the kRPC protocol version this client speaks (kRPC 0.9+).
+const ProtocolVersion = 3
 
 // KRPCClient is a client for a kRPC server. Requests, responses and stream
-// updates all travel over a single connection (protocol version 2).
+// updates all travel over a single connection (protocol version 3).
 type KRPCClient struct {
 	KRPCClientConfig
 	conn net.Conn

@@ -3,7 +3,6 @@
 package main
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 	"log"
@@ -64,9 +63,8 @@ func main() {
 	}
 }
 
-// loadServices reads kRPC service definition files. Their layout matches the
-// Service protobuf message, except that procedures, classes, enumerations,
-// exceptions and structs are maps keyed by name.
+// loadServices reads kRPC service definition files (kRPC 0.9+): a JSON list
+// of Service messages, with type kinds and game scenes in lower case.
 func loadServices(dir string, only []string) ([]*types.Service, error) {
 	files, err := filepath.Glob(filepath.Join(dir, "KRPC*.json"))
 	if err != nil {
@@ -78,65 +76,103 @@ func loadServices(dir string, only []string) ([]*types.Service, error) {
 		if err != nil {
 			return nil, err
 		}
-		var defs map[string]map[string]json.RawMessage
+		var defs []any
 		if err := json.Unmarshal(raw, &defs); err != nil {
 			return nil, fmt.Errorf("%v: %w", file, err)
 		}
-		for name, def := range defs {
-			if len(only) > 0 && !slices.Contains(only, name) {
-				continue
-			}
-			def["name"], _ = json.Marshal(name)
-			for _, key := range []string{"procedures", "classes", "enumerations", "exceptions", "structs"} {
-				if def[key] == nil {
-					continue
-				}
-				var byName orderedMap
-				if err := json.Unmarshal(def[key], &byName); err != nil {
-					return nil, fmt.Errorf("%v %v.%v: %w", file, name, key, err)
-				}
-				list := make([]map[string]json.RawMessage, 0, len(byName))
-				for _, item := range byName {
-					item.value["name"], _ = json.Marshal(item.key)
-					list = append(list, item.value)
-				}
-				def[key], _ = json.Marshal(list)
-			}
-			b, _ := json.Marshal(def)
+		for _, def := range defs {
+			b, _ := json.Marshal(toProtoJSON(def, ""))
 			var service types.Service
 			if err := (protojson.UnmarshalOptions{DiscardUnknown: true}).Unmarshal(b, &service); err != nil {
-				return nil, fmt.Errorf("%v %v: %w", file, name, err)
+				return nil, fmt.Errorf("%v: %w", file, err)
 			}
+			if len(only) > 0 && !slices.Contains(only, service.Name) {
+				continue
+			}
+			flattenService(&service)
 			services = append(services, &service)
 		}
 	}
 	return services, nil
 }
 
-type keyedItem struct {
-	key   string
-	value map[string]json.RawMessage
+// toProtoJSON renames a type's "kind" to "code" and upper-cases it and the
+// game scenes, so the definition reads as protobuf JSON.
+func toProtoJSON(v any, key string) any {
+	switch v := v.(type) {
+	case map[string]any:
+		out := make(map[string]any, len(v))
+		for k, item := range v {
+			if k == "kind" {
+				out["code"] = strings.ToUpper(item.(string))
+				continue
+			}
+			out[k] = toProtoJSON(item, k)
+		}
+		return out
+	case []any:
+		for i, item := range v {
+			v[i] = toProtoJSON(item, key)
+		}
+		return v
+	case string:
+		if key == "game_scenes" {
+			return strings.ToUpper(v)
+		}
+	}
+	return v
 }
 
-// orderedMap decodes a JSON object keeping its key order, so the generated
-// code follows the order of the definition file.
-type orderedMap []keyedItem
+// flattenService turns the grouped members of a service (properties, and the
+// methods and properties of each class) into the flat procedure list the
+// generator works from, each named by its wire procedure name.
+func flattenService(service *types.Service) {
+	procs := service.Procedures
+	for _, p := range procs {
+		p.Name = p.Procedure
+	}
+	procs = append(procs, propertyProcedures(service.Properties, nil)...)
+	for _, class := range service.Classes {
+		this := &types.Parameter{Name: "this", Type: &types.Type{
+			Code: types.Type_CLASS, Service: service.Name, Name: class.Name,
+		}}
+		for _, m := range class.Methods {
+			m.Name = m.Procedure
+			m.Parameters = append([]*types.Parameter{this}, m.Parameters...)
+			procs = append(procs, m)
+		}
+		for _, m := range class.StaticMethods {
+			m.Name = m.Procedure
+			procs = append(procs, m)
+		}
+		procs = append(procs, propertyProcedures(class.Properties, this)...)
+	}
+	service.Procedures = procs
+}
 
-func (m *orderedMap) UnmarshalJSON(b []byte) error {
-	dec := json.NewDecoder(bytes.NewReader(b))
-	if _, err := dec.Token(); err != nil { // {
-		return err
+// propertyProcedures makes a getter and a setter procedure for each property.
+// this is the instance parameter of a class property, nil for a service one.
+func propertyProcedures(props []*types.Property, this *types.Parameter) []*types.Procedure {
+	var params []*types.Parameter
+	if this != nil {
+		params = append(params, this)
 	}
-	for dec.More() {
-		tok, err := dec.Token()
-		if err != nil {
-			return err
+	var procs []*types.Procedure
+	for _, prop := range props {
+		if g := prop.Getter; g != nil {
+			procs = append(procs, &types.Procedure{
+				Name: g.Procedure, Parameters: params, ReturnType: prop.Type,
+				GameScenes: g.GameScenes, Documentation: prop.Documentation,
+			})
 		}
-		var v map[string]json.RawMessage
-		if err := dec.Decode(&v); err != nil {
-			return err
+		if st := prop.Setter; st != nil {
+			procs = append(procs, &types.Procedure{
+				Name:          st.Procedure,
+				Parameters:    append(slices.Clone(params), &types.Parameter{Name: "value", Type: prop.Type}),
+				GameScenes:    st.GameScenes,
+				Documentation: prop.Documentation,
+			})
 		}
-		*m = append(*m, keyedItem{key: tok.(string), value: v})
 	}
-	return nil
+	return procs
 }

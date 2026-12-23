@@ -742,6 +742,211 @@ func (s *Debug) SetVelocity(velocity types.Tuple3[float64, float64, float64], re
 	return nil
 }
 
+// SpawnAsteroid - spawn an asteroid on the orbit with the given orbital
+// elements.
+//
+// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION.
+func (s *Debug) SpawnAsteroid(body *spacecenter.CelestialBody, semiMajorAxis float64, eccentricity float64, inclination float64, longitudeOfAscendingNode float64, argumentOfPeriapsis float64, meanAnomalyAtEpoch float64, epoch float64, sizeClass spacecenter.SpaceObjectSizeClass) (*spacecenter.Vessel, error) {
+	var err error
+	var argBytes []byte
+	var vv spacecenter.Vessel
+	request := &types.ProcedureCall{
+		Procedure: "SpawnAsteroid",
+		Service:   "Debug",
+	}
+	argBytes, err = encode.Marshal(body)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(semiMajorAxis)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(eccentricity)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x2),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(inclination)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x3),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(longitudeOfAscendingNode)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x4),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(argumentOfPeriapsis)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x5),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(meanAnomalyAtEpoch)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x6),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(epoch)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x7),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(sizeClass)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x8),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// SpawnComet - spawn a comet on the orbit with the given orbital elements.
+//
+// Allowed game scenes: SPACE_CENTER, FLIGHT, TRACKING_STATION.
+func (s *Debug) SpawnComet(body *spacecenter.CelestialBody, semiMajorAxis float64, eccentricity float64, inclination float64, longitudeOfAscendingNode float64, argumentOfPeriapsis float64, meanAnomalyAtEpoch float64, epoch float64, sizeClass spacecenter.SpaceObjectSizeClass, cometType string) (*spacecenter.Vessel, error) {
+	var err error
+	var argBytes []byte
+	var vv spacecenter.Vessel
+	request := &types.ProcedureCall{
+		Procedure: "SpawnComet",
+		Service:   "Debug",
+	}
+	argBytes, err = encode.Marshal(body)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(semiMajorAxis)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(eccentricity)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x2),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(inclination)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x3),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(longitudeOfAscendingNode)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x4),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(argumentOfPeriapsis)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x5),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(meanAnomalyAtEpoch)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x6),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(epoch)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x7),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(sizeClass)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x8),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(cometType)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x9),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
 // UnlockTechnologyTree - research every node in the technology tree and
 // purchase every part in it. Only available in career and science mode.
 //
@@ -825,6 +1030,32 @@ func (s *Debug) AllowPartClippingStream() (*krpcgo.Stream[bool], error) {
 	return stream, nil
 }
 
+// SetAllowPartClipping - whether parts may be placed so that they intersect one
+// another in the editor.
+//
+// Allowed game scenes: any.
+func (s *Debug) SetAllowPartClipping(value bool) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "set_AllowPartClipping",
+		Service:   "Debug",
+	}
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
 // BiomesVisible - whether biome boundaries are drawn on the surface of bodies.
 //
 // Allowed game scenes: any.
@@ -873,6 +1104,32 @@ func (s *Debug) BiomesVisibleStream() (*krpcgo.Stream[bool], error) {
 	return stream, nil
 }
 
+// SetBiomesVisible - whether biome boundaries are drawn on the surface of
+// bodies.
+//
+// Allowed game scenes: any.
+func (s *Debug) SetBiomesVisible(value bool) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "set_BiomesVisible",
+		Service:   "Debug",
+	}
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
 // Funds - the number of funds the player has. Only available in career mode.
 //
 // Allowed game scenes: any.
@@ -919,6 +1176,31 @@ func (s *Debug) FundsStream() (*krpcgo.Stream[float64], error) {
 		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
+}
+
+// SetFunds - the number of funds the player has. Only available in career mode.
+//
+// Allowed game scenes: any.
+func (s *Debug) SetFunds(value float64) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "set_Funds",
+		Service:   "Debug",
+	}
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
 }
 
 // GravityMultiplier - multiplier applied to the force of gravity on every
@@ -970,6 +1252,32 @@ func (s *Debug) GravityMultiplierStream() (*krpcgo.Stream[float64], error) {
 	return stream, nil
 }
 
+// SetGravityMultiplier - multiplier applied to the force of gravity on every
+// vessel. 1 is normal gravity, 0 is weightlessness.
+//
+// Allowed game scenes: any.
+func (s *Debug) SetGravityMultiplier(value float64) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "set_GravityMultiplier",
+		Service:   "Debug",
+	}
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
 // IgnoreAgencyMindsetOnContracts - whether contracts are offered regardless of
 // the agency mindset that normally restricts which ones appear.
 //
@@ -1017,6 +1325,32 @@ func (s *Debug) IgnoreAgencyMindsetOnContractsStream() (*krpcgo.Stream[bool], er
 		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
+}
+
+// SetIgnoreAgencyMindsetOnContracts - whether contracts are offered regardless
+// of the agency mindset that normally restricts which ones appear.
+//
+// Allowed game scenes: any.
+func (s *Debug) SetIgnoreAgencyMindsetOnContracts(value bool) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "set_IgnoreAgencyMindsetOnContracts",
+		Service:   "Debug",
+	}
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
 }
 
 // IgnoreEVAConstructionMassLimit - whether EVA construction may move parts
@@ -1068,6 +1402,32 @@ func (s *Debug) IgnoreEVAConstructionMassLimitStream() (*krpcgo.Stream[bool], er
 	return stream, nil
 }
 
+// SetIgnoreEVAConstructionMassLimit - whether EVA construction may move parts
+// heavier than a kerbal can normally carry.
+//
+// Allowed game scenes: any.
+func (s *Debug) SetIgnoreEVAConstructionMassLimit(value bool) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "set_IgnoreEVAConstructionMassLimit",
+		Service:   "Debug",
+	}
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
 // IgnoreKerbalInventoryLimits - whether a kerbal's inventory may hold more than
 // its slot and mass limits allow.
 //
@@ -1115,6 +1475,32 @@ func (s *Debug) IgnoreKerbalInventoryLimitsStream() (*krpcgo.Stream[bool], error
 		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
+}
+
+// SetIgnoreKerbalInventoryLimits - whether a kerbal's inventory may hold more
+// than its slot and mass limits allow.
+//
+// Allowed game scenes: any.
+func (s *Debug) SetIgnoreKerbalInventoryLimits(value bool) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "set_IgnoreKerbalInventoryLimits",
+		Service:   "Debug",
+	}
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
 }
 
 // IgnoreMaxTemperature - whether parts survive temperatures above their
@@ -1166,6 +1552,32 @@ func (s *Debug) IgnoreMaxTemperatureStream() (*krpcgo.Stream[bool], error) {
 	return stream, nil
 }
 
+// SetIgnoreMaxTemperature - whether parts survive temperatures above their
+// maximum, instead of exploding.
+//
+// Allowed game scenes: any.
+func (s *Debug) SetIgnoreMaxTemperature(value bool) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "set_IgnoreMaxTemperature",
+		Service:   "Debug",
+	}
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
 // InfiniteElectricity - whether parts draw no electric charge.
 //
 // Allowed game scenes: any.
@@ -1211,6 +1623,31 @@ func (s *Debug) InfiniteElectricityStream() (*krpcgo.Stream[bool], error) {
 		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
+}
+
+// SetInfiniteElectricity - whether parts draw no electric charge.
+//
+// Allowed game scenes: any.
+func (s *Debug) SetInfiniteElectricity(value bool) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "set_InfiniteElectricity",
+		Service:   "Debug",
+	}
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
 }
 
 // InfinitePropellant - whether engines and RCS thrusters draw no propellant.
@@ -1259,6 +1696,31 @@ func (s *Debug) InfinitePropellantStream() (*krpcgo.Stream[bool], error) {
 		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
+}
+
+// SetInfinitePropellant - whether engines and RCS thrusters draw no propellant.
+//
+// Allowed game scenes: any.
+func (s *Debug) SetInfinitePropellant(value bool) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "set_InfinitePropellant",
+		Service:   "Debug",
+	}
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
 }
 
 // NoCrashDamage - whether parts survive collisions that would otherwise destroy
@@ -1310,6 +1772,32 @@ func (s *Debug) NoCrashDamageStream() (*krpcgo.Stream[bool], error) {
 	return stream, nil
 }
 
+// SetNoCrashDamage - whether parts survive collisions that would otherwise
+// destroy them.
+//
+// Allowed game scenes: any.
+func (s *Debug) SetNoCrashDamage(value bool) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "set_NoCrashDamage",
+		Service:   "Debug",
+	}
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
 // NonStrictAttachmentOrientation - whether parts may be attached in any
 // orientation, rather than only the ones their attachment nodes allow.
 //
@@ -1357,6 +1845,32 @@ func (s *Debug) NonStrictAttachmentOrientationStream() (*krpcgo.Stream[bool], er
 		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
+}
+
+// SetNonStrictAttachmentOrientation - whether parts may be attached in any
+// orientation, rather than only the ones their attachment nodes allow.
+//
+// Allowed game scenes: any.
+func (s *Debug) SetNonStrictAttachmentOrientation(value bool) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "set_NonStrictAttachmentOrientation",
+		Service:   "Debug",
+	}
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
 }
 
 // PauseOnVesselUnpack - whether the game pauses whenever a vessel comes off
@@ -1408,6 +1922,32 @@ func (s *Debug) PauseOnVesselUnpackStream() (*krpcgo.Stream[bool], error) {
 	return stream, nil
 }
 
+// SetPauseOnVesselUnpack - whether the game pauses whenever a vessel comes off
+// rails.
+//
+// Allowed game scenes: any.
+func (s *Debug) SetPauseOnVesselUnpack(value bool) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "set_PauseOnVesselUnpack",
+		Service:   "Debug",
+	}
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
 // Reputation - the player's reputation. Only available in career mode.
 //
 // Allowed game scenes: any.
@@ -1453,6 +1993,31 @@ func (s *Debug) ReputationStream() (*krpcgo.Stream[float32], error) {
 		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
+}
+
+// SetReputation - the player's reputation. Only available in career mode.
+//
+// Allowed game scenes: any.
+func (s *Debug) SetReputation(value float32) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "set_Reputation",
+		Service:   "Debug",
+	}
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
 }
 
 // Science - the amount of science the player has. Only available in career and
@@ -1504,6 +2069,32 @@ func (s *Debug) ScienceStream() (*krpcgo.Stream[float32], error) {
 	return stream, nil
 }
 
+// SetScience - the amount of science the player has. Only available in career
+// and science mode.
+//
+// Allowed game scenes: any.
+func (s *Debug) SetScience(value float32) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "set_Science",
+		Service:   "Debug",
+	}
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
 // UnbreakableJoints - whether the joints between parts are rigid and cannot
 // break.
 //
@@ -1551,392 +2142,6 @@ func (s *Debug) UnbreakableJointsStream() (*krpcgo.Stream[bool], error) {
 		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
-}
-
-// SetAllowPartClipping - whether parts may be placed so that they intersect one
-// another in the editor.
-//
-// Allowed game scenes: any.
-func (s *Debug) SetAllowPartClipping(value bool) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "set_AllowPartClipping",
-		Service:   "Debug",
-	}
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetBiomesVisible - whether biome boundaries are drawn on the surface of
-// bodies.
-//
-// Allowed game scenes: any.
-func (s *Debug) SetBiomesVisible(value bool) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "set_BiomesVisible",
-		Service:   "Debug",
-	}
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetFunds - the number of funds the player has. Only available in career mode.
-//
-// Allowed game scenes: any.
-func (s *Debug) SetFunds(value float64) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "set_Funds",
-		Service:   "Debug",
-	}
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetGravityMultiplier - multiplier applied to the force of gravity on every
-// vessel. 1 is normal gravity, 0 is weightlessness.
-//
-// Allowed game scenes: any.
-func (s *Debug) SetGravityMultiplier(value float64) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "set_GravityMultiplier",
-		Service:   "Debug",
-	}
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetIgnoreAgencyMindsetOnContracts - whether contracts are offered regardless
-// of the agency mindset that normally restricts which ones appear.
-//
-// Allowed game scenes: any.
-func (s *Debug) SetIgnoreAgencyMindsetOnContracts(value bool) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "set_IgnoreAgencyMindsetOnContracts",
-		Service:   "Debug",
-	}
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetIgnoreEVAConstructionMassLimit - whether EVA construction may move parts
-// heavier than a kerbal can normally carry.
-//
-// Allowed game scenes: any.
-func (s *Debug) SetIgnoreEVAConstructionMassLimit(value bool) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "set_IgnoreEVAConstructionMassLimit",
-		Service:   "Debug",
-	}
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetIgnoreKerbalInventoryLimits - whether a kerbal's inventory may hold more
-// than its slot and mass limits allow.
-//
-// Allowed game scenes: any.
-func (s *Debug) SetIgnoreKerbalInventoryLimits(value bool) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "set_IgnoreKerbalInventoryLimits",
-		Service:   "Debug",
-	}
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetIgnoreMaxTemperature - whether parts survive temperatures above their
-// maximum, instead of exploding.
-//
-// Allowed game scenes: any.
-func (s *Debug) SetIgnoreMaxTemperature(value bool) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "set_IgnoreMaxTemperature",
-		Service:   "Debug",
-	}
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetInfiniteElectricity - whether parts draw no electric charge.
-//
-// Allowed game scenes: any.
-func (s *Debug) SetInfiniteElectricity(value bool) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "set_InfiniteElectricity",
-		Service:   "Debug",
-	}
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetInfinitePropellant - whether engines and RCS thrusters draw no propellant.
-//
-// Allowed game scenes: any.
-func (s *Debug) SetInfinitePropellant(value bool) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "set_InfinitePropellant",
-		Service:   "Debug",
-	}
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetNoCrashDamage - whether parts survive collisions that would otherwise
-// destroy them.
-//
-// Allowed game scenes: any.
-func (s *Debug) SetNoCrashDamage(value bool) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "set_NoCrashDamage",
-		Service:   "Debug",
-	}
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetNonStrictAttachmentOrientation - whether parts may be attached in any
-// orientation, rather than only the ones their attachment nodes allow.
-//
-// Allowed game scenes: any.
-func (s *Debug) SetNonStrictAttachmentOrientation(value bool) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "set_NonStrictAttachmentOrientation",
-		Service:   "Debug",
-	}
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetPauseOnVesselUnpack - whether the game pauses whenever a vessel comes off
-// rails.
-//
-// Allowed game scenes: any.
-func (s *Debug) SetPauseOnVesselUnpack(value bool) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "set_PauseOnVesselUnpack",
-		Service:   "Debug",
-	}
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetReputation - the player's reputation. Only available in career mode.
-//
-// Allowed game scenes: any.
-func (s *Debug) SetReputation(value float32) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "set_Reputation",
-		Service:   "Debug",
-	}
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetScience - the amount of science the player has. Only available in career
-// and science mode.
-//
-// Allowed game scenes: any.
-func (s *Debug) SetScience(value float32) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "set_Science",
-		Service:   "Debug",
-	}
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
 }
 
 // SetUnbreakableJoints - whether the joints between parts are rigid and cannot

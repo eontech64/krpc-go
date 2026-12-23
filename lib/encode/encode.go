@@ -27,7 +27,8 @@ func Marshal(m interface{}) ([]byte, error) {
 	case proto.Message:
 		b, err = proto.Marshal(v)
 	case service.Class:
-		b, err = Marshal(v.ID())
+		// Protocol v3 sends an object as an Object message; the id is enough.
+		b, err = proto.Marshal(&types.Object{Id: v.ID()})
 	case service.Enum:
 		b, err = Marshal(v.Value())
 	// Varints
@@ -151,9 +152,10 @@ func Unmarshal(b []byte, m interface{}) error {
 	case proto.Message:
 		err = proto.Unmarshal(b, v)
 	case service.Class:
-		err = Unmarshal(b, &u)
+		var obj types.Object
+		err = proto.Unmarshal(b, &obj)
 		if err == nil {
-			v.SetID(u)
+			v.SetID(obj.Id)
 		}
 	case service.SettableEnum:
 		var value int32

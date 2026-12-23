@@ -135,7 +135,6 @@ func getClassType(t *jen.Statement, withPointer bool) *jen.Statement {
 
 var pointerTypes = map[types.Type_TypeCode]struct{}{
 	types.Type_CLASS:          {},
-	types.Type_SERVICES:       {},
 	types.Type_PROCEDURE_CALL: {},
 }
 
@@ -159,11 +158,9 @@ func GetGoType(t *types.Type, opts ...GetGoTypeOption) *jen.Statement {
 	// Special KRPC types.
 	case types.Type_PROCEDURE_CALL:
 		return getClassType(jen.Qual(typesPkg, "ProcedureCall"), cfg.UsePointer)
-	// Protocol v2 encodes a stream or an event as the uint64 id of its stream.
-	case types.Type_STREAM, types.Type_EVENT:
+	// An event is the uint64 id of its stream.
+	case types.Type_EVENT:
 		return jen.Uint64()
-	case types.Type_SERVICES:
-		return getClassType(jen.Qual(typesPkg, "Services"), cfg.UsePointer)
 
 	// Class or enum.
 	case types.Type_CLASS:

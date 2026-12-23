@@ -12,7 +12,7 @@ import (
 // TestProtocolV2 runs the client against a fake server that checks the
 // handshake, answers two concurrent calls in reverse order with a stream
 // update in between, then disconnects.
-func TestProtocolV2(t *testing.T) {
+func TestProtocol(t *testing.T) {
 	ln, err := net.Listen("tcp", "127.0.0.1:0")
 	require.NoError(t, err)
 	defer ln.Close()

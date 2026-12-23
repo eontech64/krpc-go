@@ -91,36 +91,66 @@ func (v *MapMarkerIcon) SetValue(val int32) {
 
 // Arc - an arc of a circle. Created using <see cref="M:Drawing.AddArc" />.
 type Arc struct {
-	service.BaseClass
+	FramedPath
 }
 
 // NewArc creates a new Arc.
 func NewArc(id uint64, client *krpcgo.KRPCClient) *Arc {
-	c := &Arc{BaseClass: service.BaseClass{Client: client}}
+	c := &Arc{}
+	c.Client = client
 	c.SetID(id)
 	return c
 }
 
 // Box - the edges of a box. Created using <see cref="M:Drawing.AddBox" />.
 type Box struct {
-	service.BaseClass
+	Drawable
 }
 
 // NewBox creates a new Box.
 func NewBox(id uint64, client *krpcgo.KRPCClient) *Box {
-	c := &Box{BaseClass: service.BaseClass{Client: client}}
+	c := &Box{}
+	c.Client = client
 	c.SetID(id)
 	return c
 }
 
 // Circle - a circle. Created using <see cref="M:Drawing.AddCircle" />.
 type Circle struct {
-	service.BaseClass
+	FramedPath
 }
 
 // NewCircle creates a new Circle.
 func NewCircle(id uint64, client *krpcgo.KRPCClient) *Circle {
-	c := &Circle{BaseClass: service.BaseClass{Client: client}}
+	c := &Circle{}
+	c.Client = client
+	c.SetID(id)
+	return c
+}
+
+// Drawable - the base class of boxes, markers, paths, points, spheres and text.
+type Drawable struct {
+	service.BaseClass
+}
+
+// NewDrawable creates a new Drawable.
+func NewDrawable(id uint64, client *krpcgo.KRPCClient) *Drawable {
+	c := &Drawable{}
+	c.Client = client
+	c.SetID(id)
+	return c
+}
+
+// FramedPath - the base class of arcs, circles, lines, polygons and polylines,
+// whose points are positions in a reference frame.
+type FramedPath struct {
+	Path
+}
+
+// NewFramedPath creates a new FramedPath.
+func NewFramedPath(id uint64, client *krpcgo.KRPCClient) *FramedPath {
+	c := &FramedPath{}
+	c.Client = client
 	c.SetID(id)
 	return c
 }
@@ -133,19 +163,21 @@ type Image struct {
 
 // NewImage creates a new Image.
 func NewImage(id uint64, client *krpcgo.KRPCClient) *Image {
-	c := &Image{BaseClass: service.BaseClass{Client: client}}
+	c := &Image{}
+	c.Client = client
 	c.SetID(id)
 	return c
 }
 
 // Line - a line. Created using <see cref="M:Drawing.AddLine" />.
 type Line struct {
-	service.BaseClass
+	FramedPath
 }
 
 // NewLine creates a new Line.
 func NewLine(id uint64, client *krpcgo.KRPCClient) *Line {
-	c := &Line{BaseClass: service.BaseClass{Client: client}}
+	c := &Line{}
+	c.Client = client
 	c.SetID(id)
 	return c
 }
@@ -153,12 +185,26 @@ func NewLine(id uint64, client *krpcgo.KRPCClient) *Line {
 // MapMarker - a marker drawn in the map view, with one of the game's own map
 // icons. Created using <see cref="M:Drawing.AddMapMarker" />.
 type MapMarker struct {
-	service.BaseClass
+	Marker
 }
 
 // NewMapMarker creates a new MapMarker.
 func NewMapMarker(id uint64, client *krpcgo.KRPCClient) *MapMarker {
-	c := &MapMarker{BaseClass: service.BaseClass{Client: client}}
+	c := &MapMarker{}
+	c.Client = client
+	c.SetID(id)
+	return c
+}
+
+// Marker - the base class of map markers and navball markers.
+type Marker struct {
+	Drawable
+}
+
+// NewMarker creates a new Marker.
+func NewMarker(id uint64, client *krpcgo.KRPCClient) *Marker {
+	c := &Marker{}
+	c.Client = client
 	c.SetID(id)
 	return c
 }
@@ -166,12 +212,13 @@ func NewMapMarker(id uint64, client *krpcgo.KRPCClient) *MapMarker {
 // NavballMarker - a marker drawn on the navball. Created using <see
 // cref="M:Drawing.AddNavballMarker" />.
 type NavballMarker struct {
-	service.BaseClass
+	Marker
 }
 
 // NewNavballMarker creates a new NavballMarker.
 func NewNavballMarker(id uint64, client *krpcgo.KRPCClient) *NavballMarker {
-	c := &NavballMarker{BaseClass: service.BaseClass{Client: client}}
+	c := &NavballMarker{}
+	c.Client = client
 	c.SetID(id)
 	return c
 }
@@ -179,12 +226,27 @@ func NewNavballMarker(id uint64, client *krpcgo.KRPCClient) *NavballMarker {
 // OrbitPath - the path of an orbit. Created using <see
 // cref="M:Drawing.AddOrbit" />.
 type OrbitPath struct {
-	service.BaseClass
+	Path
 }
 
 // NewOrbitPath creates a new OrbitPath.
 func NewOrbitPath(id uint64, client *krpcgo.KRPCClient) *OrbitPath {
-	c := &OrbitPath{BaseClass: service.BaseClass{Client: client}}
+	c := &OrbitPath{}
+	c.Client = client
+	c.SetID(id)
+	return c
+}
+
+// Path - the base class of orbit paths and of the paths whose points are in a
+// reference frame.
+type Path struct {
+	Drawable
+}
+
+// NewPath creates a new Path.
+func NewPath(id uint64, client *krpcgo.KRPCClient) *Path {
+	c := &Path{}
+	c.Client = client
 	c.SetID(id)
 	return c
 }
@@ -192,24 +254,26 @@ func NewOrbitPath(id uint64, client *krpcgo.KRPCClient) *OrbitPath {
 // Point - a point, drawn as a dot that keeps its size on screen. Created using
 // <see cref="M:Drawing.AddPoint" />.
 type Point struct {
-	service.BaseClass
+	SphereShape
 }
 
 // NewPoint creates a new Point.
 func NewPoint(id uint64, client *krpcgo.KRPCClient) *Point {
-	c := &Point{BaseClass: service.BaseClass{Client: client}}
+	c := &Point{}
+	c.Client = client
 	c.SetID(id)
 	return c
 }
 
 // Polygon - a polygon. Created using <see cref="M:Drawing.AddPolygon" />.
 type Polygon struct {
-	service.BaseClass
+	FramedPath
 }
 
 // NewPolygon creates a new Polygon.
 func NewPolygon(id uint64, client *krpcgo.KRPCClient) *Polygon {
-	c := &Polygon{BaseClass: service.BaseClass{Client: client}}
+	c := &Polygon{}
+	c.Client = client
 	c.SetID(id)
 	return c
 }
@@ -217,36 +281,53 @@ func NewPolygon(id uint64, client *krpcgo.KRPCClient) *Polygon {
 // Polyline - a line through a list of vertices, open at its ends. Created using
 // <see cref="M:Drawing.AddPolyline" />.
 type Polyline struct {
-	service.BaseClass
+	FramedPath
 }
 
 // NewPolyline creates a new Polyline.
 func NewPolyline(id uint64, client *krpcgo.KRPCClient) *Polyline {
-	c := &Polyline{BaseClass: service.BaseClass{Client: client}}
+	c := &Polyline{}
+	c.Client = client
 	c.SetID(id)
 	return c
 }
 
 // Sphere - a solid sphere. Created using <see cref="M:Drawing.AddSphere" />.
 type Sphere struct {
-	service.BaseClass
+	SphereShape
 }
 
 // NewSphere creates a new Sphere.
 func NewSphere(id uint64, client *krpcgo.KRPCClient) *Sphere {
-	c := &Sphere{BaseClass: service.BaseClass{Client: client}}
+	c := &Sphere{}
+	c.Client = client
+	c.SetID(id)
+	return c
+}
+
+// SphereShape - the base class of points and spheres, drawn at a position in a
+// reference frame.
+type SphereShape struct {
+	Drawable
+}
+
+// NewSphereShape creates a new SphereShape.
+func NewSphereShape(id uint64, client *krpcgo.KRPCClient) *SphereShape {
+	c := &SphereShape{}
+	c.Client = client
 	c.SetID(id)
 	return c
 }
 
 // Text - text. Created using <see cref="M:Drawing.AddText" />.
 type Text struct {
-	service.BaseClass
+	Drawable
 }
 
 // NewText creates a new Text.
 func NewText(id uint64, client *krpcgo.KRPCClient) *Text {
-	c := &Text{BaseClass: service.BaseClass{Client: client}}
+	c := &Text{}
+	c.Client = client
 	c.SetID(id)
 	return c
 }
@@ -1225,6 +1306,31 @@ func (s *Drawing) AddText(text string, referenceFrame *spacecenter.ReferenceFram
 	return &vv, nil
 }
 
+// Clear - remove all objects being drawn.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Drawing) Clear(clientOnly bool) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Clear",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(clientOnly)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
 // Remove - remove the object.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
@@ -1315,6 +1421,39 @@ func (s *Arc) AngleStream() (*krpcgo.Stream[float64], error) {
 	return stream, nil
 }
 
+// SetAngle - angle of the arc, in radians.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Arc) SetAngle(value float64) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Arc_set_Angle",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
 // ArrowSize - the size of the arrow heads, relative to the thickness.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
@@ -1378,6 +1517,39 @@ func (s *Arc) ArrowSizeStream() (*krpcgo.Stream[float32], error) {
 		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
+}
+
+// SetArrowSize - the size of the arrow heads, relative to the thickness.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Arc) SetArrowSize(value float32) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Arc_set_ArrowSize",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
 }
 
 // Center - position of the center of the arc.
@@ -1445,6 +1617,39 @@ func (s *Arc) CenterStream() (*krpcgo.Stream[types.Tuple3[float64, float64, floa
 	return stream, nil
 }
 
+// SetCenter - position of the center of the arc.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Arc) SetCenter(value types.Tuple3[float64, float64, float64]) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Arc_set_Center",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
 // Dashed - whether the path is drawn as a dashed line.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
@@ -1508,6 +1713,39 @@ func (s *Arc) DashedStream() (*krpcgo.Stream[bool], error) {
 		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
+}
+
+// SetDashed - whether the path is drawn as a dashed line.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Arc) SetDashed(value bool) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Arc_set_Dashed",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
 }
 
 // EndArrow - whether an arrow head is drawn at the end.
@@ -1575,8 +1813,41 @@ func (s *Arc) EndArrowStream() (*krpcgo.Stream[bool], error) {
 	return stream, nil
 }
 
-// Label - text drawn halfway along the path, facing the camera. Empty for no
-// label.
+// SetEndArrow - whether an arrow head is drawn at the end.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Arc) SetEndArrow(value bool) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Arc_set_EndArrow",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// Label - the text drawn halfway along the path, facing the camera. Empty for
+// no label.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
 func (s *Arc) Label() (string, error) {
@@ -1606,8 +1877,8 @@ func (s *Arc) Label() (string, error) {
 	return vv, nil
 }
 
-// LabelStream - text drawn halfway along the path, facing the camera. Empty for
-// no label.
+// LabelStream - the text drawn halfway along the path, facing the camera. Empty
+// for no label.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
 func (s *Arc) LabelStream() (*krpcgo.Stream[string], error) {
@@ -1642,8 +1913,43 @@ func (s *Arc) LabelStream() (*krpcgo.Stream[string], error) {
 	return stream, nil
 }
 
-// Material - material used to render the object. Creates the material from a
-// shader with the given name.
+// SetLabel - the text drawn halfway along the path, facing the camera. Empty
+// for no label.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Arc) SetLabel(value string) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Arc_set_Label",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// Material - the material used to render the object. Creates the material from
+// a shader with the given name. Throws an exception if the object is a marker,
+// which the game draws with its own material.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
 func (s *Arc) Material() (string, error) {
@@ -1673,8 +1979,9 @@ func (s *Arc) Material() (string, error) {
 	return vv, nil
 }
 
-// MaterialStream - material used to render the object. Creates the material
-// from a shader with the given name.
+// MaterialStream - the material used to render the object. Creates the material
+// from a shader with the given name. Throws an exception if the object is a
+// marker, which the game draws with its own material.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
 func (s *Arc) MaterialStream() (*krpcgo.Stream[string], error) {
@@ -1707,6 +2014,41 @@ func (s *Arc) MaterialStream() (*krpcgo.Stream[string], error) {
 		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
+}
+
+// SetMaterial - the material used to render the object. Creates the material
+// from a shader with the given name. Throws an exception if the object is a
+// marker, which the game draws with its own material.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Arc) SetMaterial(value string) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Arc_set_Material",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
 }
 
 // Normal - normal of the plane of the arc.
@@ -1774,6 +2116,39 @@ func (s *Arc) NormalStream() (*krpcgo.Stream[types.Tuple3[float64, float64, floa
 	return stream, nil
 }
 
+// SetNormal - normal of the plane of the arc.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Arc) SetNormal(value types.Tuple3[float64, float64, float64]) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Arc_set_Normal",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
 // Radius - radius of the arc, in meters.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
@@ -1839,7 +2214,40 @@ func (s *Arc) RadiusStream() (*krpcgo.Stream[float64], error) {
 	return stream, nil
 }
 
-// ReferenceFrame - reference frame for the positions of the object.
+// SetRadius - radius of the arc, in meters.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Arc) SetRadius(value float64) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Arc_set_Radius",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// ReferenceFrame - the reference frame for the positions of the object.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
 func (s *Arc) ReferenceFrame() (*spacecenter.ReferenceFrame, error) {
@@ -1871,6 +2279,39 @@ func (s *Arc) ReferenceFrame() (*spacecenter.ReferenceFrame, error) {
 	}
 	vv.Client = s.Client
 	return &vv, nil
+}
+
+// SetReferenceFrame - the reference frame for the positions of the object.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Arc) SetReferenceFrame(value *spacecenter.ReferenceFrame) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Arc_set_ReferenceFrame",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
 }
 
 // StartArrow - whether an arrow head is drawn at the start.
@@ -1938,6 +2379,39 @@ func (s *Arc) StartArrowStream() (*krpcgo.Stream[bool], error) {
 	return stream, nil
 }
 
+// SetStartArrow - whether an arrow head is drawn at the start.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Arc) SetStartArrow(value bool) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Arc_set_StartArrow",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
 // StartDirection - direction from the center to the start of the arc.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
@@ -2001,6 +2475,39 @@ func (s *Arc) StartDirectionStream() (*krpcgo.Stream[types.Tuple3[float64, float
 		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
+}
+
+// SetStartDirection - direction from the center to the start of the arc.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Arc) SetStartDirection(value types.Tuple3[float64, float64, float64]) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Arc_set_StartDirection",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
 }
 
 // Thickness - the thickness of the path.
@@ -2068,6 +2575,39 @@ func (s *Arc) ThicknessStream() (*krpcgo.Stream[float32], error) {
 	return stream, nil
 }
 
+// SetThickness - the thickness of the path.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Arc) SetThickness(value float32) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Arc_set_Thickness",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
 // Visible - whether the object is visible.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
@@ -2131,437 +2671,6 @@ func (s *Arc) VisibleStream() (*krpcgo.Stream[bool], error) {
 		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
-}
-
-// SetAngle - angle of the arc, in radians.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Arc) SetAngle(value float64) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Arc_set_Angle",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetArrowSize - the size of the arrow heads, relative to the thickness.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Arc) SetArrowSize(value float32) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Arc_set_ArrowSize",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetCenter - position of the center of the arc.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Arc) SetCenter(value types.Tuple3[float64, float64, float64]) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Arc_set_Center",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetDashed - whether the path is drawn as a dashed line.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Arc) SetDashed(value bool) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Arc_set_Dashed",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetEndArrow - whether an arrow head is drawn at the end.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Arc) SetEndArrow(value bool) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Arc_set_EndArrow",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetLabel - text drawn halfway along the path, facing the camera. Empty for no
-// label.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Arc) SetLabel(value string) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Arc_set_Label",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetMaterial - material used to render the object. Creates the material from a
-// shader with the given name.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Arc) SetMaterial(value string) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Arc_set_Material",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetNormal - normal of the plane of the arc.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Arc) SetNormal(value types.Tuple3[float64, float64, float64]) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Arc_set_Normal",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetRadius - radius of the arc, in meters.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Arc) SetRadius(value float64) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Arc_set_Radius",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetReferenceFrame - reference frame for the positions of the object.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Arc) SetReferenceFrame(value *spacecenter.ReferenceFrame) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Arc_set_ReferenceFrame",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetStartArrow - whether an arrow head is drawn at the start.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Arc) SetStartArrow(value bool) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Arc_set_StartArrow",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetStartDirection - direction from the center to the start of the arc.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Arc) SetStartDirection(value types.Tuple3[float64, float64, float64]) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Arc_set_StartDirection",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetThickness - the thickness of the path.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Arc) SetThickness(value float32) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Arc_set_Thickness",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
 }
 
 // SetVisible - whether the object is visible.
@@ -2687,8 +2796,42 @@ func (s *Box) CenterStream() (*krpcgo.Stream[types.Tuple3[float64, float64, floa
 	return stream, nil
 }
 
-// Material - material used to render the object. Creates the material from a
-// shader with the given name.
+// SetCenter - position of the center of the box.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Box) SetCenter(value types.Tuple3[float64, float64, float64]) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Box_set_Center",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// Material - the material used to render the object. Creates the material from
+// a shader with the given name. Throws an exception if the object is a marker,
+// which the game draws with its own material.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
 func (s *Box) Material() (string, error) {
@@ -2718,8 +2861,9 @@ func (s *Box) Material() (string, error) {
 	return vv, nil
 }
 
-// MaterialStream - material used to render the object. Creates the material
-// from a shader with the given name.
+// MaterialStream - the material used to render the object. Creates the material
+// from a shader with the given name. Throws an exception if the object is a
+// marker, which the game draws with its own material.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
 func (s *Box) MaterialStream() (*krpcgo.Stream[string], error) {
@@ -2754,6 +2898,41 @@ func (s *Box) MaterialStream() (*krpcgo.Stream[string], error) {
 	return stream, nil
 }
 
+// SetMaterial - the material used to render the object. Creates the material
+// from a shader with the given name. Throws an exception if the object is a
+// marker, which the game draws with its own material.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Box) SetMaterial(value string) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Box_set_Material",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
 // ReferenceFrame - reference frame for the position and rotation of the box.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
@@ -2786,6 +2965,39 @@ func (s *Box) ReferenceFrame() (*spacecenter.ReferenceFrame, error) {
 	}
 	vv.Client = s.Client
 	return &vv, nil
+}
+
+// SetReferenceFrame - reference frame for the position and rotation of the box.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Box) SetReferenceFrame(value *spacecenter.ReferenceFrame) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Box_set_ReferenceFrame",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
 }
 
 // Rotation - rotation of the box, as a quaternion.
@@ -2851,6 +3063,39 @@ func (s *Box) RotationStream() (*krpcgo.Stream[types.Tuple4[float64, float64, fl
 		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
+}
+
+// SetRotation - rotation of the box, as a quaternion.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Box) SetRotation(value types.Tuple4[float64, float64, float64, float64]) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Box_set_Rotation",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
 }
 
 // Size - lengths of the sides of the box along its x, y and z axes, in meters.
@@ -2919,6 +3164,40 @@ func (s *Box) SizeStream() (*krpcgo.Stream[types.Tuple3[float64, float64, float6
 	return stream, nil
 }
 
+// SetSize - lengths of the sides of the box along its x, y and z axes, in
+// meters.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Box) SetSize(value types.Tuple3[float64, float64, float64]) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Box_set_Size",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
 // Thickness - the thickness of the edges.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
@@ -2984,6 +3263,39 @@ func (s *Box) ThicknessStream() (*krpcgo.Stream[float32], error) {
 	return stream, nil
 }
 
+// SetThickness - the thickness of the edges.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Box) SetThickness(value float32) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Box_set_Thickness",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
 // Visible - whether the object is visible.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
@@ -3047,206 +3359,6 @@ func (s *Box) VisibleStream() (*krpcgo.Stream[bool], error) {
 		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
-}
-
-// SetCenter - position of the center of the box.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Box) SetCenter(value types.Tuple3[float64, float64, float64]) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Box_set_Center",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetMaterial - material used to render the object. Creates the material from a
-// shader with the given name.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Box) SetMaterial(value string) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Box_set_Material",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetReferenceFrame - reference frame for the position and rotation of the box.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Box) SetReferenceFrame(value *spacecenter.ReferenceFrame) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Box_set_ReferenceFrame",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetRotation - rotation of the box, as a quaternion.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Box) SetRotation(value types.Tuple4[float64, float64, float64, float64]) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Box_set_Rotation",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetSize - lengths of the sides of the box along its x, y and z axes, in
-// meters.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Box) SetSize(value types.Tuple3[float64, float64, float64]) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Box_set_Size",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetThickness - the thickness of the edges.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Box) SetThickness(value float32) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Box_set_Thickness",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
 }
 
 // SetVisible - whether the object is visible.
@@ -3372,6 +3484,39 @@ func (s *Circle) ArrowSizeStream() (*krpcgo.Stream[float32], error) {
 	return stream, nil
 }
 
+// SetArrowSize - the size of the arrow heads, relative to the thickness.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Circle) SetArrowSize(value float32) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Circle_set_ArrowSize",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
 // Center - position of the center of the circle.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
@@ -3435,6 +3580,39 @@ func (s *Circle) CenterStream() (*krpcgo.Stream[types.Tuple3[float64, float64, f
 		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
+}
+
+// SetCenter - position of the center of the circle.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Circle) SetCenter(value types.Tuple3[float64, float64, float64]) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Circle_set_Center",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
 }
 
 // Dashed - whether the path is drawn as a dashed line.
@@ -3502,6 +3680,39 @@ func (s *Circle) DashedStream() (*krpcgo.Stream[bool], error) {
 	return stream, nil
 }
 
+// SetDashed - whether the path is drawn as a dashed line.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Circle) SetDashed(value bool) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Circle_set_Dashed",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
 // EndArrow - whether an arrow head is drawn at the end.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
@@ -3567,8 +3778,41 @@ func (s *Circle) EndArrowStream() (*krpcgo.Stream[bool], error) {
 	return stream, nil
 }
 
-// Label - text drawn halfway along the path, facing the camera. Empty for no
-// label.
+// SetEndArrow - whether an arrow head is drawn at the end.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Circle) SetEndArrow(value bool) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Circle_set_EndArrow",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// Label - the text drawn halfway along the path, facing the camera. Empty for
+// no label.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
 func (s *Circle) Label() (string, error) {
@@ -3598,8 +3842,8 @@ func (s *Circle) Label() (string, error) {
 	return vv, nil
 }
 
-// LabelStream - text drawn halfway along the path, facing the camera. Empty for
-// no label.
+// LabelStream - the text drawn halfway along the path, facing the camera. Empty
+// for no label.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
 func (s *Circle) LabelStream() (*krpcgo.Stream[string], error) {
@@ -3634,8 +3878,43 @@ func (s *Circle) LabelStream() (*krpcgo.Stream[string], error) {
 	return stream, nil
 }
 
-// Material - material used to render the object. Creates the material from a
-// shader with the given name.
+// SetLabel - the text drawn halfway along the path, facing the camera. Empty
+// for no label.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Circle) SetLabel(value string) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Circle_set_Label",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// Material - the material used to render the object. Creates the material from
+// a shader with the given name. Throws an exception if the object is a marker,
+// which the game draws with its own material.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
 func (s *Circle) Material() (string, error) {
@@ -3665,8 +3944,9 @@ func (s *Circle) Material() (string, error) {
 	return vv, nil
 }
 
-// MaterialStream - material used to render the object. Creates the material
-// from a shader with the given name.
+// MaterialStream - the material used to render the object. Creates the material
+// from a shader with the given name. Throws an exception if the object is a
+// marker, which the game draws with its own material.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
 func (s *Circle) MaterialStream() (*krpcgo.Stream[string], error) {
@@ -3699,6 +3979,41 @@ func (s *Circle) MaterialStream() (*krpcgo.Stream[string], error) {
 		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
+}
+
+// SetMaterial - the material used to render the object. Creates the material
+// from a shader with the given name. Throws an exception if the object is a
+// marker, which the game draws with its own material.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Circle) SetMaterial(value string) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Circle_set_Material",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
 }
 
 // Normal - normal of the plane of the circle.
@@ -3766,6 +4081,39 @@ func (s *Circle) NormalStream() (*krpcgo.Stream[types.Tuple3[float64, float64, f
 	return stream, nil
 }
 
+// SetNormal - normal of the plane of the circle.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Circle) SetNormal(value types.Tuple3[float64, float64, float64]) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Circle_set_Normal",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
 // Radius - radius of the circle, in meters.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
@@ -3831,7 +4179,40 @@ func (s *Circle) RadiusStream() (*krpcgo.Stream[float64], error) {
 	return stream, nil
 }
 
-// ReferenceFrame - reference frame for the positions of the object.
+// SetRadius - radius of the circle, in meters.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Circle) SetRadius(value float64) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Circle_set_Radius",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// ReferenceFrame - the reference frame for the positions of the object.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
 func (s *Circle) ReferenceFrame() (*spacecenter.ReferenceFrame, error) {
@@ -3863,6 +4244,39 @@ func (s *Circle) ReferenceFrame() (*spacecenter.ReferenceFrame, error) {
 	}
 	vv.Client = s.Client
 	return &vv, nil
+}
+
+// SetReferenceFrame - the reference frame for the positions of the object.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Circle) SetReferenceFrame(value *spacecenter.ReferenceFrame) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Circle_set_ReferenceFrame",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
 }
 
 // StartArrow - whether an arrow head is drawn at the start.
@@ -3930,6 +4344,39 @@ func (s *Circle) StartArrowStream() (*krpcgo.Stream[bool], error) {
 	return stream, nil
 }
 
+// SetStartArrow - whether an arrow head is drawn at the start.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Circle) SetStartArrow(value bool) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Circle_set_StartArrow",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
 // Thickness - the thickness of the path.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
@@ -3993,6 +4440,39 @@ func (s *Circle) ThicknessStream() (*krpcgo.Stream[float32], error) {
 		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
+}
+
+// SetThickness - the thickness of the path.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Circle) SetThickness(value float32) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Circle_set_Thickness",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
 }
 
 // Visible - whether the object is visible.
@@ -4060,371 +4540,6 @@ func (s *Circle) VisibleStream() (*krpcgo.Stream[bool], error) {
 	return stream, nil
 }
 
-// SetArrowSize - the size of the arrow heads, relative to the thickness.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Circle) SetArrowSize(value float32) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Circle_set_ArrowSize",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetCenter - position of the center of the circle.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Circle) SetCenter(value types.Tuple3[float64, float64, float64]) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Circle_set_Center",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetDashed - whether the path is drawn as a dashed line.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Circle) SetDashed(value bool) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Circle_set_Dashed",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetEndArrow - whether an arrow head is drawn at the end.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Circle) SetEndArrow(value bool) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Circle_set_EndArrow",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetLabel - text drawn halfway along the path, facing the camera. Empty for no
-// label.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Circle) SetLabel(value string) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Circle_set_Label",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetMaterial - material used to render the object. Creates the material from a
-// shader with the given name.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Circle) SetMaterial(value string) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Circle_set_Material",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetNormal - normal of the plane of the circle.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Circle) SetNormal(value types.Tuple3[float64, float64, float64]) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Circle_set_Normal",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetRadius - radius of the circle, in meters.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Circle) SetRadius(value float64) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Circle_set_Radius",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetReferenceFrame - reference frame for the positions of the object.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Circle) SetReferenceFrame(value *spacecenter.ReferenceFrame) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Circle_set_ReferenceFrame",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetStartArrow - whether an arrow head is drawn at the start.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Circle) SetStartArrow(value bool) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Circle_set_StartArrow",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetThickness - the thickness of the path.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Circle) SetThickness(value float32) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Circle_set_Thickness",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
 // SetVisible - whether the object is visible.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
@@ -4458,22 +4573,1109 @@ func (s *Circle) SetVisible(value bool) error {
 	return nil
 }
 
-// Clear - remove all objects being drawn.
+// Remove - remove the object.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Drawing) Clear(clientOnly bool) error {
+func (s *Drawable) Remove() error {
 	var err error
 	var argBytes []byte
 	request := &types.ProcedureCall{
-		Procedure: "Clear",
+		Procedure: "Drawable_Remove",
 		Service:   "Drawing",
 	}
-	argBytes, err = encode.Marshal(clientOnly)
+	argBytes, err = encode.Marshal(s)
 	if err != nil {
 		return tracerr.Wrap(err)
 	}
 	request.Arguments = append(request.Arguments, &types.Argument{
 		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// Material - the material used to render the object. Creates the material from
+// a shader with the given name. Throws an exception if the object is a marker,
+// which the game draws with its own material.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Drawable) Material() (string, error) {
+	var err error
+	var argBytes []byte
+	var vv string
+	request := &types.ProcedureCall{
+		Procedure: "Drawable_get_Material",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// MaterialStream - the material used to render the object. Creates the material
+// from a shader with the given name. Throws an exception if the object is a
+// marker, which the game draws with its own material.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Drawable) MaterialStream() (*krpcgo.Stream[string], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Drawable_get_Material",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) string {
+		var value string
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// SetMaterial - the material used to render the object. Creates the material
+// from a shader with the given name. Throws an exception if the object is a
+// marker, which the game draws with its own material.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Drawable) SetMaterial(value string) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Drawable_set_Material",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// Visible - whether the object is visible.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Drawable) Visible() (bool, error) {
+	var err error
+	var argBytes []byte
+	var vv bool
+	request := &types.ProcedureCall{
+		Procedure: "Drawable_get_Visible",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// VisibleStream - whether the object is visible.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Drawable) VisibleStream() (*krpcgo.Stream[bool], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Drawable_get_Visible",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) bool {
+		var value bool
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// SetVisible - whether the object is visible.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Drawable) SetVisible(value bool) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Drawable_set_Visible",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// Remove - remove the object.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *FramedPath) Remove() error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "FramedPath_Remove",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// ArrowSize - the size of the arrow heads, relative to the thickness.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *FramedPath) ArrowSize() (float32, error) {
+	var err error
+	var argBytes []byte
+	var vv float32
+	request := &types.ProcedureCall{
+		Procedure: "FramedPath_get_ArrowSize",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// ArrowSizeStream - the size of the arrow heads, relative to the thickness.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *FramedPath) ArrowSizeStream() (*krpcgo.Stream[float32], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "FramedPath_get_ArrowSize",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) float32 {
+		var value float32
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// SetArrowSize - the size of the arrow heads, relative to the thickness.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *FramedPath) SetArrowSize(value float32) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "FramedPath_set_ArrowSize",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// Dashed - whether the path is drawn as a dashed line.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *FramedPath) Dashed() (bool, error) {
+	var err error
+	var argBytes []byte
+	var vv bool
+	request := &types.ProcedureCall{
+		Procedure: "FramedPath_get_Dashed",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// DashedStream - whether the path is drawn as a dashed line.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *FramedPath) DashedStream() (*krpcgo.Stream[bool], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "FramedPath_get_Dashed",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) bool {
+		var value bool
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// SetDashed - whether the path is drawn as a dashed line.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *FramedPath) SetDashed(value bool) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "FramedPath_set_Dashed",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// EndArrow - whether an arrow head is drawn at the end.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *FramedPath) EndArrow() (bool, error) {
+	var err error
+	var argBytes []byte
+	var vv bool
+	request := &types.ProcedureCall{
+		Procedure: "FramedPath_get_EndArrow",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// EndArrowStream - whether an arrow head is drawn at the end.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *FramedPath) EndArrowStream() (*krpcgo.Stream[bool], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "FramedPath_get_EndArrow",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) bool {
+		var value bool
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// SetEndArrow - whether an arrow head is drawn at the end.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *FramedPath) SetEndArrow(value bool) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "FramedPath_set_EndArrow",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// Label - the text drawn halfway along the path, facing the camera. Empty for
+// no label.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *FramedPath) Label() (string, error) {
+	var err error
+	var argBytes []byte
+	var vv string
+	request := &types.ProcedureCall{
+		Procedure: "FramedPath_get_Label",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// LabelStream - the text drawn halfway along the path, facing the camera. Empty
+// for no label.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *FramedPath) LabelStream() (*krpcgo.Stream[string], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "FramedPath_get_Label",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) string {
+		var value string
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// SetLabel - the text drawn halfway along the path, facing the camera. Empty
+// for no label.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *FramedPath) SetLabel(value string) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "FramedPath_set_Label",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// Material - the material used to render the object. Creates the material from
+// a shader with the given name. Throws an exception if the object is a marker,
+// which the game draws with its own material.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *FramedPath) Material() (string, error) {
+	var err error
+	var argBytes []byte
+	var vv string
+	request := &types.ProcedureCall{
+		Procedure: "FramedPath_get_Material",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// MaterialStream - the material used to render the object. Creates the material
+// from a shader with the given name. Throws an exception if the object is a
+// marker, which the game draws with its own material.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *FramedPath) MaterialStream() (*krpcgo.Stream[string], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "FramedPath_get_Material",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) string {
+		var value string
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// SetMaterial - the material used to render the object. Creates the material
+// from a shader with the given name. Throws an exception if the object is a
+// marker, which the game draws with its own material.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *FramedPath) SetMaterial(value string) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "FramedPath_set_Material",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// ReferenceFrame - the reference frame for the positions of the object.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *FramedPath) ReferenceFrame() (*spacecenter.ReferenceFrame, error) {
+	var err error
+	var argBytes []byte
+	var vv spacecenter.ReferenceFrame
+	request := &types.ProcedureCall{
+		Procedure: "FramedPath_get_ReferenceFrame",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// SetReferenceFrame - the reference frame for the positions of the object.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *FramedPath) SetReferenceFrame(value *spacecenter.ReferenceFrame) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "FramedPath_set_ReferenceFrame",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// StartArrow - whether an arrow head is drawn at the start.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *FramedPath) StartArrow() (bool, error) {
+	var err error
+	var argBytes []byte
+	var vv bool
+	request := &types.ProcedureCall{
+		Procedure: "FramedPath_get_StartArrow",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// StartArrowStream - whether an arrow head is drawn at the start.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *FramedPath) StartArrowStream() (*krpcgo.Stream[bool], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "FramedPath_get_StartArrow",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) bool {
+		var value bool
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// SetStartArrow - whether an arrow head is drawn at the start.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *FramedPath) SetStartArrow(value bool) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "FramedPath_set_StartArrow",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// Thickness - the thickness of the path.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *FramedPath) Thickness() (float32, error) {
+	var err error
+	var argBytes []byte
+	var vv float32
+	request := &types.ProcedureCall{
+		Procedure: "FramedPath_get_Thickness",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// ThicknessStream - the thickness of the path.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *FramedPath) ThicknessStream() (*krpcgo.Stream[float32], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "FramedPath_get_Thickness",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) float32 {
+		var value float32
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// SetThickness - the thickness of the path.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *FramedPath) SetThickness(value float32) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "FramedPath_set_Thickness",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// Visible - whether the object is visible.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *FramedPath) Visible() (bool, error) {
+	var err error
+	var argBytes []byte
+	var vv bool
+	request := &types.ProcedureCall{
+		Procedure: "FramedPath_get_Visible",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// VisibleStream - whether the object is visible.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *FramedPath) VisibleStream() (*krpcgo.Stream[bool], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "FramedPath_get_Visible",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) bool {
+		var value bool
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// SetVisible - whether the object is visible.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *FramedPath) SetVisible(value bool) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "FramedPath_set_Visible",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
 		Value:    argBytes,
 	})
 	_, err = s.Client.Call(request)
@@ -4728,6 +5930,39 @@ func (s *Line) ArrowSizeStream() (*krpcgo.Stream[float32], error) {
 	return stream, nil
 }
 
+// SetArrowSize - the size of the arrow heads, relative to the thickness.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Line) SetArrowSize(value float32) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Line_set_ArrowSize",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
 // Dashed - whether the path is drawn as a dashed line.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
@@ -4791,6 +6026,39 @@ func (s *Line) DashedStream() (*krpcgo.Stream[bool], error) {
 		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
+}
+
+// SetDashed - whether the path is drawn as a dashed line.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Line) SetDashed(value bool) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Line_set_Dashed",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
 }
 
 // End - end position of the line.
@@ -4858,6 +6126,39 @@ func (s *Line) EndStream() (*krpcgo.Stream[types.Tuple3[float64, float64, float6
 	return stream, nil
 }
 
+// SetEnd - end position of the line.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Line) SetEnd(value types.Tuple3[float64, float64, float64]) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Line_set_End",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
 // EndArrow - whether an arrow head is drawn at the end.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
@@ -4923,8 +6224,41 @@ func (s *Line) EndArrowStream() (*krpcgo.Stream[bool], error) {
 	return stream, nil
 }
 
-// Label - text drawn halfway along the path, facing the camera. Empty for no
-// label.
+// SetEndArrow - whether an arrow head is drawn at the end.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Line) SetEndArrow(value bool) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Line_set_EndArrow",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// Label - the text drawn halfway along the path, facing the camera. Empty for
+// no label.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
 func (s *Line) Label() (string, error) {
@@ -4954,8 +6288,8 @@ func (s *Line) Label() (string, error) {
 	return vv, nil
 }
 
-// LabelStream - text drawn halfway along the path, facing the camera. Empty for
-// no label.
+// LabelStream - the text drawn halfway along the path, facing the camera. Empty
+// for no label.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
 func (s *Line) LabelStream() (*krpcgo.Stream[string], error) {
@@ -4990,8 +6324,43 @@ func (s *Line) LabelStream() (*krpcgo.Stream[string], error) {
 	return stream, nil
 }
 
-// Material - material used to render the object. Creates the material from a
-// shader with the given name.
+// SetLabel - the text drawn halfway along the path, facing the camera. Empty
+// for no label.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Line) SetLabel(value string) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Line_set_Label",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// Material - the material used to render the object. Creates the material from
+// a shader with the given name. Throws an exception if the object is a marker,
+// which the game draws with its own material.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
 func (s *Line) Material() (string, error) {
@@ -5021,8 +6390,9 @@ func (s *Line) Material() (string, error) {
 	return vv, nil
 }
 
-// MaterialStream - material used to render the object. Creates the material
-// from a shader with the given name.
+// MaterialStream - the material used to render the object. Creates the material
+// from a shader with the given name. Throws an exception if the object is a
+// marker, which the game draws with its own material.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
 func (s *Line) MaterialStream() (*krpcgo.Stream[string], error) {
@@ -5057,7 +6427,42 @@ func (s *Line) MaterialStream() (*krpcgo.Stream[string], error) {
 	return stream, nil
 }
 
-// ReferenceFrame - reference frame for the positions of the object.
+// SetMaterial - the material used to render the object. Creates the material
+// from a shader with the given name. Throws an exception if the object is a
+// marker, which the game draws with its own material.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Line) SetMaterial(value string) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Line_set_Material",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// ReferenceFrame - the reference frame for the positions of the object.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
 func (s *Line) ReferenceFrame() (*spacecenter.ReferenceFrame, error) {
@@ -5089,6 +6494,39 @@ func (s *Line) ReferenceFrame() (*spacecenter.ReferenceFrame, error) {
 	}
 	vv.Client = s.Client
 	return &vv, nil
+}
+
+// SetReferenceFrame - the reference frame for the positions of the object.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Line) SetReferenceFrame(value *spacecenter.ReferenceFrame) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Line_set_ReferenceFrame",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
 }
 
 // Start - start position of the line.
@@ -5156,6 +6594,39 @@ func (s *Line) StartStream() (*krpcgo.Stream[types.Tuple3[float64, float64, floa
 	return stream, nil
 }
 
+// SetStart - start position of the line.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Line) SetStart(value types.Tuple3[float64, float64, float64]) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Line_set_Start",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
 // StartArrow - whether an arrow head is drawn at the start.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
@@ -5219,6 +6690,39 @@ func (s *Line) StartArrowStream() (*krpcgo.Stream[bool], error) {
 		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
+}
+
+// SetStartArrow - whether an arrow head is drawn at the start.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Line) SetStartArrow(value bool) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Line_set_StartArrow",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
 }
 
 // Thickness - the thickness of the path.
@@ -5286,6 +6790,39 @@ func (s *Line) ThicknessStream() (*krpcgo.Stream[float32], error) {
 	return stream, nil
 }
 
+// SetThickness - the thickness of the path.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Line) SetThickness(value float32) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Line_set_Thickness",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
 // Visible - whether the object is visible.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
@@ -5351,338 +6888,6 @@ func (s *Line) VisibleStream() (*krpcgo.Stream[bool], error) {
 	return stream, nil
 }
 
-// SetArrowSize - the size of the arrow heads, relative to the thickness.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Line) SetArrowSize(value float32) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Line_set_ArrowSize",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetDashed - whether the path is drawn as a dashed line.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Line) SetDashed(value bool) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Line_set_Dashed",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetEnd - end position of the line.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Line) SetEnd(value types.Tuple3[float64, float64, float64]) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Line_set_End",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetEndArrow - whether an arrow head is drawn at the end.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Line) SetEndArrow(value bool) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Line_set_EndArrow",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetLabel - text drawn halfway along the path, facing the camera. Empty for no
-// label.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Line) SetLabel(value string) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Line_set_Label",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetMaterial - material used to render the object. Creates the material from a
-// shader with the given name.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Line) SetMaterial(value string) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Line_set_Material",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetReferenceFrame - reference frame for the positions of the object.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Line) SetReferenceFrame(value *spacecenter.ReferenceFrame) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Line_set_ReferenceFrame",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetStart - start position of the line.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Line) SetStart(value types.Tuple3[float64, float64, float64]) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Line_set_Start",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetStartArrow - whether an arrow head is drawn at the start.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Line) SetStartArrow(value bool) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Line_set_StartArrow",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetThickness - the thickness of the path.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Line) SetThickness(value float32) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Line_set_Thickness",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
 // SetVisible - whether the object is visible.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
@@ -5716,7 +6921,7 @@ func (s *Line) SetVisible(value bool) error {
 	return nil
 }
 
-// Remove - remove the marker.
+// Remove - remove the object.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION.
 func (s *MapMarker) Remove() error {
@@ -5806,6 +7011,39 @@ func (s *MapMarker) CaptionStream() (*krpcgo.Stream[string], error) {
 	return stream, nil
 }
 
+// SetCaption - the caption shown when the mouse is over the marker.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION.
+func (s *MapMarker) SetCaption(value string) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "MapMarker_set_Caption",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
 // Icon - the icon that the marker is drawn with.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION.
@@ -5871,6 +7109,39 @@ func (s *MapMarker) IconStream() (*krpcgo.Stream[MapMarkerIcon], error) {
 	return stream, nil
 }
 
+// SetIcon - the icon that the marker is drawn with.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION.
+func (s *MapMarker) SetIcon(value MapMarkerIcon) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "MapMarker_set_Icon",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
 // Image - the image that the marker is drawn with in place of its icon, or null
 // to draw the icon.
 //
@@ -5904,6 +7175,144 @@ func (s *MapMarker) Image() (*Image, error) {
 	}
 	vv.Client = s.Client
 	return &vv, nil
+}
+
+// SetImage - the image that the marker is drawn with in place of its icon, or
+// null to draw the icon.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION.
+func (s *MapMarker) SetImage(value *Image) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "MapMarker_set_Image",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// Material - the material used to render the object. Creates the material from
+// a shader with the given name. Throws an exception if the object is a marker,
+// which the game draws with its own material.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION.
+func (s *MapMarker) Material() (string, error) {
+	var err error
+	var argBytes []byte
+	var vv string
+	request := &types.ProcedureCall{
+		Procedure: "MapMarker_get_Material",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// MaterialStream - the material used to render the object. Creates the material
+// from a shader with the given name. Throws an exception if the object is a
+// marker, which the game draws with its own material.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION.
+func (s *MapMarker) MaterialStream() (*krpcgo.Stream[string], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "MapMarker_get_Material",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) string {
+		var value string
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// SetMaterial - the material used to render the object. Creates the material
+// from a shader with the given name. Throws an exception if the object is a
+// marker, which the game draws with its own material.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION.
+func (s *MapMarker) SetMaterial(value string) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "MapMarker_set_Material",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
 }
 
 // Position - position of the marker.
@@ -5971,7 +7380,41 @@ func (s *MapMarker) PositionStream() (*krpcgo.Stream[types.Tuple3[float64, float
 	return stream, nil
 }
 
-// ReferenceFrame - reference frame that the position of the marker is in.
+// SetPosition - position of the marker.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION.
+func (s *MapMarker) SetPosition(value types.Tuple3[float64, float64, float64]) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "MapMarker_set_Position",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// ReferenceFrame - the reference frame that the position or direction of the
+// marker is in.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION.
 func (s *MapMarker) ReferenceFrame() (*spacecenter.ReferenceFrame, error) {
@@ -6005,7 +7448,41 @@ func (s *MapMarker) ReferenceFrame() (*spacecenter.ReferenceFrame, error) {
 	return &vv, nil
 }
 
-// Visible - whether the marker is visible.
+// SetReferenceFrame - the reference frame that the position or direction of the
+// marker is in.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION.
+func (s *MapMarker) SetReferenceFrame(value *spacecenter.ReferenceFrame) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "MapMarker_set_ReferenceFrame",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// Visible - whether the object is visible.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION.
 func (s *MapMarker) Visible() (bool, error) {
@@ -6035,7 +7512,7 @@ func (s *MapMarker) Visible() (bool, error) {
 	return vv, nil
 }
 
-// VisibleStream - whether the marker is visible.
+// VisibleStream - whether the object is visible.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION.
 func (s *MapMarker) VisibleStream() (*krpcgo.Stream[bool], error) {
@@ -6070,173 +7547,7 @@ func (s *MapMarker) VisibleStream() (*krpcgo.Stream[bool], error) {
 	return stream, nil
 }
 
-// SetCaption - the caption shown when the mouse is over the marker.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION.
-func (s *MapMarker) SetCaption(value string) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "MapMarker_set_Caption",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetIcon - the icon that the marker is drawn with.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION.
-func (s *MapMarker) SetIcon(value MapMarkerIcon) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "MapMarker_set_Icon",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetImage - the image that the marker is drawn with in place of its icon, or
-// null to draw the icon.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION.
-func (s *MapMarker) SetImage(value *Image) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "MapMarker_set_Image",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetPosition - position of the marker.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION.
-func (s *MapMarker) SetPosition(value types.Tuple3[float64, float64, float64]) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "MapMarker_set_Position",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetReferenceFrame - reference frame that the position of the marker is in.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION.
-func (s *MapMarker) SetReferenceFrame(value *spacecenter.ReferenceFrame) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "MapMarker_set_ReferenceFrame",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetVisible - whether the marker is visible.
+// SetVisible - whether the object is visible.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION.
 func (s *MapMarker) SetVisible(value bool) error {
@@ -6269,7 +7580,372 @@ func (s *MapMarker) SetVisible(value bool) error {
 	return nil
 }
 
-// Remove - remove the marker.
+// Remove - remove the object.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Marker) Remove() error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Marker_Remove",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// Image - the image that the marker is drawn with in place of its icon, or null
+// to draw the icon.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Marker) Image() (*Image, error) {
+	var err error
+	var argBytes []byte
+	var vv Image
+	request := &types.ProcedureCall{
+		Procedure: "Marker_get_Image",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// SetImage - the image that the marker is drawn with in place of its icon, or
+// null to draw the icon.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Marker) SetImage(value *Image) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Marker_set_Image",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// Material - the material used to render the object. Creates the material from
+// a shader with the given name. Throws an exception if the object is a marker,
+// which the game draws with its own material.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Marker) Material() (string, error) {
+	var err error
+	var argBytes []byte
+	var vv string
+	request := &types.ProcedureCall{
+		Procedure: "Marker_get_Material",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// MaterialStream - the material used to render the object. Creates the material
+// from a shader with the given name. Throws an exception if the object is a
+// marker, which the game draws with its own material.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Marker) MaterialStream() (*krpcgo.Stream[string], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Marker_get_Material",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) string {
+		var value string
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// SetMaterial - the material used to render the object. Creates the material
+// from a shader with the given name. Throws an exception if the object is a
+// marker, which the game draws with its own material.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Marker) SetMaterial(value string) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Marker_set_Material",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// ReferenceFrame - the reference frame that the position or direction of the
+// marker is in.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Marker) ReferenceFrame() (*spacecenter.ReferenceFrame, error) {
+	var err error
+	var argBytes []byte
+	var vv spacecenter.ReferenceFrame
+	request := &types.ProcedureCall{
+		Procedure: "Marker_get_ReferenceFrame",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// SetReferenceFrame - the reference frame that the position or direction of the
+// marker is in.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Marker) SetReferenceFrame(value *spacecenter.ReferenceFrame) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Marker_set_ReferenceFrame",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// Visible - whether the object is visible.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Marker) Visible() (bool, error) {
+	var err error
+	var argBytes []byte
+	var vv bool
+	request := &types.ProcedureCall{
+		Procedure: "Marker_get_Visible",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// VisibleStream - whether the object is visible.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Marker) VisibleStream() (*krpcgo.Stream[bool], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Marker_get_Visible",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) bool {
+		var value bool
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// SetVisible - whether the object is visible.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Marker) SetVisible(value bool) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Marker_set_Visible",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// Remove - remove the object.
 //
 // Allowed game scenes: FLIGHT.
 func (s *NavballMarker) Remove() error {
@@ -6292,6 +7968,55 @@ func (s *NavballMarker) Remove() error {
 		return tracerr.Wrap(err)
 	}
 	return nil
+}
+
+// AvailableIcons - a list of all available icons, taken from
+// "GameData/Squad/Contracts/Icons/".
+//
+// Allowed game scenes: FLIGHT.
+func (s *NavballMarker) AvailableIcons() ([]string, error) {
+	var err error
+	var vv []string
+	request := &types.ProcedureCall{
+		Procedure: "NavballMarker_static_AvailableIcons",
+		Service:   "Drawing",
+	}
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// AvailableIconsStream - a list of all available icons, taken from
+// "GameData/Squad/Contracts/Icons/".
+//
+// Allowed game scenes: FLIGHT.
+func (s *NavballMarker) AvailableIconsStream() (*krpcgo.Stream[[]string], error) {
+	var err error
+	request := &types.ProcedureCall{
+		Procedure: "NavballMarker_static_AvailableIcons",
+		Service:   "Drawing",
+	}
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) []string {
+		var value []string
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
 }
 
 // Direction - direction that the marker is drawn at.
@@ -6357,6 +8082,39 @@ func (s *NavballMarker) DirectionStream() (*krpcgo.Stream[types.Tuple3[float64, 
 		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
+}
+
+// SetDirection - direction that the marker is drawn at.
+//
+// Allowed game scenes: FLIGHT.
+func (s *NavballMarker) SetDirection(value types.Tuple3[float64, float64, float64]) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "NavballMarker_set_Direction",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
 }
 
 // Icon - the icon that the marker is drawn with. See <see
@@ -6428,6 +8186,41 @@ func (s *NavballMarker) IconStream() (*krpcgo.Stream[string], error) {
 	return stream, nil
 }
 
+// SetIcon - the icon that the marker is drawn with. See <see
+// cref="M:Drawing.NavballMarker.AvailableIcons" /> for the icons that can be
+// used.
+//
+// Allowed game scenes: FLIGHT.
+func (s *NavballMarker) SetIcon(value string) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "NavballMarker_set_Icon",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
 // Image - the image that the marker is drawn with in place of its icon, or null
 // to draw the icon.
 //
@@ -6463,7 +8256,146 @@ func (s *NavballMarker) Image() (*Image, error) {
 	return &vv, nil
 }
 
-// ReferenceFrame - reference frame that the direction of the marker is in.
+// SetImage - the image that the marker is drawn with in place of its icon, or
+// null to draw the icon.
+//
+// Allowed game scenes: FLIGHT.
+func (s *NavballMarker) SetImage(value *Image) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "NavballMarker_set_Image",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// Material - the material used to render the object. Creates the material from
+// a shader with the given name. Throws an exception if the object is a marker,
+// which the game draws with its own material.
+//
+// Allowed game scenes: FLIGHT.
+func (s *NavballMarker) Material() (string, error) {
+	var err error
+	var argBytes []byte
+	var vv string
+	request := &types.ProcedureCall{
+		Procedure: "NavballMarker_get_Material",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// MaterialStream - the material used to render the object. Creates the material
+// from a shader with the given name. Throws an exception if the object is a
+// marker, which the game draws with its own material.
+//
+// Allowed game scenes: FLIGHT.
+func (s *NavballMarker) MaterialStream() (*krpcgo.Stream[string], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "NavballMarker_get_Material",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) string {
+		var value string
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// SetMaterial - the material used to render the object. Creates the material
+// from a shader with the given name. Throws an exception if the object is a
+// marker, which the game draws with its own material.
+//
+// Allowed game scenes: FLIGHT.
+func (s *NavballMarker) SetMaterial(value string) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "NavballMarker_set_Material",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// ReferenceFrame - the reference frame that the position or direction of the
+// marker is in.
 //
 // Allowed game scenes: FLIGHT.
 func (s *NavballMarker) ReferenceFrame() (*spacecenter.ReferenceFrame, error) {
@@ -6495,6 +8427,40 @@ func (s *NavballMarker) ReferenceFrame() (*spacecenter.ReferenceFrame, error) {
 	}
 	vv.Client = s.Client
 	return &vv, nil
+}
+
+// SetReferenceFrame - the reference frame that the position or direction of the
+// marker is in.
+//
+// Allowed game scenes: FLIGHT.
+func (s *NavballMarker) SetReferenceFrame(value *spacecenter.ReferenceFrame) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "NavballMarker_set_ReferenceFrame",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
 }
 
 // Size - size of the marker, relative to the size of the navball's own markers.
@@ -6563,206 +8529,6 @@ func (s *NavballMarker) SizeStream() (*krpcgo.Stream[float32], error) {
 	return stream, nil
 }
 
-// Visible - whether the marker is visible.
-//
-// Allowed game scenes: FLIGHT.
-func (s *NavballMarker) Visible() (bool, error) {
-	var err error
-	var argBytes []byte
-	var vv bool
-	request := &types.ProcedureCall{
-		Procedure: "NavballMarker_get_Visible",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	return vv, nil
-}
-
-// VisibleStream - whether the marker is visible.
-//
-// Allowed game scenes: FLIGHT.
-func (s *NavballMarker) VisibleStream() (*krpcgo.Stream[bool], error) {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "NavballMarker_get_Visible",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	krpc := krpc.New(s.Client)
-	st, err := krpc.AddStream(request)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	rawStream := s.Client.GetStream(st)
-	stream := krpcgo.MapStream(rawStream, func(b []byte) bool {
-		var value bool
-		encode.Unmarshal(b, &value)
-		return value
-	})
-	stream.AddCloser(func() error {
-		return tracerr.Wrap(krpc.RemoveStream(st))
-	})
-	return stream, nil
-}
-
-// SetDirection - direction that the marker is drawn at.
-//
-// Allowed game scenes: FLIGHT.
-func (s *NavballMarker) SetDirection(value types.Tuple3[float64, float64, float64]) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "NavballMarker_set_Direction",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetIcon - the icon that the marker is drawn with. See <see
-// cref="M:Drawing.NavballMarker.AvailableIcons" /> for the icons that can be
-// used.
-//
-// Allowed game scenes: FLIGHT.
-func (s *NavballMarker) SetIcon(value string) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "NavballMarker_set_Icon",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetImage - the image that the marker is drawn with in place of its icon, or
-// null to draw the icon.
-//
-// Allowed game scenes: FLIGHT.
-func (s *NavballMarker) SetImage(value *Image) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "NavballMarker_set_Image",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetReferenceFrame - reference frame that the direction of the marker is in.
-//
-// Allowed game scenes: FLIGHT.
-func (s *NavballMarker) SetReferenceFrame(value *spacecenter.ReferenceFrame) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "NavballMarker_set_ReferenceFrame",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
 // SetSize - size of the marker, relative to the size of the navball's own
 // markers.
 //
@@ -6797,7 +8563,72 @@ func (s *NavballMarker) SetSize(value float32) error {
 	return nil
 }
 
-// SetVisible - whether the marker is visible.
+// Visible - whether the object is visible.
+//
+// Allowed game scenes: FLIGHT.
+func (s *NavballMarker) Visible() (bool, error) {
+	var err error
+	var argBytes []byte
+	var vv bool
+	request := &types.ProcedureCall{
+		Procedure: "NavballMarker_get_Visible",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// VisibleStream - whether the object is visible.
+//
+// Allowed game scenes: FLIGHT.
+func (s *NavballMarker) VisibleStream() (*krpcgo.Stream[bool], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "NavballMarker_get_Visible",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) bool {
+		var value bool
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// SetVisible - whether the object is visible.
 //
 // Allowed game scenes: FLIGHT.
 func (s *NavballMarker) SetVisible(value bool) error {
@@ -6828,55 +8659,6 @@ func (s *NavballMarker) SetVisible(value bool) error {
 		return tracerr.Wrap(err)
 	}
 	return nil
-}
-
-// AvailableIcons - a list of all available icons, taken from
-// "GameData/Squad/Contracts/Icons/".
-//
-// Allowed game scenes: FLIGHT.
-func (s *NavballMarker) AvailableIcons() ([]string, error) {
-	var err error
-	var vv []string
-	request := &types.ProcedureCall{
-		Procedure: "NavballMarker_static_AvailableIcons",
-		Service:   "Drawing",
-	}
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	return vv, nil
-}
-
-// AvailableIconsStream - a list of all available icons, taken from
-// "GameData/Squad/Contracts/Icons/".
-//
-// Allowed game scenes: FLIGHT.
-func (s *NavballMarker) AvailableIconsStream() (*krpcgo.Stream[[]string], error) {
-	var err error
-	request := &types.ProcedureCall{
-		Procedure: "NavballMarker_static_AvailableIcons",
-		Service:   "Drawing",
-	}
-	krpc := krpc.New(s.Client)
-	st, err := krpc.AddStream(request)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	rawStream := s.Client.GetStream(st)
-	stream := krpcgo.MapStream(rawStream, func(b []byte) []string {
-		var value []string
-		encode.Unmarshal(b, &value)
-		return value
-	})
-	stream.AddCloser(func() error {
-		return tracerr.Wrap(krpc.RemoveStream(st))
-	})
-	return stream, nil
 }
 
 // Remove - remove the object.
@@ -6969,6 +8751,39 @@ func (s *OrbitPath) ArrowSizeStream() (*krpcgo.Stream[float32], error) {
 	return stream, nil
 }
 
+// SetArrowSize - the size of the arrow heads, relative to the thickness.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *OrbitPath) SetArrowSize(value float32) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "OrbitPath_set_ArrowSize",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
 // Dashed - whether the path is drawn as a dashed line.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
@@ -7032,6 +8847,39 @@ func (s *OrbitPath) DashedStream() (*krpcgo.Stream[bool], error) {
 		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
+}
+
+// SetDashed - whether the path is drawn as a dashed line.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *OrbitPath) SetDashed(value bool) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "OrbitPath_set_Dashed",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
 }
 
 // EndArrow - whether an arrow head is drawn at the end.
@@ -7099,6 +8947,39 @@ func (s *OrbitPath) EndArrowStream() (*krpcgo.Stream[bool], error) {
 	return stream, nil
 }
 
+// SetEndArrow - whether an arrow head is drawn at the end.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *OrbitPath) SetEndArrow(value bool) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "OrbitPath_set_EndArrow",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
 // EndTrueAnomaly - the true anomaly at which the path ends, in radians.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
@@ -7164,8 +9045,41 @@ func (s *OrbitPath) EndTrueAnomalyStream() (*krpcgo.Stream[float64], error) {
 	return stream, nil
 }
 
-// Label - text drawn halfway along the path, facing the camera. Empty for no
-// label.
+// SetEndTrueAnomaly - the true anomaly at which the path ends, in radians.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *OrbitPath) SetEndTrueAnomaly(value float64) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "OrbitPath_set_EndTrueAnomaly",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// Label - the text drawn halfway along the path, facing the camera. Empty for
+// no label.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
 func (s *OrbitPath) Label() (string, error) {
@@ -7195,8 +9109,8 @@ func (s *OrbitPath) Label() (string, error) {
 	return vv, nil
 }
 
-// LabelStream - text drawn halfway along the path, facing the camera. Empty for
-// no label.
+// LabelStream - the text drawn halfway along the path, facing the camera. Empty
+// for no label.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
 func (s *OrbitPath) LabelStream() (*krpcgo.Stream[string], error) {
@@ -7231,8 +9145,43 @@ func (s *OrbitPath) LabelStream() (*krpcgo.Stream[string], error) {
 	return stream, nil
 }
 
-// Material - material used to render the object. Creates the material from a
-// shader with the given name.
+// SetLabel - the text drawn halfway along the path, facing the camera. Empty
+// for no label.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *OrbitPath) SetLabel(value string) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "OrbitPath_set_Label",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// Material - the material used to render the object. Creates the material from
+// a shader with the given name. Throws an exception if the object is a marker,
+// which the game draws with its own material.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
 func (s *OrbitPath) Material() (string, error) {
@@ -7262,8 +9211,9 @@ func (s *OrbitPath) Material() (string, error) {
 	return vv, nil
 }
 
-// MaterialStream - material used to render the object. Creates the material
-// from a shader with the given name.
+// MaterialStream - the material used to render the object. Creates the material
+// from a shader with the given name. Throws an exception if the object is a
+// marker, which the game draws with its own material.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
 func (s *OrbitPath) MaterialStream() (*krpcgo.Stream[string], error) {
@@ -7298,6 +9248,41 @@ func (s *OrbitPath) MaterialStream() (*krpcgo.Stream[string], error) {
 	return stream, nil
 }
 
+// SetMaterial - the material used to render the object. Creates the material
+// from a shader with the given name. Throws an exception if the object is a
+// marker, which the game draws with its own material.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *OrbitPath) SetMaterial(value string) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "OrbitPath_set_Material",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
 // Orbit - the orbit.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
@@ -7330,6 +9315,39 @@ func (s *OrbitPath) Orbit() (*spacecenter.Orbit, error) {
 	}
 	vv.Client = s.Client
 	return &vv, nil
+}
+
+// SetOrbit - the orbit.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *OrbitPath) SetOrbit(value *spacecenter.Orbit) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "OrbitPath_set_Orbit",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
 }
 
 // StartArrow - whether an arrow head is drawn at the start.
@@ -7395,6 +9413,39 @@ func (s *OrbitPath) StartArrowStream() (*krpcgo.Stream[bool], error) {
 		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
+}
+
+// SetStartArrow - whether an arrow head is drawn at the start.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *OrbitPath) SetStartArrow(value bool) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "OrbitPath_set_StartArrow",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
 }
 
 // StartTrueAnomaly - the true anomaly at which the path starts, in radians.
@@ -7463,6 +9514,39 @@ func (s *OrbitPath) StartTrueAnomalyStream() (*krpcgo.Stream[float64], error) {
 	return stream, nil
 }
 
+// SetStartTrueAnomaly - the true anomaly at which the path starts, in radians.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *OrbitPath) SetStartTrueAnomaly(value float64) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "OrbitPath_set_StartTrueAnomaly",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
 // Thickness - the thickness of the path.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
@@ -7528,6 +9612,39 @@ func (s *OrbitPath) ThicknessStream() (*krpcgo.Stream[float32], error) {
 	return stream, nil
 }
 
+// SetThickness - the thickness of the path.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *OrbitPath) SetThickness(value float32) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "OrbitPath_set_Thickness",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
 // Visible - whether the object is visible.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
@@ -7591,6 +9708,39 @@ func (s *OrbitPath) VisibleStream() (*krpcgo.Stream[bool], error) {
 		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
+}
+
+// SetVisible - whether the object is visible.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *OrbitPath) SetVisible(value bool) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "OrbitPath_set_Visible",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
 }
 
 // WholeOrbit - whether the whole orbit is drawn, up to where it leaves the
@@ -7664,371 +9814,6 @@ func (s *OrbitPath) WholeOrbitStream() (*krpcgo.Stream[bool], error) {
 	return stream, nil
 }
 
-// SetArrowSize - the size of the arrow heads, relative to the thickness.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *OrbitPath) SetArrowSize(value float32) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "OrbitPath_set_ArrowSize",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetDashed - whether the path is drawn as a dashed line.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *OrbitPath) SetDashed(value bool) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "OrbitPath_set_Dashed",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetEndArrow - whether an arrow head is drawn at the end.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *OrbitPath) SetEndArrow(value bool) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "OrbitPath_set_EndArrow",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetEndTrueAnomaly - the true anomaly at which the path ends, in radians.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *OrbitPath) SetEndTrueAnomaly(value float64) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "OrbitPath_set_EndTrueAnomaly",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetLabel - text drawn halfway along the path, facing the camera. Empty for no
-// label.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *OrbitPath) SetLabel(value string) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "OrbitPath_set_Label",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetMaterial - material used to render the object. Creates the material from a
-// shader with the given name.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *OrbitPath) SetMaterial(value string) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "OrbitPath_set_Material",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetOrbit - the orbit.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *OrbitPath) SetOrbit(value *spacecenter.Orbit) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "OrbitPath_set_Orbit",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetStartArrow - whether an arrow head is drawn at the start.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *OrbitPath) SetStartArrow(value bool) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "OrbitPath_set_StartArrow",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetStartTrueAnomaly - the true anomaly at which the path starts, in radians.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *OrbitPath) SetStartTrueAnomaly(value float64) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "OrbitPath_set_StartTrueAnomaly",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetThickness - the thickness of the path.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *OrbitPath) SetThickness(value float32) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "OrbitPath_set_Thickness",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetVisible - whether the object is visible.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *OrbitPath) SetVisible(value bool) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "OrbitPath_set_Visible",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
 // SetWholeOrbit - whether the whole orbit is drawn, up to where it leaves the
 // sphere of influence of its body. When false, the orbit is drawn from <see
 // cref="M:Drawing.OrbitPath.StartTrueAnomaly" /> to <see
@@ -8040,6 +9825,824 @@ func (s *OrbitPath) SetWholeOrbit(value bool) error {
 	var argBytes []byte
 	request := &types.ProcedureCall{
 		Procedure: "OrbitPath_set_WholeOrbit",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// Remove - remove the object.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Path) Remove() error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Path_Remove",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// ArrowSize - the size of the arrow heads, relative to the thickness.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Path) ArrowSize() (float32, error) {
+	var err error
+	var argBytes []byte
+	var vv float32
+	request := &types.ProcedureCall{
+		Procedure: "Path_get_ArrowSize",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// ArrowSizeStream - the size of the arrow heads, relative to the thickness.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Path) ArrowSizeStream() (*krpcgo.Stream[float32], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Path_get_ArrowSize",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) float32 {
+		var value float32
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// SetArrowSize - the size of the arrow heads, relative to the thickness.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Path) SetArrowSize(value float32) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Path_set_ArrowSize",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// Dashed - whether the path is drawn as a dashed line.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Path) Dashed() (bool, error) {
+	var err error
+	var argBytes []byte
+	var vv bool
+	request := &types.ProcedureCall{
+		Procedure: "Path_get_Dashed",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// DashedStream - whether the path is drawn as a dashed line.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Path) DashedStream() (*krpcgo.Stream[bool], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Path_get_Dashed",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) bool {
+		var value bool
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// SetDashed - whether the path is drawn as a dashed line.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Path) SetDashed(value bool) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Path_set_Dashed",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// EndArrow - whether an arrow head is drawn at the end.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Path) EndArrow() (bool, error) {
+	var err error
+	var argBytes []byte
+	var vv bool
+	request := &types.ProcedureCall{
+		Procedure: "Path_get_EndArrow",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// EndArrowStream - whether an arrow head is drawn at the end.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Path) EndArrowStream() (*krpcgo.Stream[bool], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Path_get_EndArrow",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) bool {
+		var value bool
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// SetEndArrow - whether an arrow head is drawn at the end.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Path) SetEndArrow(value bool) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Path_set_EndArrow",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// Label - the text drawn halfway along the path, facing the camera. Empty for
+// no label.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Path) Label() (string, error) {
+	var err error
+	var argBytes []byte
+	var vv string
+	request := &types.ProcedureCall{
+		Procedure: "Path_get_Label",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// LabelStream - the text drawn halfway along the path, facing the camera. Empty
+// for no label.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Path) LabelStream() (*krpcgo.Stream[string], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Path_get_Label",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) string {
+		var value string
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// SetLabel - the text drawn halfway along the path, facing the camera. Empty
+// for no label.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Path) SetLabel(value string) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Path_set_Label",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// Material - the material used to render the object. Creates the material from
+// a shader with the given name. Throws an exception if the object is a marker,
+// which the game draws with its own material.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Path) Material() (string, error) {
+	var err error
+	var argBytes []byte
+	var vv string
+	request := &types.ProcedureCall{
+		Procedure: "Path_get_Material",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// MaterialStream - the material used to render the object. Creates the material
+// from a shader with the given name. Throws an exception if the object is a
+// marker, which the game draws with its own material.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Path) MaterialStream() (*krpcgo.Stream[string], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Path_get_Material",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) string {
+		var value string
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// SetMaterial - the material used to render the object. Creates the material
+// from a shader with the given name. Throws an exception if the object is a
+// marker, which the game draws with its own material.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Path) SetMaterial(value string) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Path_set_Material",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// StartArrow - whether an arrow head is drawn at the start.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Path) StartArrow() (bool, error) {
+	var err error
+	var argBytes []byte
+	var vv bool
+	request := &types.ProcedureCall{
+		Procedure: "Path_get_StartArrow",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// StartArrowStream - whether an arrow head is drawn at the start.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Path) StartArrowStream() (*krpcgo.Stream[bool], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Path_get_StartArrow",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) bool {
+		var value bool
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// SetStartArrow - whether an arrow head is drawn at the start.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Path) SetStartArrow(value bool) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Path_set_StartArrow",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// Thickness - the thickness of the path.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Path) Thickness() (float32, error) {
+	var err error
+	var argBytes []byte
+	var vv float32
+	request := &types.ProcedureCall{
+		Procedure: "Path_get_Thickness",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// ThicknessStream - the thickness of the path.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Path) ThicknessStream() (*krpcgo.Stream[float32], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Path_get_Thickness",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) float32 {
+		var value float32
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// SetThickness - the thickness of the path.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Path) SetThickness(value float32) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Path_set_Thickness",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// Visible - whether the object is visible.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Path) Visible() (bool, error) {
+	var err error
+	var argBytes []byte
+	var vv bool
+	request := &types.ProcedureCall{
+		Procedure: "Path_get_Visible",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// VisibleStream - whether the object is visible.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Path) VisibleStream() (*krpcgo.Stream[bool], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Path_get_Visible",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) bool {
+		var value bool
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// SetVisible - whether the object is visible.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Path) SetVisible(value bool) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Path_set_Visible",
 		Service:   "Drawing",
 	}
 	argBytes, err = encode.Marshal(s)
@@ -8090,8 +10693,9 @@ func (s *Point) Remove() error {
 	return nil
 }
 
-// Material - material used to render the object. Creates the material from a
-// shader with the given name.
+// Material - the material used to render the object. Creates the material from
+// a shader with the given name. Throws an exception if the object is a marker,
+// which the game draws with its own material.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
 func (s *Point) Material() (string, error) {
@@ -8121,8 +10725,9 @@ func (s *Point) Material() (string, error) {
 	return vv, nil
 }
 
-// MaterialStream - material used to render the object. Creates the material
-// from a shader with the given name.
+// MaterialStream - the material used to render the object. Creates the material
+// from a shader with the given name. Throws an exception if the object is a
+// marker, which the game draws with its own material.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
 func (s *Point) MaterialStream() (*krpcgo.Stream[string], error) {
@@ -8155,6 +10760,41 @@ func (s *Point) MaterialStream() (*krpcgo.Stream[string], error) {
 		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
+}
+
+// SetMaterial - the material used to render the object. Creates the material
+// from a shader with the given name. Throws an exception if the object is a
+// marker, which the game draws with its own material.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Point) SetMaterial(value string) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Point_set_Material",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
 }
 
 // Position - position of the point.
@@ -8222,7 +10862,40 @@ func (s *Point) PositionStream() (*krpcgo.Stream[types.Tuple3[float64, float64, 
 	return stream, nil
 }
 
-// ReferenceFrame - reference frame for the positions of the object.
+// SetPosition - position of the point.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Point) SetPosition(value types.Tuple3[float64, float64, float64]) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Point_set_Position",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// ReferenceFrame - the reference frame for the positions of the object.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
 func (s *Point) ReferenceFrame() (*spacecenter.ReferenceFrame, error) {
@@ -8254,6 +10927,39 @@ func (s *Point) ReferenceFrame() (*spacecenter.ReferenceFrame, error) {
 	}
 	vv.Client = s.Client
 	return &vv, nil
+}
+
+// SetReferenceFrame - the reference frame for the positions of the object.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Point) SetReferenceFrame(value *spacecenter.ReferenceFrame) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Point_set_ReferenceFrame",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
 }
 
 // Size - diameter of the point, in pixels.
@@ -8321,6 +11027,39 @@ func (s *Point) SizeStream() (*krpcgo.Stream[float32], error) {
 	return stream, nil
 }
 
+// SetSize - diameter of the point, in pixels.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Point) SetSize(value float32) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Point_set_Size",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
 // Visible - whether the object is visible.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
@@ -8384,139 +11123,6 @@ func (s *Point) VisibleStream() (*krpcgo.Stream[bool], error) {
 		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
-}
-
-// SetMaterial - material used to render the object. Creates the material from a
-// shader with the given name.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Point) SetMaterial(value string) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Point_set_Material",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetPosition - position of the point.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Point) SetPosition(value types.Tuple3[float64, float64, float64]) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Point_set_Position",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetReferenceFrame - reference frame for the positions of the object.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Point) SetReferenceFrame(value *spacecenter.ReferenceFrame) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Point_set_ReferenceFrame",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetSize - diameter of the point, in pixels.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Point) SetSize(value float32) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Point_set_Size",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
 }
 
 // SetVisible - whether the object is visible.
@@ -8642,6 +11248,39 @@ func (s *Polygon) ArrowSizeStream() (*krpcgo.Stream[float32], error) {
 	return stream, nil
 }
 
+// SetArrowSize - the size of the arrow heads, relative to the thickness.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Polygon) SetArrowSize(value float32) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Polygon_set_ArrowSize",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
 // Dashed - whether the path is drawn as a dashed line.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
@@ -8705,6 +11344,39 @@ func (s *Polygon) DashedStream() (*krpcgo.Stream[bool], error) {
 		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
+}
+
+// SetDashed - whether the path is drawn as a dashed line.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Polygon) SetDashed(value bool) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Polygon_set_Dashed",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
 }
 
 // EndArrow - whether an arrow head is drawn at the end.
@@ -8772,8 +11444,41 @@ func (s *Polygon) EndArrowStream() (*krpcgo.Stream[bool], error) {
 	return stream, nil
 }
 
-// Label - text drawn halfway along the path, facing the camera. Empty for no
-// label.
+// SetEndArrow - whether an arrow head is drawn at the end.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Polygon) SetEndArrow(value bool) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Polygon_set_EndArrow",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// Label - the text drawn halfway along the path, facing the camera. Empty for
+// no label.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
 func (s *Polygon) Label() (string, error) {
@@ -8803,8 +11508,8 @@ func (s *Polygon) Label() (string, error) {
 	return vv, nil
 }
 
-// LabelStream - text drawn halfway along the path, facing the camera. Empty for
-// no label.
+// LabelStream - the text drawn halfway along the path, facing the camera. Empty
+// for no label.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
 func (s *Polygon) LabelStream() (*krpcgo.Stream[string], error) {
@@ -8839,8 +11544,43 @@ func (s *Polygon) LabelStream() (*krpcgo.Stream[string], error) {
 	return stream, nil
 }
 
-// Material - material used to render the object. Creates the material from a
-// shader with the given name.
+// SetLabel - the text drawn halfway along the path, facing the camera. Empty
+// for no label.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Polygon) SetLabel(value string) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Polygon_set_Label",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// Material - the material used to render the object. Creates the material from
+// a shader with the given name. Throws an exception if the object is a marker,
+// which the game draws with its own material.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
 func (s *Polygon) Material() (string, error) {
@@ -8870,8 +11610,9 @@ func (s *Polygon) Material() (string, error) {
 	return vv, nil
 }
 
-// MaterialStream - material used to render the object. Creates the material
-// from a shader with the given name.
+// MaterialStream - the material used to render the object. Creates the material
+// from a shader with the given name. Throws an exception if the object is a
+// marker, which the game draws with its own material.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
 func (s *Polygon) MaterialStream() (*krpcgo.Stream[string], error) {
@@ -8906,7 +11647,42 @@ func (s *Polygon) MaterialStream() (*krpcgo.Stream[string], error) {
 	return stream, nil
 }
 
-// ReferenceFrame - reference frame for the positions of the object.
+// SetMaterial - the material used to render the object. Creates the material
+// from a shader with the given name. Throws an exception if the object is a
+// marker, which the game draws with its own material.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Polygon) SetMaterial(value string) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Polygon_set_Material",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// ReferenceFrame - the reference frame for the positions of the object.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
 func (s *Polygon) ReferenceFrame() (*spacecenter.ReferenceFrame, error) {
@@ -8938,6 +11714,39 @@ func (s *Polygon) ReferenceFrame() (*spacecenter.ReferenceFrame, error) {
 	}
 	vv.Client = s.Client
 	return &vv, nil
+}
+
+// SetReferenceFrame - the reference frame for the positions of the object.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Polygon) SetReferenceFrame(value *spacecenter.ReferenceFrame) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Polygon_set_ReferenceFrame",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
 }
 
 // StartArrow - whether an arrow head is drawn at the start.
@@ -9005,6 +11814,39 @@ func (s *Polygon) StartArrowStream() (*krpcgo.Stream[bool], error) {
 	return stream, nil
 }
 
+// SetStartArrow - whether an arrow head is drawn at the start.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Polygon) SetStartArrow(value bool) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Polygon_set_StartArrow",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
 // Thickness - the thickness of the path.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
@@ -9068,6 +11910,39 @@ func (s *Polygon) ThicknessStream() (*krpcgo.Stream[float32], error) {
 		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
+}
+
+// SetThickness - the thickness of the path.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Polygon) SetThickness(value float32) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Polygon_set_Thickness",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
 }
 
 // Vertices - vertices for the polygon.
@@ -9135,6 +12010,39 @@ func (s *Polygon) VerticesStream() (*krpcgo.Stream[[]types.Tuple3[float64, float
 	return stream, nil
 }
 
+// SetVertices - vertices for the polygon.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Polygon) SetVertices(value []types.Tuple3[float64, float64, float64]) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Polygon_set_Vertices",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
 // Visible - whether the object is visible.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
@@ -9198,305 +12106,6 @@ func (s *Polygon) VisibleStream() (*krpcgo.Stream[bool], error) {
 		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
-}
-
-// SetArrowSize - the size of the arrow heads, relative to the thickness.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Polygon) SetArrowSize(value float32) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Polygon_set_ArrowSize",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetDashed - whether the path is drawn as a dashed line.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Polygon) SetDashed(value bool) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Polygon_set_Dashed",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetEndArrow - whether an arrow head is drawn at the end.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Polygon) SetEndArrow(value bool) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Polygon_set_EndArrow",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetLabel - text drawn halfway along the path, facing the camera. Empty for no
-// label.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Polygon) SetLabel(value string) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Polygon_set_Label",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetMaterial - material used to render the object. Creates the material from a
-// shader with the given name.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Polygon) SetMaterial(value string) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Polygon_set_Material",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetReferenceFrame - reference frame for the positions of the object.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Polygon) SetReferenceFrame(value *spacecenter.ReferenceFrame) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Polygon_set_ReferenceFrame",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetStartArrow - whether an arrow head is drawn at the start.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Polygon) SetStartArrow(value bool) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Polygon_set_StartArrow",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetThickness - the thickness of the path.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Polygon) SetThickness(value float32) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Polygon_set_Thickness",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetVertices - vertices for the polygon.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Polygon) SetVertices(value []types.Tuple3[float64, float64, float64]) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Polygon_set_Vertices",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
 }
 
 // SetVisible - whether the object is visible.
@@ -9622,6 +12231,39 @@ func (s *Polyline) ArrowSizeStream() (*krpcgo.Stream[float32], error) {
 	return stream, nil
 }
 
+// SetArrowSize - the size of the arrow heads, relative to the thickness.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Polyline) SetArrowSize(value float32) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Polyline_set_ArrowSize",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
 // Dashed - whether the path is drawn as a dashed line.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
@@ -9685,6 +12327,39 @@ func (s *Polyline) DashedStream() (*krpcgo.Stream[bool], error) {
 		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
+}
+
+// SetDashed - whether the path is drawn as a dashed line.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Polyline) SetDashed(value bool) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Polyline_set_Dashed",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
 }
 
 // EndArrow - whether an arrow head is drawn at the end.
@@ -9752,8 +12427,41 @@ func (s *Polyline) EndArrowStream() (*krpcgo.Stream[bool], error) {
 	return stream, nil
 }
 
-// Label - text drawn halfway along the path, facing the camera. Empty for no
-// label.
+// SetEndArrow - whether an arrow head is drawn at the end.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Polyline) SetEndArrow(value bool) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Polyline_set_EndArrow",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// Label - the text drawn halfway along the path, facing the camera. Empty for
+// no label.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
 func (s *Polyline) Label() (string, error) {
@@ -9783,8 +12491,8 @@ func (s *Polyline) Label() (string, error) {
 	return vv, nil
 }
 
-// LabelStream - text drawn halfway along the path, facing the camera. Empty for
-// no label.
+// LabelStream - the text drawn halfway along the path, facing the camera. Empty
+// for no label.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
 func (s *Polyline) LabelStream() (*krpcgo.Stream[string], error) {
@@ -9819,8 +12527,43 @@ func (s *Polyline) LabelStream() (*krpcgo.Stream[string], error) {
 	return stream, nil
 }
 
-// Material - material used to render the object. Creates the material from a
-// shader with the given name.
+// SetLabel - the text drawn halfway along the path, facing the camera. Empty
+// for no label.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Polyline) SetLabel(value string) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Polyline_set_Label",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// Material - the material used to render the object. Creates the material from
+// a shader with the given name. Throws an exception if the object is a marker,
+// which the game draws with its own material.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
 func (s *Polyline) Material() (string, error) {
@@ -9850,8 +12593,9 @@ func (s *Polyline) Material() (string, error) {
 	return vv, nil
 }
 
-// MaterialStream - material used to render the object. Creates the material
-// from a shader with the given name.
+// MaterialStream - the material used to render the object. Creates the material
+// from a shader with the given name. Throws an exception if the object is a
+// marker, which the game draws with its own material.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
 func (s *Polyline) MaterialStream() (*krpcgo.Stream[string], error) {
@@ -9886,7 +12630,42 @@ func (s *Polyline) MaterialStream() (*krpcgo.Stream[string], error) {
 	return stream, nil
 }
 
-// ReferenceFrame - reference frame for the positions of the object.
+// SetMaterial - the material used to render the object. Creates the material
+// from a shader with the given name. Throws an exception if the object is a
+// marker, which the game draws with its own material.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Polyline) SetMaterial(value string) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Polyline_set_Material",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// ReferenceFrame - the reference frame for the positions of the object.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
 func (s *Polyline) ReferenceFrame() (*spacecenter.ReferenceFrame, error) {
@@ -9918,6 +12697,39 @@ func (s *Polyline) ReferenceFrame() (*spacecenter.ReferenceFrame, error) {
 	}
 	vv.Client = s.Client
 	return &vv, nil
+}
+
+// SetReferenceFrame - the reference frame for the positions of the object.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Polyline) SetReferenceFrame(value *spacecenter.ReferenceFrame) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Polyline_set_ReferenceFrame",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
 }
 
 // StartArrow - whether an arrow head is drawn at the start.
@@ -9985,6 +12797,39 @@ func (s *Polyline) StartArrowStream() (*krpcgo.Stream[bool], error) {
 	return stream, nil
 }
 
+// SetStartArrow - whether an arrow head is drawn at the start.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Polyline) SetStartArrow(value bool) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Polyline_set_StartArrow",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
 // Thickness - the thickness of the path.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
@@ -10048,6 +12893,39 @@ func (s *Polyline) ThicknessStream() (*krpcgo.Stream[float32], error) {
 		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
+}
+
+// SetThickness - the thickness of the path.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Polyline) SetThickness(value float32) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Polyline_set_Thickness",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
 }
 
 // Vertices - vertices for the polyline.
@@ -10115,6 +12993,39 @@ func (s *Polyline) VerticesStream() (*krpcgo.Stream[[]types.Tuple3[float64, floa
 	return stream, nil
 }
 
+// SetVertices - vertices for the polyline.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Polyline) SetVertices(value []types.Tuple3[float64, float64, float64]) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Polyline_set_Vertices",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
 // Visible - whether the object is visible.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
@@ -10178,305 +13089,6 @@ func (s *Polyline) VisibleStream() (*krpcgo.Stream[bool], error) {
 		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
-}
-
-// SetArrowSize - the size of the arrow heads, relative to the thickness.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Polyline) SetArrowSize(value float32) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Polyline_set_ArrowSize",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetDashed - whether the path is drawn as a dashed line.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Polyline) SetDashed(value bool) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Polyline_set_Dashed",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetEndArrow - whether an arrow head is drawn at the end.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Polyline) SetEndArrow(value bool) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Polyline_set_EndArrow",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetLabel - text drawn halfway along the path, facing the camera. Empty for no
-// label.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Polyline) SetLabel(value string) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Polyline_set_Label",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetMaterial - material used to render the object. Creates the material from a
-// shader with the given name.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Polyline) SetMaterial(value string) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Polyline_set_Material",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetReferenceFrame - reference frame for the positions of the object.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Polyline) SetReferenceFrame(value *spacecenter.ReferenceFrame) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Polyline_set_ReferenceFrame",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetStartArrow - whether an arrow head is drawn at the start.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Polyline) SetStartArrow(value bool) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Polyline_set_StartArrow",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetThickness - the thickness of the path.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Polyline) SetThickness(value float32) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Polyline_set_Thickness",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetVertices - vertices for the polyline.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Polyline) SetVertices(value []types.Tuple3[float64, float64, float64]) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Polyline_set_Vertices",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
 }
 
 // SetVisible - whether the object is visible.
@@ -10602,8 +13214,42 @@ func (s *Sphere) CenterStream() (*krpcgo.Stream[types.Tuple3[float64, float64, f
 	return stream, nil
 }
 
-// Material - material used to render the object. Creates the material from a
-// shader with the given name.
+// SetCenter - position of the center of the sphere.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Sphere) SetCenter(value types.Tuple3[float64, float64, float64]) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Sphere_set_Center",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// Material - the material used to render the object. Creates the material from
+// a shader with the given name. Throws an exception if the object is a marker,
+// which the game draws with its own material.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
 func (s *Sphere) Material() (string, error) {
@@ -10633,8 +13279,9 @@ func (s *Sphere) Material() (string, error) {
 	return vv, nil
 }
 
-// MaterialStream - material used to render the object. Creates the material
-// from a shader with the given name.
+// MaterialStream - the material used to render the object. Creates the material
+// from a shader with the given name. Throws an exception if the object is a
+// marker, which the game draws with its own material.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
 func (s *Sphere) MaterialStream() (*krpcgo.Stream[string], error) {
@@ -10667,6 +13314,41 @@ func (s *Sphere) MaterialStream() (*krpcgo.Stream[string], error) {
 		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
+}
+
+// SetMaterial - the material used to render the object. Creates the material
+// from a shader with the given name. Throws an exception if the object is a
+// marker, which the game draws with its own material.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Sphere) SetMaterial(value string) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Sphere_set_Material",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
 }
 
 // Radius - radius of the sphere, in meters.
@@ -10734,7 +13416,40 @@ func (s *Sphere) RadiusStream() (*krpcgo.Stream[float64], error) {
 	return stream, nil
 }
 
-// ReferenceFrame - reference frame for the positions of the object.
+// SetRadius - radius of the sphere, in meters.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Sphere) SetRadius(value float64) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Sphere_set_Radius",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// ReferenceFrame - the reference frame for the positions of the object.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
 func (s *Sphere) ReferenceFrame() (*spacecenter.ReferenceFrame, error) {
@@ -10766,6 +13481,39 @@ func (s *Sphere) ReferenceFrame() (*spacecenter.ReferenceFrame, error) {
 	}
 	vv.Client = s.Client
 	return &vv, nil
+}
+
+// SetReferenceFrame - the reference frame for the positions of the object.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Sphere) SetReferenceFrame(value *spacecenter.ReferenceFrame) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Sphere_set_ReferenceFrame",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
 }
 
 // Visible - whether the object is visible.
@@ -10833,139 +13581,6 @@ func (s *Sphere) VisibleStream() (*krpcgo.Stream[bool], error) {
 	return stream, nil
 }
 
-// SetCenter - position of the center of the sphere.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Sphere) SetCenter(value types.Tuple3[float64, float64, float64]) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Sphere_set_Center",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetMaterial - material used to render the object. Creates the material from a
-// shader with the given name.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Sphere) SetMaterial(value string) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Sphere_set_Material",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetRadius - radius of the sphere, in meters.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Sphere) SetRadius(value float64) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Sphere_set_Radius",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetReferenceFrame - reference frame for the positions of the object.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Sphere) SetReferenceFrame(value *spacecenter.ReferenceFrame) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Sphere_set_ReferenceFrame",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
 // SetVisible - whether the object is visible.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
@@ -10974,6 +13589,300 @@ func (s *Sphere) SetVisible(value bool) error {
 	var argBytes []byte
 	request := &types.ProcedureCall{
 		Procedure: "Sphere_set_Visible",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// Remove - remove the object.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *SphereShape) Remove() error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "SphereShape_Remove",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// Material - the material used to render the object. Creates the material from
+// a shader with the given name. Throws an exception if the object is a marker,
+// which the game draws with its own material.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *SphereShape) Material() (string, error) {
+	var err error
+	var argBytes []byte
+	var vv string
+	request := &types.ProcedureCall{
+		Procedure: "SphereShape_get_Material",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// MaterialStream - the material used to render the object. Creates the material
+// from a shader with the given name. Throws an exception if the object is a
+// marker, which the game draws with its own material.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *SphereShape) MaterialStream() (*krpcgo.Stream[string], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "SphereShape_get_Material",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) string {
+		var value string
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// SetMaterial - the material used to render the object. Creates the material
+// from a shader with the given name. Throws an exception if the object is a
+// marker, which the game draws with its own material.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *SphereShape) SetMaterial(value string) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "SphereShape_set_Material",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// ReferenceFrame - the reference frame for the positions of the object.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *SphereShape) ReferenceFrame() (*spacecenter.ReferenceFrame, error) {
+	var err error
+	var argBytes []byte
+	var vv spacecenter.ReferenceFrame
+	request := &types.ProcedureCall{
+		Procedure: "SphereShape_get_ReferenceFrame",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	if result.IsNull {
+		return nil, nil
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return &vv, tracerr.Wrap(err)
+	}
+	vv.Client = s.Client
+	return &vv, nil
+}
+
+// SetReferenceFrame - the reference frame for the positions of the object.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *SphereShape) SetReferenceFrame(value *spacecenter.ReferenceFrame) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "SphereShape_set_ReferenceFrame",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// Visible - whether the object is visible.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *SphereShape) Visible() (bool, error) {
+	var err error
+	var argBytes []byte
+	var vv bool
+	request := &types.ProcedureCall{
+		Procedure: "SphereShape_get_Visible",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// VisibleStream - whether the object is visible.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *SphereShape) VisibleStream() (*krpcgo.Stream[bool], error) {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "SphereShape_get_Visible",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) bool {
+		var value bool
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
+}
+
+// SetVisible - whether the object is visible.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *SphereShape) SetVisible(value bool) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "SphereShape_set_Visible",
 		Service:   "Drawing",
 	}
 	argBytes, err = encode.Marshal(s)
@@ -11022,6 +13931,53 @@ func (s *Text) Remove() error {
 		return tracerr.Wrap(err)
 	}
 	return nil
+}
+
+// AvailableFonts - a list of all available fonts.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Text) AvailableFonts() ([]string, error) {
+	var err error
+	var vv []string
+	request := &types.ProcedureCall{
+		Procedure: "Text_static_AvailableFonts",
+		Service:   "Drawing",
+	}
+	result, err := s.Client.Call(request)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	err = encode.Unmarshal(result.Value, &vv)
+	if err != nil {
+		return vv, tracerr.Wrap(err)
+	}
+	return vv, nil
+}
+
+// AvailableFontsStream - a list of all available fonts.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Text) AvailableFontsStream() (*krpcgo.Stream[[]string], error) {
+	var err error
+	request := &types.ProcedureCall{
+		Procedure: "Text_static_AvailableFonts",
+		Service:   "Drawing",
+	}
+	krpc := krpc.New(s.Client)
+	st, err := krpc.AddStream(request)
+	if err != nil {
+		return nil, tracerr.Wrap(err)
+	}
+	rawStream := s.Client.GetStream(st)
+	stream := krpcgo.MapStream(rawStream, func(b []byte) []string {
+		var value []string
+		encode.Unmarshal(b, &value)
+		return value
+	})
+	stream.AddCloser(func() error {
+		return tracerr.Wrap(krpc.RemoveStream(st))
+	})
+	return stream, nil
 }
 
 // Alignment - alignment.
@@ -11089,6 +14045,39 @@ func (s *Text) AlignmentStream() (*krpcgo.Stream[ui.TextAlignment], error) {
 	return stream, nil
 }
 
+// SetAlignment - alignment.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Text) SetAlignment(value ui.TextAlignment) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Text_set_Alignment",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
 // Anchor - anchor.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
@@ -11152,6 +14141,39 @@ func (s *Text) AnchorStream() (*krpcgo.Stream[ui.TextAnchor], error) {
 		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
+}
+
+// SetAnchor - anchor.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Text) SetAnchor(value ui.TextAnchor) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Text_set_Anchor",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
 }
 
 // CharacterSize - character size.
@@ -11219,6 +14241,39 @@ func (s *Text) CharacterSizeStream() (*krpcgo.Stream[float32], error) {
 	return stream, nil
 }
 
+// SetCharacterSize - character size.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Text) SetCharacterSize(value float32) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Text_set_CharacterSize",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
 // Content - the text string
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
@@ -11282,6 +14337,39 @@ func (s *Text) ContentStream() (*krpcgo.Stream[string], error) {
 		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
+}
+
+// SetContent - the text string
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Text) SetContent(value string) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Text_set_Content",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
 }
 
 // FaceCamera - whether the text turns to face the camera, in place of its <see
@@ -11351,6 +14439,40 @@ func (s *Text) FaceCameraStream() (*krpcgo.Stream[bool], error) {
 	return stream, nil
 }
 
+// SetFaceCamera - whether the text turns to face the camera, in place of its
+// <see cref="M:Drawing.Text.Rotation" />.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Text) SetFaceCamera(value bool) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Text_set_FaceCamera",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
 // Font - name of the font
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
@@ -11414,6 +14536,39 @@ func (s *Text) FontStream() (*krpcgo.Stream[string], error) {
 		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
+}
+
+// SetFont - name of the font
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Text) SetFont(value string) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Text_set_Font",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
 }
 
 // LineSpacing - line spacing.
@@ -11481,8 +14636,42 @@ func (s *Text) LineSpacingStream() (*krpcgo.Stream[float32], error) {
 	return stream, nil
 }
 
-// Material - material used to render the object. Creates the material from a
-// shader with the given name.
+// SetLineSpacing - line spacing.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Text) SetLineSpacing(value float32) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Text_set_LineSpacing",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
+// Material - the material used to render the object. Creates the material from
+// a shader with the given name. Throws an exception if the object is a marker,
+// which the game draws with its own material.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
 func (s *Text) Material() (string, error) {
@@ -11512,8 +14701,9 @@ func (s *Text) Material() (string, error) {
 	return vv, nil
 }
 
-// MaterialStream - material used to render the object. Creates the material
-// from a shader with the given name.
+// MaterialStream - the material used to render the object. Creates the material
+// from a shader with the given name. Throws an exception if the object is a
+// marker, which the game draws with its own material.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
 func (s *Text) MaterialStream() (*krpcgo.Stream[string], error) {
@@ -11546,6 +14736,41 @@ func (s *Text) MaterialStream() (*krpcgo.Stream[string], error) {
 		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
+}
+
+// SetMaterial - the material used to render the object. Creates the material
+// from a shader with the given name. Throws an exception if the object is a
+// marker, which the game draws with its own material.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Text) SetMaterial(value string) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Text_set_Material",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
 }
 
 // Position - position of the text.
@@ -11613,6 +14838,39 @@ func (s *Text) PositionStream() (*krpcgo.Stream[types.Tuple3[float64, float64, f
 	return stream, nil
 }
 
+// SetPosition - position of the text.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Text) SetPosition(value types.Tuple3[float64, float64, float64]) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Text_set_Position",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
 // ReferenceFrame - reference frame for the positions of the object.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
@@ -11645,6 +14903,39 @@ func (s *Text) ReferenceFrame() (*spacecenter.ReferenceFrame, error) {
 	}
 	vv.Client = s.Client
 	return &vv, nil
+}
+
+// SetReferenceFrame - reference frame for the positions of the object.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Text) SetReferenceFrame(value *spacecenter.ReferenceFrame) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Text_set_ReferenceFrame",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
 }
 
 // Rotation - rotation of the text as a quaternion.
@@ -11712,6 +15003,39 @@ func (s *Text) RotationStream() (*krpcgo.Stream[types.Tuple4[float64, float64, f
 	return stream, nil
 }
 
+// SetRotation - rotation of the text as a quaternion.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Text) SetRotation(value types.Tuple4[float64, float64, float64, float64]) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Text_set_Rotation",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
 // Size - font size.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
@@ -11775,6 +15099,39 @@ func (s *Text) SizeStream() (*krpcgo.Stream[int32], error) {
 		return tracerr.Wrap(krpc.RemoveStream(st))
 	})
 	return stream, nil
+}
+
+// SetSize - font size.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Text) SetSize(value int32) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Text_set_Size",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
 }
 
 // Style - font style.
@@ -11842,6 +15199,39 @@ func (s *Text) StyleStream() (*krpcgo.Stream[ui.FontStyle], error) {
 	return stream, nil
 }
 
+// SetStyle - font style.
+//
+// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
+func (s *Text) SetStyle(value ui.FontStyle) error {
+	var err error
+	var argBytes []byte
+	request := &types.ProcedureCall{
+		Procedure: "Text_set_Style",
+		Service:   "Drawing",
+	}
+	argBytes, err = encode.Marshal(s)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x0),
+		Value:    argBytes,
+	})
+	argBytes, err = encode.Marshal(value)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	request.Arguments = append(request.Arguments, &types.Argument{
+		Position: uint32(0x1),
+		Value:    argBytes,
+	})
+	_, err = s.Client.Call(request)
+	if err != nil {
+		return tracerr.Wrap(err)
+	}
+	return nil
+}
+
 // Visible - whether the object is visible.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
@@ -11907,437 +15297,6 @@ func (s *Text) VisibleStream() (*krpcgo.Stream[bool], error) {
 	return stream, nil
 }
 
-// SetAlignment - alignment.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Text) SetAlignment(value ui.TextAlignment) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Text_set_Alignment",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetAnchor - anchor.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Text) SetAnchor(value ui.TextAnchor) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Text_set_Anchor",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetCharacterSize - character size.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Text) SetCharacterSize(value float32) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Text_set_CharacterSize",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetContent - the text string
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Text) SetContent(value string) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Text_set_Content",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetFaceCamera - whether the text turns to face the camera, in place of its
-// <see cref="M:Drawing.Text.Rotation" />.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Text) SetFaceCamera(value bool) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Text_set_FaceCamera",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetFont - name of the font
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Text) SetFont(value string) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Text_set_Font",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetLineSpacing - line spacing.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Text) SetLineSpacing(value float32) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Text_set_LineSpacing",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetMaterial - material used to render the object. Creates the material from a
-// shader with the given name.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Text) SetMaterial(value string) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Text_set_Material",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetPosition - position of the text.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Text) SetPosition(value types.Tuple3[float64, float64, float64]) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Text_set_Position",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetReferenceFrame - reference frame for the positions of the object.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Text) SetReferenceFrame(value *spacecenter.ReferenceFrame) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Text_set_ReferenceFrame",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetRotation - rotation of the text as a quaternion.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Text) SetRotation(value types.Tuple4[float64, float64, float64, float64]) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Text_set_Rotation",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetSize - font size.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Text) SetSize(value int32) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Text_set_Size",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
-// SetStyle - font style.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Text) SetStyle(value ui.FontStyle) error {
-	var err error
-	var argBytes []byte
-	request := &types.ProcedureCall{
-		Procedure: "Text_set_Style",
-		Service:   "Drawing",
-	}
-	argBytes, err = encode.Marshal(s)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x0),
-		Value:    argBytes,
-	})
-	argBytes, err = encode.Marshal(value)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	request.Arguments = append(request.Arguments, &types.Argument{
-		Position: uint32(0x1),
-		Value:    argBytes,
-	})
-	_, err = s.Client.Call(request)
-	if err != nil {
-		return tracerr.Wrap(err)
-	}
-	return nil
-}
-
 // SetVisible - whether the object is visible.
 //
 // Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
@@ -12369,51 +15328,4 @@ func (s *Text) SetVisible(value bool) error {
 		return tracerr.Wrap(err)
 	}
 	return nil
-}
-
-// AvailableFonts - a list of all available fonts.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Text) AvailableFonts() ([]string, error) {
-	var err error
-	var vv []string
-	request := &types.ProcedureCall{
-		Procedure: "Text_static_AvailableFonts",
-		Service:   "Drawing",
-	}
-	result, err := s.Client.Call(request)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	err = encode.Unmarshal(result.Value, &vv)
-	if err != nil {
-		return vv, tracerr.Wrap(err)
-	}
-	return vv, nil
-}
-
-// AvailableFontsStream - a list of all available fonts.
-//
-// Allowed game scenes: FLIGHT, TRACKING_STATION, EDITOR_VAB, EDITOR_SPH.
-func (s *Text) AvailableFontsStream() (*krpcgo.Stream[[]string], error) {
-	var err error
-	request := &types.ProcedureCall{
-		Procedure: "Text_static_AvailableFonts",
-		Service:   "Drawing",
-	}
-	krpc := krpc.New(s.Client)
-	st, err := krpc.AddStream(request)
-	if err != nil {
-		return nil, tracerr.Wrap(err)
-	}
-	rawStream := s.Client.GetStream(st)
-	stream := krpcgo.MapStream(rawStream, func(b []byte) []string {
-		var value []string
-		encode.Unmarshal(b, &value)
-		return value
-	})
-	stream.AddCloser(func() error {
-		return tracerr.Wrap(krpc.RemoveStream(st))
-	})
-	return stream, nil
 }
