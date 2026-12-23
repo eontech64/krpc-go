@@ -27,6 +27,11 @@ func Marshal(m interface{}) ([]byte, error) {
 	case proto.Message:
 		b, err = proto.Marshal(v)
 	case service.Class:
+		// A nullable getter (e.g. ActiveVessel with no vessel) returns nil;
+		// calling a method on it must fail, not panic.
+		if rv := reflect.ValueOf(v); rv.Kind() == reflect.Pointer && rv.IsNil() {
+			return nil, tracerr.Errorf("null %T object", v)
+		}
 		// Protocol v3 sends an object as an Object message; the id is enough.
 		b, err = proto.Marshal(&types.Object{Id: v.ID()})
 	case service.Enum:

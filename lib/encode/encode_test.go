@@ -130,3 +130,9 @@ func TestMarshalClassAsObject(t *testing.T) {
 	require.NoError(t, err)
 	require.Equal(t, []byte{0x08, 99}, b)
 }
+
+func TestMarshalNilClassFails(t *testing.T) {
+	var c *testClass
+	_, err := Marshal(c)
+	require.Error(t, err)
+}
